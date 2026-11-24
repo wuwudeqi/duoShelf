@@ -1,0 +1,154 @@
+import SwiftUI
+import ThemeCanvasCore
+
+/// The home screen / inner display: a lit shelf cabinet whose boards line up
+/// with the app icon rows.
+struct InsideCanvasView: View {
+    let editor: EditorModel
+    var onEditNote: (UUID) -> Void = { _ in }
+
+    var body: some View {
+        let project = editor.project
+        let screen = editor.device.insideScreen
+        GeometryReader { proxy in
+            ZStack {
+                ShelfCabinetView(
+                    palette: project.skin.palette,
+                    grid: screen.homeGrid,
+                    iconMode: project.inside.iconGridMode,
+                    offset: project.inside.shelfYOffset
+                )
+                Color.black.opacity(project.inside.homeDimming)
+                    .allowsHitTesting(false)
+
+                switch editor.insideMode {
+                case .homeScene:
+                    Color.clear
+                        .contentShape(Rectangle())
+                        .onTapGesture { editor.selectedElementID = nil }
+                    ForEach(editor.elements(in: .inside)) { element in
+                        CanvasElementView(
+                            element: element,
+                            canvasSize: proxy.size,
+                            isSelected: editor.selectedElementID == element.id,
+                            editor: editor,
+                            onEditNote: onEditNote
+                        )
+                    }
+                case .propShelf:
+                    PropShelfView(
+                        grid: screen.homeGrid,
+                        iconMode: project.inside.iconGridMode,
+                        offset: project.inside.shelfYOffset,
+                        size: proxy.size,
+                        onPick: editor.sendStickerToCover
+                    )
+                }
+            }
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+    }
+}
+
+/// Layered cabinet: back panel, side frame, top light strip and one board per icon row.
+struct ShelfCabinetView: View {
+    let palette: SkinPalette
+    let grid: HomeGridMetrics
+    let iconMode: IconGridMode
+    let offset: Double
+
+    var body: some View {
+        GeometryReader { proxy in
+            let size = proxy.size
+            let frameWidth = size.width * 0.035
+            let boardHeight = max(size.height * 0.011, 4)
+            ZStack(alignment: .topLeading) {
+                LinearGradient(colors: [palette.interiorTop, palette.interiorBottom], startPoint: .top, endPoint: .bottom)
+
+                // Light strip glow under the top frame.
+                LinearGradient(
+                    colors: [palette.lightStrip.opacity(0.75), palette.lightStrip.opacity(0)],
+                    startPoint: .top, endPoint: .bottom
+                )
+                .frame(height: size.height * 0.18)
+
+                let surfaces = ShelfLayout.shelfSurfaces(for: grid, mode: iconMode, offset: offset)
+                ForEach(Array(surfaces.enumerated()), id: \.offset) { _, surface in
+                    ShelfBoard(palette: palette, height: boardHeight)
+                        .frame(width: size.width - frameWidth * 2)
+                        .offset(x: frameWidth, y: surface * size.height)
+                }
+
+                ShelfBoard(palette: palette, height: boardHeight * 1.6)
+                    .frame(width: size.width - frameWidth * 2)
+                    .offset(x: frameWidth, y: ShelfLayout.dockSurface(for: grid, offset: offset) * size.height)
+
+                HStack {
+                    Rectangle().fill(palette.frame.gradient).frame(width: frameWidth)
+                    Spacer()
+                    Rectangle().fill(palette.frame.gradient).frame(width: frameWidth)
+                }
+                Rectangle().fill(palette.frame.gradient).frame(height: frameWidth * 1.4)
+            }
+        }
+        .allowsHitTesting(false)
+    }
+}
+
+private struct ShelfBoard: View {
+    let palette: SkinPalette
+    let height: CGFloat
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Rectangle().fill(palette.board).frame(height: height)
+            Rectangle().fill(palette.boardEdge).frame(height: max(height * 0.35, 1.5))
+        }
+        .shadow(color: .black.opacity(0.22), radius: height * 0.9, x: 0, y: height * 0.8)
+    }
+}
+
+/// Prop shelf mode: stickers sit on the boards; tapping one sends it to the cover.
+private struct PropShelfView: View {
+    let grid: HomeGridMetrics
+    let iconMode: IconGridMode
+    let offset: Double
+    let size: CGSize
+    let onPick: (String) -> Void
+
+    var body: some View {
+        let surfaces = ShelfLayout.shelfSurfaces(for: grid, mode: iconMode, offset: offset)
+        let perRow = 4
+        let itemSize = min(size.width * 0.15, size.height * grid.rowPitch * 0.7)
+        ForEach(Array(StickerCatalog.all.enumerated()), id: \.element.id) { index, sticker in
+            let row = index / perRow
+            if row < surfaces.count {
+                let column = index % perRow
+                let x = size.width * (0.17 + Double(column) * 0.22)
+                let y = surfaces[row] * size.height - itemSize / 2
+                Button {
+                    onPick(sticker.id)
+                } label: {
+                    StickerElementView(sticker: StickerContent(stickerID: sticker.id), width: itemSize)
+                        .overlay(alignment: .topTrailing) {
+                            if sticker.isPro { ProBadge().offset(x: 6, y: -6) }
+                        }
+                }
+                .buttonStyle(.plain)
+                .position(x: x, y: y)
+                .accessibilityLabel(Text("Add sticker to door"))
+            }
+        }
+    }
+}
+
+struct ProBadge: View {
+    var body: some View {
+        Text(verbatim: "PRO")
+            .font(.system(size: 8, weight: .heavy, design: .rounded))
+            .padding(.horizontal, 4)
+            .padding(.vertical, 2)
+            .background(Capsule().fill(Color(hex: 0x1C1C1E)))
+            .foregroundStyle(Color(hex: 0xF3D27A))
+    }
+}

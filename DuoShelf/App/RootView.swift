@@ -1,0 +1,36 @@
+import SwiftUI
+import ThemeCanvasCore
+
+struct RootView: View {
+    @Environment(ProjectLibrary.self) private var library
+    @State private var editor: EditorModel?
+
+    var body: some View {
+        Group {
+            if let editor {
+                WorkspaceView(editor: editor, onOpenProject: open)
+                    .id(editor.project.id)
+            } else {
+                ProgressView()
+            }
+        }
+        .task {
+            await library.load()
+            if editor == nil, let first = library.projects.first {
+                open(first)
+            }
+        }
+    }
+
+    private func open(_ project: DuoProject) {
+        editor?.flushSave()
+        let model = EditorModel(project: project, library: library)
+        #if DEBUG
+        // Launch with `-DuoShelfStartInside` to open straight into the cabinet (UI checks).
+        if ProcessInfo.processInfo.arguments.contains("-DuoShelfStartInside") {
+            model.activeLayer = .inside
+        }
+        #endif
+        editor = model
+    }
+}

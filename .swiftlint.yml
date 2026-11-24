@@ -1,0 +1,32 @@
+included:
+  - DuoShelf
+  - Packages/ThemeCanvasCore/Sources
+  - Packages/ThemeCanvasCore/Tests
+
+disabled_rules:
+  - todo
+  - trailing_comma
+
+opt_in_rules:
+  - empty_count
+  - first_where
+  - modifier_order
+  - redundant_nil_coalescing
+  - sorted_first_last
+
+line_length:
+  warning: 140
+  error: 200
+  ignores_comments: true
+
+identifier_name:
+  min_length: 1
+
+type_body_length:
+  warning: 400
+
+file_length:
+  warning: 600
+
+function_body_length:
+  warning: 80

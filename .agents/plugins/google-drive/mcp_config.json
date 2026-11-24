@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "google-drive": {
+      "command": "/Users/fujiasen/.hermes/node/bin/npx",
+      "args": [
+        "-y",
+        "@piotr-agier/google-drive-mcp"
+      ],
+      "env": {
+        "GOOGLE_DRIVE_OAUTH_CREDENTIALS": "/Users/fujiasen/.config/google-drive-mcp/gcp-oauth.keys.json",
+        "PATH": "/Users/fujiasen/.hermes/node/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
+      }
+    }
+  }
+}

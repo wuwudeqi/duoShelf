@@ -1,0 +1,132 @@
+import Foundation
+
+/// One item placed on a canvas layer: a photo, a sticky note or a sticker.
+///
+/// Elements are stored in back-to-front order; the last element in an array
+/// is drawn on top.
+public struct CanvasElement: Identifiable, Codable, Hashable, Sendable {
+    public var id: UUID
+    public var content: ElementContent
+    public var transform: ElementTransform
+    /// Width of the element at scale 1, as a fraction of the canvas width.
+    public var baseWidth: Double
+
+    public init(
+        id: UUID = UUID(),
+        content: ElementContent,
+        transform: ElementTransform = ElementTransform(),
+        baseWidth: Double? = nil
+    ) {
+        self.id = id
+        self.content = content
+        self.transform = transform
+        self.baseWidth = baseWidth ?? content.defaultBaseWidth
+    }
+}
+
+public enum ElementContent: Codable, Hashable, Sendable {
+    case photo(PhotoContent)
+    case note(NoteContent)
+    case sticker(StickerContent)
+
+    public var defaultBaseWidth: Double {
+        switch self {
+        case .photo: 0.42
+        case .note: 0.38
+        case .sticker: 0.18
+        }
+    }
+}
+
+// MARK: - Photo
+
+public enum PhotoFrameStyle: String, Codable, CaseIterable, Sendable {
+    case polaroid
+    case film
+    case tornPaper
+    case plain
+}
+
+public struct PhotoContent: Codable, Hashable, Sendable {
+    /// File name of the image inside the project's asset folder.
+    public var assetName: String
+    public var frame: PhotoFrameStyle
+    /// Width divided by height of the source image.
+    public var aspectRatio: Double
+
+    public init(assetName: String, frame: PhotoFrameStyle = .polaroid, aspectRatio: Double) {
+        self.assetName = assetName
+        self.frame = frame
+        self.aspectRatio = aspectRatio
+    }
+}
+
+// MARK: - Sticky note
+
+public enum PaperStyle: String, Codable, CaseIterable, Sendable {
+    case kraft
+    case grid
+    case stickyNote
+    case receipt
+}
+
+public enum NoteFastener: String, Codable, CaseIterable, Sendable {
+    case tape
+    case magnet
+}
+
+public enum InkColor: String, Codable, CaseIterable, Sendable {
+    case charcoal
+    case vintageRed
+    case markerBlue
+}
+
+public enum StrokeWidth: String, Codable, CaseIterable, Sendable {
+    case fine
+    case bold
+}
+
+/// A freehand stroke. Points are normalized to the note's own bounds so the
+/// doodle scales with the note.
+public struct DoodleStroke: Identifiable, Codable, Hashable, Sendable {
+    public var id: UUID
+    public var ink: InkColor
+    public var width: StrokeWidth
+    public var points: [NormPoint]
+
+    public init(id: UUID = UUID(), ink: InkColor, width: StrokeWidth, points: [NormPoint]) {
+        self.id = id
+        self.ink = ink
+        self.width = width
+        self.points = points
+    }
+}
+
+public struct NoteContent: Codable, Hashable, Sendable {
+    public var paper: PaperStyle
+    public var fastener: NoteFastener
+    public var text: String
+    public var strokes: [DoodleStroke]
+
+    public init(
+        paper: PaperStyle = .stickyNote,
+        fastener: NoteFastener = .tape,
+        text: String = "",
+        strokes: [DoodleStroke] = []
+    ) {
+        self.paper = paper
+        self.fastener = fastener
+        self.text = text
+        self.strokes = strokes
+    }
+}
+
+// MARK: - Sticker
+
+public struct StickerContent: Codable, Hashable, Sendable {
+    public var stickerID: String
+
+    public init(stickerID: String) {
+        self.stickerID = stickerID
+    }
+}

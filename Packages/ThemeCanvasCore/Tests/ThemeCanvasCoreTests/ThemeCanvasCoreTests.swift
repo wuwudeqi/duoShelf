@@ -148,6 +148,13 @@ struct ProGateTests {
         #expect(!ProGate.requiresPro(ProjectPresets.starter(), quality: .stillImages))
     }
 
+    @Test func spatial3DIsFreeButNeedsIOS26() {
+        #expect(!ProGate.requiresPro(ProjectPresets.starter(), quality: .spatial3D))
+        #expect(!ExportQuality.spatial3D.isAvailable(onMajorOSVersion: 18))
+        #expect(ExportQuality.spatial3D.isAvailable(onMajorOSVersion: 26))
+        #expect(ExportQuality.stillImages.isAvailable(onMajorOSVersion: 17))
+    }
+
     @Test func livePhotoAlwaysNeedsPro() {
         #expect(ProGate.requiresPro(ProjectPresets.starter(), quality: .livePhoto))
     }

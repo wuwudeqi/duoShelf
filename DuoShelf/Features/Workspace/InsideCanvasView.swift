@@ -137,6 +137,7 @@ private struct PropShelfView: View {
                 .buttonStyle(.plain)
                 .position(x: x, y: y)
                 .accessibilityLabel(Text("Add sticker to door"))
+                .accessibilityIdentifier("prop.\(sticker.id)")
             }
         }
     }

@@ -14,6 +14,7 @@ struct WorkspaceView: View {
     @State private var showDrawer = false
     @State private var showProjects = false
     @State private var showAlignment = false
+    @State private var showExport = false
     @State private var noteTarget: NoteEditTarget?
 
     var body: some View {
@@ -45,6 +46,10 @@ struct WorkspaceView: View {
             NoteEditorView(editor: editor, elementID: target.id)
                 .presentationDetents([.medium, .large])
         }
+        .sheet(isPresented: $showExport) {
+            ExportFlowView(editor: editor)
+                .presentationDetents([.large])
+        }
         .sensoryFeedback(.selection, trigger: editor.selectedElementID)
         .sensoryFeedback(.impact(flexibility: .soft, intensity: 0.6), trigger: editor.changeCount)
         .sensoryFeedback(.impact(weight: .medium), trigger: editor.activeLayer)
@@ -58,6 +63,7 @@ struct WorkspaceView: View {
                 Image(systemName: "square.grid.2x2")
             }
             .accessibilityLabel(Text("My Works"))
+            .accessibilityIdentifier("projectsButton")
 
             Menu {
                 Picker("Device", selection: $editor.device) {
@@ -73,15 +79,21 @@ struct WorkspaceView: View {
                 }
                 .font(.footnote.weight(.medium))
             }
+            .accessibilityIdentifier("deviceMenu")
 
             Spacer()
 
             Button(action: editor.undo) { Image(systemName: "arrow.uturn.backward") }
                 .disabled(!editor.canUndo)
                 .accessibilityLabel(Text("Undo"))
+                .accessibilityIdentifier("undoButton")
             Button(action: editor.redo) { Image(systemName: "arrow.uturn.forward") }
                 .disabled(!editor.canRedo)
                 .accessibilityLabel(Text("Redo"))
+                .accessibilityIdentifier("redoButton")
+            Button { showExport = true } label: { Image(systemName: "square.and.arrow.down") }
+                .accessibilityLabel(Text("Save Wallpaper"))
+                .accessibilityIdentifier("saveButton")
         }
         .font(.title3)
         .tint(.white)
@@ -132,6 +144,7 @@ struct WorkspaceView: View {
                         .symbolVariant(showAlignment ? .fill : .none)
                 }
                 .accessibilityLabel(Text("Shelf Alignment"))
+                .accessibilityIdentifier("alignmentToggle")
             }
 
             if showAlignment {
@@ -157,6 +170,7 @@ struct WorkspaceView: View {
                 }
                 .buttonStyle(.bordered)
                 .foregroundStyle(.white)
+                .accessibilityIdentifier("doorToggle")
             }
 
             Spacer()
@@ -167,6 +181,7 @@ struct WorkspaceView: View {
                     .padding(.horizontal, 8)
             }
             .buttonStyle(.borderedProminent)
+            .accessibilityIdentifier("addButton")
         }
         .tint(.white)
         .foregroundStyle(.black)

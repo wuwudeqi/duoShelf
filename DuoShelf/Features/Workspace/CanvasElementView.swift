@@ -53,6 +53,7 @@ struct CanvasElementView: View {
             .position(x: transform.center.x * canvasSize.width, y: transform.center.y * canvasSize.height)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(element.accessibilityLabel)
+            .accessibilityIdentifier(element.accessibilityID)
             .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
@@ -91,6 +92,13 @@ struct CanvasElementView: View {
 }
 
 extension CanvasElement {
+    var accessibilityID: String {
+        switch content {
+        case .photo: "element.photo"
+        case .note: "element.note"
+        case let .sticker(sticker): "element.sticker.\(sticker.stickerID)"
+        }
+    }
     var accessibilityLabel: Text {
         switch content {
         case .photo: Text("Photo")

@@ -26,6 +26,13 @@ struct PropDrawerView: View {
 
     var body: some View {
         VStack(spacing: 14) {
+            HStack {
+                Text("Add to Your Shelf").font(.headline)
+                Spacer()
+                Button("Done") { dismiss() }
+                    .accessibilityIdentifier("drawer.done")
+            }
+
             Picker("Category", selection: $tab) {
                 ForEach(DrawerTab.allCases) { Text($0.title).tag($0) }
             }
@@ -63,6 +70,7 @@ struct PropDrawerView: View {
                         .overlay(alignment: .topTrailing) { if sticker.isPro { ProBadge() } }
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("drawer.sticker.\(sticker.id)")
             }
         }
     }
@@ -78,6 +86,7 @@ struct PropDrawerView: View {
                         .padding(.top, 8)
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("drawer.paper.\(paper.rawValue)")
             }
         }
     }
@@ -124,6 +133,7 @@ struct PropDrawerView: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("drawer.skin.\(skin.rawValue)")
             }
             Text("Try any skin for free. Pro skins unlock when you save.")
                 .font(.caption2)

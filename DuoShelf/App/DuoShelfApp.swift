@@ -20,6 +20,13 @@ enum AppEnvironment {
     }
 
     static func makeProjectStore() -> any ProjectStore {
-        FileProjectStore(rootURL: StorageLocation.projectsDirectory(appGroupID: appGroupID))
+        #if DEBUG
+        // UI tests and demos start from a fresh, throwaway library.
+        if ProcessInfo.processInfo.arguments.contains("-DuoShelfUseTemporaryStore") {
+            let root = FileManager.default.temporaryDirectory.appending(path: "DuoShelfDemo-\(UUID().uuidString)")
+            return FileProjectStore(rootURL: root)
+        }
+        #endif
+        return FileProjectStore(rootURL: StorageLocation.projectsDirectory(appGroupID: appGroupID))
     }
 }

@@ -61,18 +61,28 @@ final class EditorModel {
 
     // MARK: - Element editing
 
+    /// Spots below the lock screen clock where new items land, cycled so
+    /// consecutive additions don't pile up on top of each other.
+    private static let spawnSlots: [NormPoint] = [
+        NormPoint(x: 0.30, y: 0.45), NormPoint(x: 0.70, y: 0.42),
+        NormPoint(x: 0.35, y: 0.70), NormPoint(x: 0.68, y: 0.68),
+        NormPoint(x: 0.50, y: 0.56), NormPoint(x: 0.25, y: 0.86),
+        NormPoint(x: 0.74, y: 0.86),
+    ]
+
     func add(_ content: ElementContent, to layer: CanvasLayer? = nil) {
         let target = layer ?? insertionLayer
-        let jitter = Double.random(in: -0.06...0.06)
+        let existing = elements(in: target)
+        let slot = Self.spawnSlots[existing.count % Self.spawnSlots.count]
         let element = CanvasElement(
             content: content,
             transform: ElementTransform(
-                center: NormPoint(x: 0.5 + jitter, y: 0.45 + jitter),
+                center: NormPoint(x: slot.x + Double.random(in: -0.03...0.03), y: slot.y + Double.random(in: -0.03...0.03)),
                 rotation: Double.random(in: -0.12...0.12)
             ),
             baseWidth: target == .inside ? content.defaultBaseWidth * 0.7 : nil
         )
-        mutate { $0.setElements($0.elements(in: target) + [element], in: target) }
+        mutate { $0.setElements(existing + [element], in: target) }
         selectedElementID = element.id
     }
 
@@ -129,6 +139,20 @@ final class EditorModel {
     func setSkin(_ skin: SkinID) {
         guard skin != project.skin else { return }
         mutate { $0.skin = skin }
+    }
+
+    /// Swaps Pro content for free content so the work can be saved without
+    /// purchasing. Undoable.
+    func convertToFreeVersion() {
+        let isFree: (CanvasElement) -> Bool = { element in
+            guard case let .sticker(sticker) = element.content else { return true }
+            return !(StickerCatalog.definition(for: sticker.stickerID)?.isPro ?? false)
+        }
+        mutate { project in
+            if project.skin.isPro { project.skin = .creamWhite }
+            project.cover = project.cover.filter(isFree)
+            project.inside.decorItems = project.inside.decorItems.filter(isFree)
+        }
     }
 
     func setIconGridMode(_ mode: IconGridMode) {

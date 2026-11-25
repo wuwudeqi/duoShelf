@@ -72,6 +72,20 @@ targets:
             echo "warning: SwiftLint not installed"
           fi
 
+  DuoShelfUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: DuoShelfUITests
+    dependencies:
+      - target: DuoShelf
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).uitests
+        TEST_TARGET_NAME: DuoShelf
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
+
 schemes:
   DuoShelf:
     build:
@@ -79,5 +93,9 @@ schemes:
         DuoShelf: all
     run:
       config: Debug
+    test:
+      config: Debug
+      targets:
+        - DuoShelfUITests
     archive:
       config: Release

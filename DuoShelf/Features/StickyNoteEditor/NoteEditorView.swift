@@ -19,6 +19,7 @@ struct NoteEditorView: View {
                 Section("Text") {
                     TextField("Write something…", text: $draft.text, axis: .vertical)
                         .lineLimit(2...6)
+                        .accessibilityIdentifier("noteText")
                 }
                 Section("Paper") {
                     Picker("Paper", selection: $draft.paper) {

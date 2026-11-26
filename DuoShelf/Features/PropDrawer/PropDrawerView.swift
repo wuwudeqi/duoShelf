@@ -16,74 +16,236 @@ private enum DrawerTab: String, CaseIterable, Identifiable {
     }
 }
 
+private enum StickerFilter: Hashable, CaseIterable, Identifiable {
+    case all
+    case collection(StickerCollection)
+
+    static var allCases: [StickerFilter] {
+        [.all] + StickerCollection.allCases.map { .collection($0) }
+    }
+
+    var id: Self { self }
+
+    var title: LocalizedStringKey {
+        switch self {
+        case .all: "All"
+        case .collection(.couple): "Couple"
+        case .collection(.pets): "Pets"
+        case .collection(.desk): "Desk"
+        case .collection(.retro): "Retro"
+        }
+    }
+
+    var symbolName: String {
+        switch self {
+        case .all: "sparkles"
+        case .collection(.couple): "heart.fill"
+        case .collection(.pets): "pawprint.fill"
+        case .collection(.desk): "desktopcomputer"
+        case .collection(.retro): "star.fill"
+        }
+    }
+
+    var stickers: [StickerDefinition] {
+        switch self {
+        case .all: StickerCatalog.all
+        case let .collection(collection): StickerCatalog.stickers(in: collection)
+        }
+    }
+}
+
 /// Bottom drawer available on both layers, so users never have to flip back
 /// and forth just to add something.
 struct PropDrawerView: View {
     let editor: EditorModel
     @Environment(\.dismiss) private var dismiss
     @State private var tab: DrawerTab = .stickers
+    @State private var stickerFilter: StickerFilter = .all
     @State private var photoItem: PhotosPickerItem?
 
     var body: some View {
         VStack(spacing: 14) {
-            HStack {
-                Text("Add to Your Shelf").font(.headline)
-                Spacer()
-                Button("Done") { dismiss() }
-                    .accessibilityIdentifier("drawer.done")
-            }
+            header
 
             Picker("Category", selection: $tab) {
                 ForEach(DrawerTab.allCases) { Text($0.title).tag($0) }
             }
             .pickerStyle(.segmented)
 
-            Text(destinationHint)
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .frame(maxWidth: .infinity, alignment: .leading)
-
-            ScrollView {
-                switch tab {
-                case .stickers: stickerGrid
-                case .notes: notePapers
-                case .photos: photoPicker
-                case .skins: skinList
+            ScrollView(showsIndicators: false) {
+                Group {
+                    switch tab {
+                    case .stickers: stickersSection
+                    case .notes: notePapers
+                    case .photos: photoPicker
+                    case .skins: skinGallery
+                    }
                 }
+                .padding(.bottom, 16)
             }
         }
-        .padding(16)
+        .padding(.horizontal, 16)
+        .padding(.top, 16)
+        .background(Color(hex: 0x151518).ignoresSafeArea())
+        .preferredColorScheme(.dark)
+    }
+
+    // MARK: - Header
+
+    private var header: some View {
+        HStack(alignment: .center, spacing: 10) {
+            VStack(alignment: .leading, spacing: 3) {
+                Text("Add to Your Shelf")
+                    .font(.headline.weight(.semibold))
+                    .foregroundStyle(.white)
+                HStack(spacing: 5) {
+                    Image(systemName: editor.insertionLayer == .cover ? "lock.fill" : "square.grid.2x2.fill")
+                        .font(.system(size: 10, weight: .semibold))
+                    Text(destinationHint)
+                        .font(.caption)
+                }
+                .foregroundStyle(.white.opacity(0.6))
+            }
+
+            Spacer()
+
+            Button("Done") { dismiss() }
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.white)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 7)
+                .background(Capsule().fill(.white.opacity(0.12)))
+                .overlay(Capsule().strokeBorder(.white.opacity(0.14), lineWidth: 0.75))
+                .accessibilityIdentifier("drawer.done")
+        }
     }
 
     private var destinationHint: LocalizedStringKey {
         editor.insertionLayer == .cover ? "Adds to the cabinet door (lock screen)" : "Adds to the home screen shelves"
     }
 
-    private var stickerGrid: some View {
-        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 4), spacing: 14) {
-            ForEach(StickerCatalog.all) { sticker in
-                Button {
-                    editor.add(.sticker(StickerContent(stickerID: sticker.id)))
-                    dismiss()
-                } label: {
-                    StickerElementView(sticker: StickerContent(stickerID: sticker.id), width: 60)
-                        .overlay(alignment: .topTrailing) { if sticker.isPro { ProBadge() } }
+    // MARK: - Stickers
+
+    private var stickersSection: some View {
+        VStack(spacing: 14) {
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(StickerFilter.allCases) { filter in
+                        let isSelected = stickerFilter == filter
+                        Button {
+                            withAnimation(.snappy(duration: 0.22)) {
+                                stickerFilter = filter
+                            }
+                        } label: {
+                            HStack(spacing: 5) {
+                                Image(systemName: filter.symbolName)
+                                    .font(.system(size: 11, weight: .semibold))
+                                Text(filter.title)
+                                    .font(.caption.weight(.semibold))
+                            }
+                            .foregroundStyle(isSelected ? Color.black : Color.white.opacity(0.8))
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 7)
+                            .background(
+                                Capsule().fill(isSelected ? Color.white : Color.white.opacity(0.08))
+                            )
+                            .overlay(
+                                Capsule().strokeBorder(
+                                    isSelected ? Color.clear : Color.white.opacity(0.12),
+                                    lineWidth: 0.75
+                                )
+                            )
+                        }
+                        .buttonStyle(.plain)
+                    }
                 }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("drawer.sticker.\(sticker.id)")
+                .padding(.vertical, 2)
+            }
+
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 4), spacing: 10) {
+                ForEach(stickerFilter.stickers) { sticker in
+                    Button {
+                        editor.add(.sticker(StickerContent(stickerID: sticker.id)))
+                        dismiss()
+                    } label: {
+                        ZStack {
+                            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                                .fill(
+                                    LinearGradient(
+                                        colors: [.white.opacity(0.09), .white.opacity(0.04)],
+                                        startPoint: .top,
+                                        endPoint: .bottom
+                                    )
+                                )
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                                        .strokeBorder(.white.opacity(0.1), lineWidth: 0.75)
+                                )
+                            StickerElementView(sticker: StickerContent(stickerID: sticker.id), width: 54)
+                                .padding(8)
+                        }
+                        .aspectRatio(1, contentMode: .fit)
+                        .overlay(alignment: .topTrailing) {
+                            if sticker.isPro {
+                                ProBadge()
+                                    .padding(6)
+                            }
+                        }
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("drawer.sticker.\(sticker.id)")
+                }
             }
         }
     }
 
+    // MARK: - Notes
+
     private var notePapers: some View {
-        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 2), spacing: 14) {
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 2), spacing: 12) {
             ForEach(PaperStyle.allCases, id: \.self) { paper in
+                let fastener: NoteFastener = paper == .grid ? .magnet : .tape
                 Button {
-                    editor.add(.note(NoteContent(paper: paper, fastener: paper == .grid ? .magnet : .tape, text: "")))
+                    editor.add(.note(NoteContent(paper: paper, fastener: fastener, text: "")))
                     dismiss()
                 } label: {
-                    NoteElementView(note: NoteContent(paper: paper, text: "Aa"), width: 110)
-                        .padding(.top, 8)
+                    VStack(spacing: 10) {
+                        ZStack {
+                            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                .fill(.black.opacity(0.28))
+                                .frame(height: 128)
+                            NoteElementView(
+                                note: NoteContent(paper: paper, fastener: fastener, text: "Aa"),
+                                width: paper == .receipt ? 78 : 94
+                            )
+                            .padding(.top, 6)
+                        }
+
+                        HStack {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(paper.drawerTitle)
+                                    .font(.subheadline.weight(.semibold))
+                                    .foregroundStyle(.white)
+                                Text(fastener == .magnet ? "Magnet pin" : "Washi tape")
+                                    .font(.caption2)
+                                    .foregroundStyle(.white.opacity(0.55))
+                            }
+                            Spacer()
+                            Image(systemName: "plus.circle.fill")
+                                .font(.body)
+                                .foregroundStyle(.white.opacity(0.5))
+                        }
+                        .padding(.horizontal, 4)
+                    }
+                    .padding(10)
+                    .background(
+                        RoundedRectangle(cornerRadius: 18, style: .continuous)
+                            .fill(.white.opacity(0.06))
+                    )
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 18, style: .continuous)
+                            .strokeBorder(.white.opacity(0.1), lineWidth: 0.75)
+                    )
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("drawer.paper.\(paper.rawValue)")
@@ -91,53 +253,187 @@ struct PropDrawerView: View {
         }
     }
 
+    // MARK: - Photos
+
     private var photoPicker: some View {
-        PhotosPicker(selection: $photoItem, matching: .images) {
-            Label("Choose from Library", systemImage: "photo.on.rectangle.angled")
-                .frame(maxWidth: .infinity)
-                .padding()
-        }
-        .buttonStyle(.bordered)
-        .onChange(of: photoItem) { _, item in
-            guard let item else { return }
-            Task {
-                if let data = try? await item.loadTransferable(type: Data.self) {
-                    await editor.addPhoto(data: data)
+        VStack(spacing: 12) {
+            PhotosPicker(selection: $photoItem, matching: .images) {
+                VStack(spacing: 14) {
+                    ZStack {
+                        Circle()
+                            .fill(
+                                RadialGradient(
+                                    colors: [.white.opacity(0.18), .white.opacity(0.03)],
+                                    center: .center,
+                                    startRadius: 4,
+                                    endRadius: 38
+                                )
+                            )
+                            .frame(width: 68, height: 68)
+                        Image(systemName: "photo.on.rectangle.angled")
+                            .font(.system(size: 28, weight: .medium))
+                            .foregroundStyle(.white)
+                    }
+
+                    VStack(spacing: 4) {
+                        Text("Choose from Library")
+                            .font(.headline)
+                            .foregroundStyle(.white)
+                        Text("Frame photos as Polaroid, Film Strip, or Torn Paper")
+                            .font(.caption)
+                            .foregroundStyle(.white.opacity(0.6))
+                            .multilineTextAlignment(.center)
+                    }
+
+                    Text("Browse Photos")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.black)
+                        .padding(.horizontal, 18)
+                        .padding(.vertical, 8)
+                        .background(Capsule().fill(.white))
                 }
-                photoItem = nil
-                dismiss()
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 26)
+                .padding(.horizontal, 20)
+                .background(
+                    RoundedRectangle(cornerRadius: 22, style: .continuous)
+                        .fill(.white.opacity(0.06))
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: 22, style: .continuous)
+                        .strokeBorder(.white.opacity(0.14), style: StrokeStyle(lineWidth: 1, dash: [6, 5]))
+                )
+            }
+            .buttonStyle(.plain)
+            .onChange(of: photoItem) { _, item in
+                guard let item else { return }
+                Task {
+                    if let data = try? await item.loadTransferable(type: Data.self) {
+                        await editor.addPhoto(data: data)
+                    }
+                    photoItem = nil
+                    dismiss()
+                }
             }
         }
     }
 
-    private var skinList: some View {
-        VStack(spacing: 10) {
-            ForEach(SkinID.allCases, id: \.self) { skin in
-                Button {
-                    editor.setSkin(skin)
-                } label: {
-                    HStack {
-                        HStack(spacing: 3) {
-                            MaterialSurface(spec: skin.doorMaterial)
-                            MaterialSurface(spec: skin.interiorMaterial)
-                        }
-                        .frame(width: 52, height: 48)
-                        .clipShape(RoundedRectangle(cornerRadius: 6))
-                        Text(skin.displayName)
-                        if skin.isPro { ProBadge() }
-                        Spacer()
-                        if editor.project.skin == skin {
-                            Image(systemName: "checkmark.circle.fill").foregroundStyle(.tint)
-                        }
-                    }
-                    .contentShape(Rectangle())
+    // MARK: - Skins
+
+    private var skinGallery: some View {
+        VStack(spacing: 14) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 2), spacing: 12) {
+                ForEach(SkinID.allCases, id: \.self) { skin in
+                    SkinGalleryCard(
+                        skin: skin,
+                        isSelected: editor.project.skin == skin,
+                        onSelect: { editor.setSkin(skin) }
+                    )
+                    .accessibilityIdentifier("drawer.skin.\(skin.rawValue)")
                 }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("drawer.skin.\(skin.rawValue)")
             }
-            Text("Try any skin for free. Pro skins unlock when you save.")
-                .font(.caption2)
-                .foregroundStyle(.secondary)
+
+            HStack(spacing: 6) {
+                Image(systemName: "sparkles")
+                    .font(.caption2)
+                    .foregroundStyle(Color(hex: 0xF3D27A))
+                Text("Try any skin for free. Pro skins unlock when you save.")
+                    .font(.caption2)
+                    .foregroundStyle(.white.opacity(0.6))
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 7)
+            .background(Capsule().fill(.white.opacity(0.05)))
+        }
+    }
+}
+
+// MARK: - Skin Gallery Card
+
+private struct SkinGalleryCard: View {
+    let skin: SkinID
+    let isSelected: Bool
+    let onSelect: () -> Void
+
+    var body: some View {
+        Button(action: onSelect) {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(spacing: 6) {
+                    skinThumbnail(isCover: true)
+                    skinThumbnail(isCover: false)
+                }
+                .frame(height: 112)
+
+                HStack(spacing: 6) {
+                    Text(skin.displayName)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.white)
+                        .lineLimit(1)
+                    if skin.isPro {
+                        ProBadge()
+                    }
+                    Spacer(minLength: 0)
+                    if isSelected {
+                        Image(systemName: "checkmark.circle.fill")
+                            .font(.body)
+                            .foregroundStyle(Color(hex: 0xF3D27A))
+                    }
+                }
+            }
+            .padding(10)
+            .background(
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .fill(isSelected ? .white.opacity(0.11) : .white.opacity(0.06))
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .strokeBorder(
+                        isSelected ? Color(hex: 0xF3D27A).opacity(0.85) : .white.opacity(0.1),
+                        lineWidth: isSelected ? 1.5 : 0.75
+                    )
+            )
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func skinThumbnail(isCover: Bool) -> some View {
+        ZStack(alignment: .bottom) {
+            Group {
+                if isCover, let image = BackdropCatalog.coverImage(for: skin) {
+                    image.resizable().scaledToFill()
+                } else if !isCover, let image = BackdropCatalog.insideImage(for: skin) {
+                    image.resizable().scaledToFill()
+                } else {
+                    MaterialSurface(spec: isCover ? skin.doorMaterial : skin.interiorMaterial)
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .clipped()
+
+            Text(isCover ? "Cover" : "Inside")
+                .font(.system(size: 8, weight: .semibold, design: .rounded))
+                .foregroundStyle(.white.opacity(0.9))
+                .padding(.horizontal, 5)
+                .padding(.vertical, 2)
+                .background(Capsule().fill(.black.opacity(0.45)))
+                .padding(.bottom, 5)
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                .strokeBorder(.white.opacity(0.16), lineWidth: 0.75)
+        )
+    }
+}
+
+private extension PaperStyle {
+    var drawerTitle: LocalizedStringKey {
+        switch self {
+        case .kraft: "Kraft"
+        case .grid: "Grid"
+        case .stickyNote: "Sticky"
+        case .receipt: "Receipt"
         }
     }
 }

@@ -28,11 +28,22 @@ struct ExportFlowView: View {
             Group {
                 switch stage {
                 case .choose: chooser
-                case .paywall: paywall
-                case .exporting: exportingView
-                case .saved: guide
+                case .paywall:
+                    ExportPaywallView {
+                        editor.convertToFreeVersion()
+                        quality = .stillImages
+                        startExport()
+                    }
+                case .exporting:
+                    ExportProgressCard(value: progressValue, status: progressStatus)
+                case .saved:
+                    ExportGuideView(wallpapers: renderedWallpapers, lockScreenStep: lockScreenStep) {
+                        dismiss()
+                    }
                 }
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(Color(hex: 0x141417).ignoresSafeArea())
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -52,6 +63,7 @@ struct ExportFlowView: View {
             }
             .animation(.snappy, value: stage)
         }
+        .preferredColorScheme(.dark)
     }
 
     private var title: LocalizedStringKey {
@@ -67,6 +79,8 @@ struct ExportFlowView: View {
 
     private var chooser: some View {
         VStack(spacing: 16) {
+            exportSummaryHeader
+
             VStack(spacing: 10) {
                 ForEach(ExportQuality.allCases, id: \.self) { option in
                     tierRow(option)
@@ -76,13 +90,22 @@ struct ExportFlowView: View {
             if editor.device.isFoldable {
                 Toggle("Also save outer Home Screen (3rd image)", isOn: $includeOuterHome)
                     .font(.subheadline)
-                    .padding(.horizontal, 6)
+                    .padding(14)
+                    .exportCard(radius: 14)
             }
 
             if ProGate.requiresPro(editor.project, quality: .stillImages) {
-                Label("This work uses Pro items. You can try them freely; unlocking is needed to save.", systemImage: "info.circle")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
+                HStack(spacing: 10) {
+                    Image(systemName: "crown.fill")
+                        .font(.subheadline)
+                        .foregroundStyle(Color(hex: 0xF3D27A))
+                    Text("This work uses Pro items. You can try them freely; unlocking is needed to save.")
+                        .font(.footnote)
+                        .foregroundStyle(.white.opacity(0.75))
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(12)
+                .exportCard(radius: 14, fill: Color(hex: 0xF3D27A).opacity(0.1), stroke: Color(hex: 0xF3D27A).opacity(0.28))
             }
 
             Spacer()
@@ -95,147 +118,103 @@ struct ExportFlowView: View {
                     startExport()
                 }
             } label: {
-                Text("Save to Photos").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6)
+                Label("Save to Photos", systemImage: "square.and.arrow.down")
+                    .font(.headline)
+                    .foregroundStyle(.black)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 14)
+                    .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(.white))
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.plain)
             .accessibilityIdentifier("export.save")
         }
-        .padding()
+        .padding(18)
+    }
+
+    private var exportSummaryHeader: some View {
+        HStack(spacing: 14) {
+            HStack(spacing: 4) {
+                miniLayerThumb(isCover: true)
+                miniLayerThumb(isCover: false)
+            }
+            .frame(width: 64, height: 52)
+
+            VStack(alignment: .leading, spacing: 3) {
+                Text(editor.project.skin.displayName)
+                    .font(.headline)
+                    .foregroundStyle(.white)
+                Text(verbatim: "\(editor.device.displayName) · 2 wallpapers")
+                    .font(.caption)
+                    .foregroundStyle(.white.opacity(0.6))
+            }
+
+            Spacer()
+        }
+        .padding(12)
+        .exportCard(radius: 16)
+    }
+
+    private func miniLayerThumb(isCover: Bool) -> some View {
+        Group {
+            if isCover, let image = BackdropCatalog.coverImage(for: editor.project.skin) {
+                image.resizable().scaledToFill()
+            } else if !isCover, let image = BackdropCatalog.insideImage(for: editor.project.skin) {
+                image.resizable().scaledToFill()
+            } else {
+                MaterialSurface(spec: isCover ? editor.project.skin.doorMaterial : editor.project.skin.interiorMaterial)
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).strokeBorder(.white.opacity(0.18), lineWidth: 0.5))
     }
 
     private func tierRow(_ option: ExportQuality) -> some View {
         let available = option.isAvailable(onMajorOSVersion: osMajorVersion)
+        let isSelected = quality == option
         return Button {
-            quality = option
+            withAnimation(.snappy(duration: 0.2)) { quality = option }
         } label: {
             HStack(spacing: 14) {
-                Image(systemName: option.symbolName)
-                    .font(.title2)
-                    .frame(width: 36)
-                VStack(alignment: .leading, spacing: 2) {
+                ZStack {
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .fill(.white.opacity(isSelected ? 0.16 : 0.07))
+                        .frame(width: 44, height: 44)
+                    Image(systemName: option.symbolName)
+                        .font(.title3.weight(.semibold))
+                        .foregroundStyle(isSelected ? Color(hex: 0xF3D27A) : .white.opacity(0.85))
+                }
+
+                VStack(alignment: .leading, spacing: 3) {
                     HStack(spacing: 6) {
-                        Text(option.displayName).font(.headline)
+                        Text(option.displayName).font(.headline).foregroundStyle(.white)
                         if option.requiresPro { ProBadge() }
                     }
                     Text(available ? option.detail : "Requires iOS 26 or later")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.white.opacity(0.6))
                         .multilineTextAlignment(.leading)
                 }
+
                 Spacer()
-                Image(systemName: quality == option ? "checkmark.circle.fill" : "circle")
-                    .foregroundStyle(quality == option ? Color.accentColor : .secondary)
+
+                Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+                    .font(.title3)
+                    .foregroundStyle(isSelected ? Color(hex: 0xF3D27A) : .white.opacity(0.3))
             }
             .padding(14)
-            .background(RoundedRectangle(cornerRadius: 14).fill(.white.opacity(quality == option ? 0.12 : 0.05)))
+            .exportCard(
+                radius: 18,
+                fill: .white.opacity(isSelected ? 0.11 : 0.05),
+                stroke: isSelected ? Color(hex: 0xF3D27A).opacity(0.85) : .white.opacity(0.1),
+                lineWidth: isSelected ? 1.5 : 0.75
+            )
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .disabled(!available)
         .opacity(available ? 1 : 0.4)
         .accessibilityIdentifier("export.tier.\(option.rawValue)")
-    }
-
-    // MARK: - Paywall
-
-    private var paywall: some View {
-        VStack(spacing: 18) {
-            Image(systemName: "crown.fill")
-                .font(.system(size: 48))
-                .foregroundStyle(Color(hex: 0xF3D27A).gradient)
-                .padding(.top, 12)
-            Text("Unlock everything, once and forever").font(.title3.bold())
-            VStack(alignment: .leading, spacing: 10) {
-                Label("All 6 cabinet skins", systemImage: "paintpalette")
-                Label("Live wallpapers with light sweeps", systemImage: "livephoto")
-                Label("Pro stickers and every future theme pack", systemImage: "sparkles")
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-
-            Spacer()
-
-            Button {} label: {
-                Text("Unlock for ¥18").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6)
-            }
-            .buttonStyle(.borderedProminent)
-            .disabled(true)
-            Text("Purchasing is connected in stage 4.").font(.caption2).foregroundStyle(.secondary)
-
-            Button("Use free skin and save still images") {
-                editor.convertToFreeVersion()
-                quality = .stillImages
-                startExport()
-            }
-            .accessibilityIdentifier("paywall.useFree")
-        }
-        .padding()
-    }
-
-    // MARK: - Exporting progress
-
-    private var exportingView: some View {
-        VStack(spacing: 20) {
-            Spacer()
-            ProgressView(value: progressValue)
-                .progressViewStyle(.linear)
-                .frame(maxWidth: 260)
-            Text(progressStatus)
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-            Spacer()
-        }
-        .padding()
-    }
-
-    // MARK: - Setup guide
-
-    private var guide: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            Label(
-                "\(renderedWallpapers.count) wallpapers saved to Photos",
-                systemImage: "checkmark.seal.fill"
-            )
-            .font(.headline)
-            .foregroundStyle(.green)
-
-            HStack(spacing: 12) {
-                ForEach(Array(renderedWallpapers.enumerated()), id: \.element.id) { index, item in
-                    VStack(spacing: 6) {
-                        Image(uiImage: item.image)
-                            .resizable()
-                            .scaledToFit()
-                            .frame(height: 140)
-                            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                            .overlay(alignment: .topLeading) {
-                                Text(verbatim: "\(index + 1)")
-                                    .font(.caption.bold())
-                                    .frame(width: 22, height: 22)
-                                    .background(Circle().fill(.black.opacity(0.75)))
-                                    .foregroundStyle(.white)
-                                    .padding(6)
-                            }
-                        Text(item.title)
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
-                    }
-                }
-            }
-            .frame(maxWidth: .infinity)
-
-            GuideStep(number: 1, text: lockScreenStep)
-            GuideStep(number: 2, text: "Tap Add, choose Customize Home Screen, pick image ②, turn off Blur, then Done.")
-
-            Spacer()
-
-            Button {
-                dismiss()
-            } label: {
-                Text("Done").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6)
-            }
-            .buttonStyle(.borderedProminent)
-            .accessibilityIdentifier("guide.done")
-        }
-        .padding()
     }
 
     private var lockScreenStep: LocalizedStringKey {
@@ -334,6 +313,233 @@ struct ExportFlowView: View {
     }
 }
 
+// MARK: - Paywall
+
+private struct ExportPaywallView: View {
+    let onUseFree: () -> Void
+
+    var body: some View {
+        VStack(spacing: 18) {
+            heroCard
+
+            VStack(spacing: 12) {
+                PaywallBenefitRow(symbol: "paintpalette.fill", title: "All 6 cabinet skins",
+                                  subtitle: "24K Gold, Clear Acrylic, Matte Black & Cyber Gradient")
+                PaywallBenefitRow(symbol: "livephoto", title: "Live wallpapers with light sweeps",
+                                  subtitle: "Smooth 2-second wake animation and Spatial 3D")
+                PaywallBenefitRow(symbol: "sparkles", title: "Pro stickers and every future theme pack",
+                                  subtitle: "Collectible figurines unlocked across all works")
+            }
+            .padding(16)
+            .exportCard(radius: 20, fill: .white.opacity(0.05))
+
+            Spacer()
+
+            VStack(spacing: 10) {
+                Button {} label: {
+                    Text("Unlock for ¥18")
+                        .font(.headline)
+                        .foregroundStyle(Color(hex: 0x1A150D))
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 14)
+                        .background(
+                            RoundedRectangle(cornerRadius: 16, style: .continuous).fill(
+                                LinearGradient(
+                                    colors: [Color(hex: 0xF8E096), Color(hex: 0xD9A43B)],
+                                    startPoint: .topLeading, endPoint: .bottomTrailing
+                                )
+                            )
+                        )
+                }
+                .buttonStyle(.plain)
+                .disabled(true)
+                .opacity(0.65)
+
+                Text("Purchasing is connected in stage 4.").font(.caption2).foregroundStyle(.white.opacity(0.5))
+
+                Button("Use free skin and save still images", action: onUseFree)
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(.white.opacity(0.9))
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 10)
+                    .background(Capsule().fill(.white.opacity(0.08)))
+                    .accessibilityIdentifier("paywall.useFree")
+            }
+        }
+        .padding(18)
+    }
+
+    private var heroCard: some View {
+        VStack(spacing: 14) {
+            ZStack {
+                Circle()
+                    .fill(RadialGradient(
+                        colors: [Color(hex: 0xF3D27A).opacity(0.38), .clear],
+                        center: .center, startRadius: 6, endRadius: 56
+                    ))
+                    .frame(width: 112, height: 112)
+                Circle()
+                    .fill(LinearGradient(
+                        colors: [Color(hex: 0x3A2F18), Color(hex: 0x1E1910)],
+                        startPoint: .topLeading, endPoint: .bottomTrailing
+                    ))
+                    .frame(width: 72, height: 72)
+                    .overlay(Circle().strokeBorder(Color(hex: 0xF3D27A).opacity(0.65), lineWidth: 1.5))
+                Image(systemName: "crown.fill")
+                    .font(.system(size: 32, weight: .semibold))
+                    .foregroundStyle(LinearGradient(
+                        colors: [Color(hex: 0xFFF2C6), Color(hex: 0xD9A43B)],
+                        startPoint: .top, endPoint: .bottom
+                    ))
+            }
+
+            VStack(spacing: 6) {
+                Text("Unlock everything, once and forever")
+                    .font(.title3.bold())
+                    .foregroundStyle(.white)
+                    .multilineTextAlignment(.center)
+                Text("One-time purchase · No subscription")
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(Color(hex: 0xF3D27A))
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 4)
+                    .background(Capsule().fill(Color(hex: 0xF3D27A).opacity(0.14)))
+            }
+        }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 20)
+            .padding(.horizontal, 16)
+            .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(
+                LinearGradient(colors: [Color(hex: 0x262117), Color(hex: 0x1A1815)], startPoint: .top, endPoint: .bottom)
+            ))
+            .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(Color(hex: 0xF3D27A).opacity(0.28), lineWidth: 1))
+    }
+}
+
+private struct PaywallBenefitRow: View {
+    let symbol: String
+    let title: LocalizedStringKey
+    let subtitle: LocalizedStringKey
+
+    var body: some View {
+        HStack(spacing: 12) {
+            ZStack {
+                Circle()
+                    .fill(Color(hex: 0xF3D27A).opacity(0.14))
+                    .frame(width: 34, height: 34)
+                Image(systemName: symbol)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Color(hex: 0xF3D27A))
+            }
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(.subheadline.weight(.semibold)).foregroundStyle(.white)
+                Text(subtitle).font(.caption2).foregroundStyle(.white.opacity(0.55))
+            }
+            Spacer(minLength: 0)
+        }
+    }
+}
+
+// MARK: - Progress & Guide
+
+private struct ExportProgressCard: View {
+    let value: Double
+    let status: LocalizedStringKey
+
+    var body: some View {
+        VStack(spacing: 22) {
+            Spacer()
+            VStack(spacing: 18) {
+                ZStack {
+                    Circle().stroke(.white.opacity(0.1), lineWidth: 6).frame(width: 78, height: 78)
+                    Circle()
+                        .trim(from: 0, to: value)
+                        .stroke(Color(hex: 0xF3D27A).gradient, style: StrokeStyle(lineWidth: 6, lineCap: .round))
+                        .rotationEffect(.degrees(-90))
+                        .frame(width: 78, height: 78)
+                        .animation(.easeOut(duration: 0.25), value: value)
+                    Text(verbatim: "\(Int(value * 100))%").font(.headline.monospacedDigit()).foregroundStyle(.white)
+                }
+
+                ProgressView(value: value).progressViewStyle(.linear).tint(Color(hex: 0xF3D27A)).frame(maxWidth: 220)
+                Text(status).font(.subheadline).foregroundStyle(.white.opacity(0.75))
+            }
+            .padding(28)
+            .exportCard(radius: 24)
+            Spacer()
+        }
+        .padding()
+    }
+}
+
+private struct ExportGuideView: View {
+    let wallpapers: [RenderedWallpaper]
+    let lockScreenStep: LocalizedStringKey
+    let onDone: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            HStack(spacing: 10) {
+                Image(systemName: "checkmark.seal.fill")
+                    .font(.title3)
+                    .foregroundStyle(Color(hex: 0x4CD964))
+                Text("\(wallpapers.count) wallpapers saved to Photos")
+                    .font(.headline)
+                    .foregroundStyle(.white)
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 10)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .exportCard(radius: 14, fill: Color(hex: 0x4CD964).opacity(0.12), stroke: Color(hex: 0x4CD964).opacity(0.28))
+
+            HStack(spacing: 14) {
+                ForEach(Array(wallpapers.enumerated()), id: \.element.id) { index, item in
+                    VStack(spacing: 8) {
+                        Image(uiImage: item.image)
+                            .resizable()
+                            .scaledToFit()
+                            .frame(height: 156)
+                            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                            .padding(4)
+                            .exportCard(radius: 20, fill: Color(hex: 0x0B0B0D), stroke: .white.opacity(0.2), lineWidth: 1)
+                            .shadow(color: .black.opacity(0.4), radius: 10, x: 0, y: 6)
+                            .overlay(alignment: .topLeading) {
+                                Text(verbatim: "\(index + 1)")
+                                    .font(.caption.bold())
+                                    .frame(width: 24, height: 24)
+                                    .background(Circle().fill(.black.opacity(0.78)))
+                                    .overlay(Circle().strokeBorder(.white.opacity(0.3), lineWidth: 0.75))
+                                    .foregroundStyle(.white)
+                                    .padding(10)
+                            }
+                        Text(item.title).font(.caption.weight(.medium)).foregroundStyle(.white.opacity(0.75))
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity)
+
+            VStack(alignment: .leading, spacing: 14) {
+                GuideStep(number: 1, text: lockScreenStep)
+                Divider().overlay(.white.opacity(0.1))
+                GuideStep(number: 2, text: "Tap Add, choose Customize Home Screen, pick image ②, turn off Blur, then Done.")
+            }
+            .padding(16)
+            .exportCard(radius: 18)
+
+            Spacer()
+
+        Button(action: onDone) {
+            Text("Done").font(.headline).foregroundStyle(.black)
+                .frame(maxWidth: .infinity).padding(.vertical, 14)
+                .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(.white))
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("guide.done")
+        }
+        .padding(18)
+    }
+}
+
 private struct GuideStep: View {
     let number: Int
     let text: LocalizedStringKey
@@ -341,11 +547,27 @@ private struct GuideStep: View {
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
             Text(verbatim: "\(number)")
-                .font(.headline)
-                .frame(width: 28, height: 28)
-                .background(Circle().fill(.white.opacity(0.15)))
-            Text(text).font(.subheadline)
+                .font(.subheadline.bold())
+                .foregroundStyle(.black)
+                .frame(width: 26, height: 26)
+                .background(Circle().fill(.white))
+            Text(text)
+                .font(.subheadline)
+                .foregroundStyle(.white.opacity(0.9))
+                .fixedSize(horizontal: false, vertical: true)
         }
+    }
+}
+
+private extension View {
+    func exportCard(
+        radius: CGFloat,
+        fill: Color = .white.opacity(0.06),
+        stroke: Color = .white.opacity(0.1),
+        lineWidth: CGFloat = 0.75
+    ) -> some View {
+        background(RoundedRectangle(cornerRadius: radius, style: .continuous).fill(fill))
+            .overlay(RoundedRectangle(cornerRadius: radius, style: .continuous).strokeBorder(stroke, lineWidth: lineWidth))
     }
 }
 

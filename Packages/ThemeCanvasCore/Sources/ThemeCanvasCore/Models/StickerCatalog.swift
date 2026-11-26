@@ -59,7 +59,7 @@ public enum StickerCatalog {
         make(.couple, "cherries"),
         make(.couple, "bear"),
         make(.couple, "cloud"),
-        make(.couple, "ticket", artwork: false, symbol: "ticket.fill"),
+        make(.couple, "ticket"),
         make(.couple, "lock", pro: true),
         make(.couple, "rings", pro: true),
         make(.couple, "gift", pro: true),
@@ -80,7 +80,7 @@ public enum StickerCatalog {
         make(.desk, "succulent"),
         make(.desk, "lamp"),
         make(.desk, "keycap"),
-        make(.desk, "floppy", artwork: false, symbol: "sdcard.fill"),
+        make(.desk, "floppy"),
         make(.desk, "camera", pro: true),
         make(.desk, "vinyl", pro: true),
 
@@ -90,7 +90,7 @@ public enum StickerCatalog {
         make(.retro, "bolt"),
         make(.retro, "music"),
         make(.retro, "tape"),
-        make(.retro, "star", artwork: false, symbol: "star.fill"),
+        make(.retro, "star"),
         make(.retro, "crown", pro: true),
         make(.retro, "cassette", pro: true),
     ]

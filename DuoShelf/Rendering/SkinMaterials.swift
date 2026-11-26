@@ -11,6 +11,17 @@ enum MaterialKind: Float {
     case cyber = 4
 }
 
+/// Physical shelf finish used by `PerspectiveShelfPlank` so shelves blend
+/// seamlessly into each skin's CGI 3D cabinet interior.
+enum ShelfMaterialStyle: Sendable {
+    case warmPlaster
+    case oiledWalnut
+    case matteAnodized
+    case brushedGold
+    case frostedGlass
+    case cyberNeon
+}
+
 /// Parameters for one painted surface of the cabinet.
 struct MaterialSpec {
     let kind: MaterialKind
@@ -38,12 +49,16 @@ struct Cabinet3DTheme {
     let underShelfGlow: Color
     let underShelfGlowOpacity: Double
     let aoStrength: Double
+    let aoColor: Color
     let bezelOuter: Color
     let bezelInner: Color
     let handleMetalLight: Color
     let handleMetalDark: Color
     let isFrostedDoor: Bool
     let usesWoodTexture: Bool
+    let shelfStyle: ShelfMaterialStyle
+    let shelfFrontInset: Double
+    let shelfBackInset: Double
 }
 
 extension SkinID {
@@ -99,13 +114,15 @@ extension SkinID {
                 ceilingColor: Color(hex: 0xF8F2E7), floorNear: Color(hex: 0xE6DAC6), floorFar: Color(hex: 0xC8B9A1),
                 backWallTop: Color(hex: 0xFAF4E8), backWallBottom: Color(hex: 0xE3D6C1),
                 ledCore: Color(hex: 0xFFFDF7), ledGlow: Color(hex: 0xFFE8BC),
-                shelfTopNear: Color(hex: 0xF4ECDD), shelfTopFar: Color(hex: 0xD8C9B0),
-                shelfFrontTop: Color(hex: 0xE8DCC7), shelfFrontBottom: Color(hex: 0xBBA98D),
-                shelfHighlight: Color.white.opacity(0.85),
-                underShelfGlow: Color(hex: 0xFFE9BF), underShelfGlowOpacity: 0.35, aoStrength: 0.30,
+                shelfTopNear: Color(hex: 0xF3E6D1), shelfTopFar: Color(hex: 0xD2BC9C),
+                shelfFrontTop: Color(hex: 0xE9D9C0), shelfFrontBottom: Color(hex: 0xC1A886),
+                shelfHighlight: Color(hex: 0xFFFBF2).opacity(0.88),
+                underShelfGlow: Color(hex: 0xFFE6BA), underShelfGlowOpacity: 0.24,
+                aoStrength: 0.34, aoColor: Color(hex: 0x594025),
                 bezelOuter: Color(hex: 0xF6EFE2), bezelInner: Color(hex: 0xC4B49A),
                 handleMetalLight: Color(hex: 0xF3E6CC), handleMetalDark: Color(hex: 0xB69D76),
-                isFrostedDoor: false, usesWoodTexture: false
+                isFrostedDoor: false, usesWoodTexture: false,
+                shelfStyle: .warmPlaster, shelfFrontInset: 0.042, shelfBackInset: 0.135
             )
         case .walnut:
             Cabinet3DTheme(
@@ -113,13 +130,15 @@ extension SkinID {
                 ceilingColor: Color(hex: 0x4A2D1A), floorNear: Color(hex: 0x5C3922), floorFar: Color(hex: 0x2F1A0D),
                 backWallTop: Color(hex: 0xF0E2CC), backWallBottom: Color(hex: 0xCCB596),
                 ledCore: Color(hex: 0xFFF8E5), ledGlow: Color(hex: 0xFFD48A),
-                shelfTopNear: Color(hex: 0x8C5B38), shelfTopFar: Color(hex: 0x4E2E19),
-                shelfFrontTop: Color(hex: 0x7A4D2E), shelfFrontBottom: Color(hex: 0x3E2312),
-                shelfHighlight: Color(hex: 0xFFE3B8).opacity(0.55),
-                underShelfGlow: Color(hex: 0xFFD58C), underShelfGlowOpacity: 0.45, aoStrength: 0.44,
+                shelfTopNear: Color(hex: 0x7A4B2A), shelfTopFar: Color(hex: 0x3B200F),
+                shelfFrontTop: Color(hex: 0x6D4123), shelfFrontBottom: Color(hex: 0x2B1609),
+                shelfHighlight: Color(hex: 0xFFE0A8).opacity(0.62),
+                underShelfGlow: Color(hex: 0xFFD07E), underShelfGlowOpacity: 0.50,
+                aoStrength: 0.54, aoColor: Color(hex: 0x170B04),
                 bezelOuter: Color(hex: 0x6E472C), bezelInner: Color(hex: 0x2C180C),
                 handleMetalLight: Color(hex: 0xF0D290), handleMetalDark: Color(hex: 0x8F6B32),
-                isFrostedDoor: false, usesWoodTexture: true
+                isFrostedDoor: false, usesWoodTexture: true,
+                shelfStyle: .oiledWalnut, shelfFrontInset: 0.056, shelfBackInset: 0.145
             )
         case .matteBlack:
             Cabinet3DTheme(
@@ -127,13 +146,15 @@ extension SkinID {
                 ceilingColor: Color(hex: 0x232529), floorNear: Color(hex: 0x26282C), floorFar: Color(hex: 0x0E0F11),
                 backWallTop: Color(hex: 0x2F3136), backWallBottom: Color(hex: 0x141518),
                 ledCore: Color(hex: 0xFFF6E3), ledGlow: Color(hex: 0xFFCE85),
-                shelfTopNear: Color(hex: 0x454850), shelfTopFar: Color(hex: 0x1C1D21),
-                shelfFrontTop: Color(hex: 0x393B42), shelfFrontBottom: Color(hex: 0x131417),
-                shelfHighlight: Color(hex: 0xFFE8C2).opacity(0.45),
-                underShelfGlow: Color(hex: 0xFFCC80), underShelfGlowOpacity: 0.52, aoStrength: 0.58,
+                shelfTopNear: Color(hex: 0x363940), shelfTopFar: Color(hex: 0x141519),
+                shelfFrontTop: Color(hex: 0x2E3138), shelfFrontBottom: Color(hex: 0x0E0F12),
+                shelfHighlight: Color(hex: 0xFFE2B3).opacity(0.46),
+                underShelfGlow: Color(hex: 0xFFC572), underShelfGlowOpacity: 0.54,
+                aoStrength: 0.66, aoColor: .black,
                 bezelOuter: Color(hex: 0x35373D), bezelInner: Color(hex: 0x0A0B0C),
                 handleMetalLight: Color(hex: 0x62656E), handleMetalDark: Color(hex: 0x1A1B1E),
-                isFrostedDoor: false, usesWoodTexture: false
+                isFrostedDoor: false, usesWoodTexture: false,
+                shelfStyle: .matteAnodized, shelfFrontInset: 0.046, shelfBackInset: 0.118
             )
         case .gold24k:
             Cabinet3DTheme(
@@ -141,13 +162,15 @@ extension SkinID {
                 ceilingColor: Color(hex: 0x8A631D), floorNear: Color(hex: 0xB88A30), floorFar: Color(hex: 0x4A320C),
                 backWallTop: Color(hex: 0x332418), backWallBottom: Color(hex: 0x140E09),
                 ledCore: Color(hex: 0xFFF9E6), ledGlow: Color(hex: 0xFFDA7A),
-                shelfTopNear: Color(hex: 0xE6BD63), shelfTopFar: Color(hex: 0x8A631B),
-                shelfFrontTop: Color(hex: 0xF3D47E), shelfFrontBottom: Color(hex: 0x8F6619),
-                shelfHighlight: Color(hex: 0xFFF7D6).opacity(0.9),
-                underShelfGlow: Color(hex: 0xFFDF85), underShelfGlowOpacity: 0.58, aoStrength: 0.55,
+                shelfTopNear: Color(hex: 0xE5BA5C), shelfTopFar: Color(hex: 0x6E4C12),
+                shelfFrontTop: Color(hex: 0xF8DF95), shelfFrontBottom: Color(hex: 0x7A5312),
+                shelfHighlight: Color(hex: 0xFFF9DC).opacity(0.95),
+                underShelfGlow: Color(hex: 0xFFD978), underShelfGlowOpacity: 0.58,
+                aoStrength: 0.62, aoColor: Color(hex: 0x140B03),
                 bezelOuter: Color(hex: 0xF0CE74), bezelInner: Color(hex: 0x6E4D12),
                 handleMetalLight: Color(hex: 0xFFF4C7), handleMetalDark: Color(hex: 0x996E1B),
-                isFrostedDoor: false, usesWoodTexture: false
+                isFrostedDoor: false, usesWoodTexture: false,
+                shelfStyle: .brushedGold, shelfFrontInset: 0.048, shelfBackInset: 0.148
             )
         case .acrylic:
             Cabinet3DTheme(
@@ -155,13 +178,15 @@ extension SkinID {
                 ceilingColor: Color(hex: 0xEBF7FF), floorNear: Color(hex: 0xC5E2F5), floorFar: Color(hex: 0x69A3C9),
                 backWallTop: Color(hex: 0xE8F6FF), backWallBottom: Color(hex: 0x7EB4D8),
                 ledCore: Color(hex: 0xFFFFFF), ledGlow: Color(hex: 0xA8E0FF),
-                shelfTopNear: Color(hex: 0xFFFFFF).opacity(0.75), shelfTopFar: Color(hex: 0xA4D4F2).opacity(0.45),
-                shelfFrontTop: Color(hex: 0xFFFFFF).opacity(0.92), shelfFrontBottom: Color(hex: 0x7CB5DA).opacity(0.85),
-                shelfHighlight: Color.white.opacity(0.95),
-                underShelfGlow: Color(hex: 0xBCE8FF), underShelfGlowOpacity: 0.65, aoStrength: 0.28,
+                shelfTopNear: Color(hex: 0xEBF8FF).opacity(0.46), shelfTopFar: Color(hex: 0x8CC8EB).opacity(0.22),
+                shelfFrontTop: Color(hex: 0xFFFFFF).opacity(0.92), shelfFrontBottom: Color(hex: 0x86C3E6).opacity(0.72),
+                shelfHighlight: Color.white,
+                underShelfGlow: Color(hex: 0xB8ECFF), underShelfGlowOpacity: 0.56,
+                aoStrength: 0.22, aoColor: Color(hex: 0x1C4B6E),
                 bezelOuter: Color(hex: 0xEFF8FF), bezelInner: Color(hex: 0x528BB3),
                 handleMetalLight: Color(hex: 0xFFFFFF), handleMetalDark: Color(hex: 0x8DB2CC),
-                isFrostedDoor: true, usesWoodTexture: false
+                isFrostedDoor: true, usesWoodTexture: false,
+                shelfStyle: .frostedGlass, shelfFrontInset: 0.042, shelfBackInset: 0.145
             )
         case .cyberGradient:
             Cabinet3DTheme(
@@ -169,13 +194,15 @@ extension SkinID {
                 ceilingColor: Color(hex: 0x1D164A), floorNear: Color(hex: 0x2D165C), floorFar: Color(hex: 0x0B061E),
                 backWallTop: Color(hex: 0x1C1447), backWallBottom: Color(hex: 0x09061A),
                 ledCore: Color(hex: 0xD6FAFF), ledGlow: Color(hex: 0x2BD2FF),
-                shelfTopNear: Color(hex: 0x3E2675), shelfTopFar: Color(hex: 0x160D33),
-                shelfFrontTop: Color(hex: 0xFF4FB8), shelfFrontBottom: Color(hex: 0x8F1D74),
-                shelfHighlight: Color(hex: 0x99F3FF).opacity(0.9),
-                underShelfGlow: Color(hex: 0xFF3CAC), underShelfGlowOpacity: 0.72, aoStrength: 0.55,
+                shelfTopNear: Color(hex: 0x2A1854).opacity(0.88), shelfTopFar: Color(hex: 0x0D0722).opacity(0.92),
+                shelfFrontTop: Color(hex: 0x3A1D6E), shelfFrontBottom: Color(hex: 0x14092B),
+                shelfHighlight: Color(hex: 0x5CF2FF).opacity(0.96),
+                underShelfGlow: Color(hex: 0xFF2FA8), underShelfGlowOpacity: 0.76,
+                aoStrength: 0.64, aoColor: Color(hex: 0x060212),
                 bezelOuter: Color(hex: 0x6236B8), bezelInner: Color(hex: 0x140A33),
                 handleMetalLight: Color(hex: 0x5CE6FF), handleMetalDark: Color(hex: 0xA0268C),
-                isFrostedDoor: false, usesWoodTexture: false
+                isFrostedDoor: false, usesWoodTexture: false,
+                shelfStyle: .cyberNeon, shelfFrontInset: 0.052, shelfBackInset: 0.145
             )
         }
     }

@@ -1,65 +1,60 @@
 import SwiftUI
 import ThemeCanvasCore
 
-/// Simulated iOS Lock Screen chrome (Dynamic Island, clock, bottom buttons)
-/// overlaid on the cover canvas so users can keep photos and notes unobstructed.
+/// Simulated iOS Lock Screen chrome (Dynamic Island, translucent glass clock,
+/// frosted bottom quick actions) overlaid on the cover canvas so users can keep
+/// photos and notes unobstructed.
 struct LockScreenOcclusionOverlay: View {
     var body: some View {
         GeometryReader { proxy in
             let w = proxy.size.width
             let h = proxy.size.height
-            ZStack {
-                // Status bar & Dynamic Island
-                VStack(spacing: 0) {
-                    ZStack {
-                        Capsule()
-                            .fill(.black)
-                            .frame(width: w * 0.28, height: max(h * 0.032, 16))
-                        HStack {
-                            Text(verbatim: "9:41")
-                                .font(.system(size: max(w * 0.034, 10), weight: .semibold))
-                            Spacer()
-                            HStack(spacing: 4) {
-                                Image(systemName: "cellularbars")
-                                Image(systemName: "wifi")
-                                Image(systemName: "battery.100")
-                            }
-                            .font(.system(size: max(w * 0.028, 9)))
-                        }
-                        .foregroundStyle(.white.opacity(0.92))
-                        .padding(.horizontal, w * 0.07)
-                    }
-                    .padding(.top, h * 0.018)
+            VStack(spacing: 0) {
+                SimulatedStatusBar(width: w, height: h)
+                    .padding(.top, h * 0.017)
 
-                    // Date & large Lock Screen clock
-                    VStack(spacing: 2) {
-                        Text(verbatim: "Friday, Nov 27")
-                            .font(.system(size: max(w * 0.048, 12), weight: .semibold, design: .rounded))
-                        Text(verbatim: "09:41")
-                            .font(.system(size: max(w * 0.23, 46), weight: .bold, design: .rounded))
-                            .monospacedDigit()
-                            .tracking(-1.5)
-                    }
-                    .foregroundStyle(.white.opacity(0.92))
-                    .shadow(color: .black.opacity(0.35), radius: 8, y: 2)
-                    .padding(.top, h * 0.036)
+                // Lock glyph, date & translucent glass Lock Screen clock
+                VStack(spacing: max(h * 0.003, 1.5)) {
+                    Image(systemName: "lock.fill")
+                        .font(.system(size: max(w * 0.032, 9), weight: .semibold))
+                        .foregroundStyle(.white.opacity(0.82))
+                        .padding(.bottom, 1)
 
-                    Spacer()
+                    Text(verbatim: "Friday, Nov 27")
+                        .font(.system(size: max(w * 0.046, 12), weight: .semibold, design: .rounded))
+                        .foregroundStyle(.white.opacity(0.88))
 
-                    // Bottom Lock Screen quick actions & Home indicator
-                    HStack {
-                        lockControlButton("flashlight.off.fill", size: w * 0.12)
-                        Spacer()
-                        lockControlButton("camera.fill", size: w * 0.12)
-                    }
-                    .padding(.horizontal, w * 0.11)
-                    .padding(.bottom, h * 0.04)
-
-                    Capsule()
-                        .fill(.white.opacity(0.85))
-                        .frame(width: w * 0.35, height: max(h * 0.006, 3))
-                        .padding(.bottom, h * 0.014)
+                    Text(verbatim: "09:41")
+                        .font(.system(size: max(w * 0.235, 48), weight: .bold, design: .rounded))
+                        .monospacedDigit()
+                        .tracking(-2.0)
+                        .foregroundStyle(
+                            LinearGradient(
+                                colors: [.white.opacity(0.96), .white.opacity(0.76)],
+                                startPoint: .top, endPoint: .bottom
+                            )
+                        )
                 }
+                .shadow(color: .black.opacity(0.32), radius: 10, y: 3)
+                .shadow(color: .black.opacity(0.18), radius: 2, y: 1)
+                .padding(.top, h * 0.028)
+
+                Spacer()
+
+                // Bottom frosted glass Lock Screen quick actions
+                HStack {
+                    lockControlButton("flashlight.off.fill", size: w * 0.125)
+                    Spacer()
+                    lockControlButton("camera.fill", size: w * 0.125)
+                }
+                .padding(.horizontal, w * 0.11)
+                .padding(.bottom, h * 0.038)
+
+                Capsule()
+                    .fill(.white.opacity(0.86))
+                    .frame(width: w * 0.35, height: max(h * 0.006, 3))
+                    .shadow(color: .black.opacity(0.25), radius: 2, y: 1)
+                    .padding(.bottom, h * 0.014)
             }
         }
         .allowsHitTesting(false)
@@ -67,33 +62,103 @@ struct LockScreenOcclusionOverlay: View {
 
     private func lockControlButton(_ symbol: String, size: CGFloat) -> some View {
         Circle()
-            .fill(.black.opacity(0.38))
-            .overlay(Circle().strokeBorder(.white.opacity(0.25), lineWidth: 1))
+            .fill(.ultraThinMaterial)
+            .overlay(Circle().fill(Color.black.opacity(0.28)))
+            .overlay(
+                Circle().strokeBorder(
+                    LinearGradient(
+                        colors: [.white.opacity(0.45), .white.opacity(0.12)],
+                        startPoint: .topLeading, endPoint: .bottomTrailing
+                    ),
+                    lineWidth: 0.9
+                )
+            )
             .overlay {
                 Image(systemName: symbol)
-                    .font(.system(size: size * 0.42, weight: .medium))
-                    .foregroundStyle(.white.opacity(0.92))
+                    .font(.system(size: size * 0.41, weight: .medium))
+                    .foregroundStyle(.white.opacity(0.94))
             }
             .frame(width: size, height: size)
+            .shadow(color: .black.opacity(0.26), radius: 6, y: 3)
     }
 }
 
-/// Simulated iOS Home Screen app icons & Dock aligned to `HomeGridMetrics` so
-/// users can visually verify that every icon stands cleanly on a shelf.
+/// Shared status bar & Dynamic Island pill with subtle optical camera lens glint.
+private struct SimulatedStatusBar: View {
+    let width: CGFloat
+    let height: CGFloat
+
+    var body: some View {
+        let islandW = width * 0.285
+        let islandH = max(height * 0.031, 15)
+        ZStack {
+            Capsule()
+                .fill(.black)
+                .overlay(
+                    Capsule().strokeBorder(.white.opacity(0.14), lineWidth: 0.6)
+                )
+                .overlay(alignment: .trailing) {
+                    Circle()
+                        .fill(RadialGradient(
+                            colors: [Color(hex: 0x3D5A99).opacity(0.8), Color(hex: 0x0B0F1A)],
+                            center: .topLeading, startRadius: 0.5, endRadius: islandH * 0.35
+                        ))
+                        .frame(width: islandH * 0.44, height: islandH * 0.44)
+                        .padding(.trailing, islandH * 0.3)
+                }
+                .frame(width: islandW, height: islandH)
+
+            HStack {
+                Text(verbatim: "9:41")
+                    .font(.system(size: max(width * 0.034, 10), weight: .semibold))
+                Spacer()
+                HStack(spacing: 4) {
+                    Image(systemName: "cellularbars")
+                    Image(systemName: "wifi")
+                    Image(systemName: "battery.100")
+                }
+                .font(.system(size: max(width * 0.028, 9), weight: .medium))
+            }
+            .foregroundStyle(.white.opacity(0.94))
+            .shadow(color: .black.opacity(0.32), radius: 2, y: 0.5)
+            .padding(.horizontal, width * 0.068)
+        }
+    }
+}
+
+/// Simulated iOS Home Screen app icons & frosted glass Dock aligned to
+/// `HomeGridMetrics` so users can visually verify that every icon stands cleanly on a shelf.
 struct HomeScreenOcclusionOverlay: View {
     let grid: HomeGridMetrics
     let iconMode: IconGridMode
 
-    private let sampleColors: [UInt32] = [
-        0x34C759, 0x007AFF, 0xFF9500, 0xFF3B30,
-        0x5856D6, 0xAF52DE, 0xFF2D55, 0x5AC8FA,
-        0xFFCC00, 0x30B0C7, 0xA2845E, 0x8E8E93,
+    private struct SampleApp: Sendable {
+        let name: String
+        let symbol: String
+        let topHex: UInt32
+        let bottomHex: UInt32
+    }
+
+    private static let sampleApps: [SampleApp] = [
+        SampleApp(name: "Messages", symbol: "message.fill", topHex: 0x5CE67A, bottomHex: 0x24B34B),
+        SampleApp(name: "Safari", symbol: "safari.fill", topHex: 0x52B8FF, bottomHex: 0x0A74F0),
+        SampleApp(name: "Weather", symbol: "sun.max.fill", topHex: 0x45B3FF, bottomHex: 0x1A6ED8),
+        SampleApp(name: "Calendar", symbol: "calendar", topHex: 0xFF6B63, bottomHex: 0xD92D26),
+        SampleApp(name: "Photos", symbol: "photo.fill", topHex: 0xFFB84D, bottomHex: 0xF05E3E),
+        SampleApp(name: "Camera", symbol: "camera.fill", topHex: 0x8E929B, bottomHex: 0x4A4D54),
+        SampleApp(name: "Music", symbol: "music.note", topHex: 0xFF5E7E, bottomHex: 0xE61F4D),
+        SampleApp(name: "Maps", symbol: "map.fill", topHex: 0x52D99B, bottomHex: 0x1E9E6E),
+        SampleApp(name: "Notes", symbol: "note.text", topHex: 0xFFD84D, bottomHex: 0xE6A117),
+        SampleApp(name: "Clock", symbol: "clock.fill", topHex: 0x3D4047, bottomHex: 0x181A1E),
+        SampleApp(name: "Settings", symbol: "gearshape.fill", topHex: 0xA1A6B0, bottomHex: 0x5B5F69),
+        SampleApp(name: "Mail", symbol: "envelope.fill", topHex: 0x4CA2FF, bottomHex: 0x1B6AE0),
     ]
 
-    private let sampleSymbols: [String] = [
-        "message.fill", "safari.fill", "sun.max.fill", "calendar",
-        "photo.fill", "camera.fill", "music.note", "map.fill",
-        "note.text", "clock.fill", "gearshape.fill", "cloud.fill",
+    private static let dockApps: [SampleApp] = [
+        SampleApp(name: "Phone", symbol: "phone.fill", topHex: 0x5CE67A, bottomHex: 0x24B34B),
+        SampleApp(name: "Safari", symbol: "safari.fill", topHex: 0x52B8FF, bottomHex: 0x0A74F0),
+        SampleApp(name: "Messages", symbol: "message.fill", topHex: 0x5CE67A, bottomHex: 0x24B34B),
+        SampleApp(name: "Music", symbol: "music.note", topHex: 0xFF5E7E, bottomHex: 0xE61F4D),
     ]
 
     var body: some View {
@@ -104,73 +169,113 @@ struct HomeScreenOcclusionOverlay: View {
             let sidePad = w * 0.075
             let usableW = w - sidePad * 2
             let colPitch = usableW / CGFloat(grid.columns)
+            let dockY = h * grid.dockTop
+            let dockH = iconH * 1.24
 
             ZStack(alignment: .topLeading) {
-                // Status bar
-                HStack {
-                    Text(verbatim: "9:41")
-                        .font(.system(size: max(w * 0.034, 10), weight: .semibold))
-                    Spacer()
-                    Image(systemName: "wifi").font(.system(size: max(w * 0.028, 9)))
-                    Image(systemName: "battery.100").font(.system(size: max(w * 0.028, 9)))
-                }
-                .foregroundStyle(.white.opacity(0.85))
-                .padding(.horizontal, w * 0.07)
-                .padding(.top, h * 0.016)
+                SimulatedStatusBar(width: w, height: h)
+                    .padding(.top, h * 0.017)
 
-                // Simulated rows of app icons
+                // Simulated rows of translucent gradient iOS app icons
                 ForEach(0..<grid.rows, id: \.self) { row in
                     let topY = h * (grid.firstRowTop + Double(row) * grid.rowPitch)
                     ForEach(0..<grid.columns, id: \.self) { col in
-                        let idx = (row * grid.columns + col) % sampleColors.count
+                        let app = Self.sampleApps[(row * grid.columns + col) % Self.sampleApps.count]
                         let cx = sidePad + colPitch * (CGFloat(col) + 0.5)
                         VStack(spacing: max(h * 0.004, 2)) {
-                            RoundedRectangle(cornerRadius: iconH * 0.23, style: .continuous)
-                                .fill(Color(hex: sampleColors[idx]).opacity(0.82))
-                                .overlay(
-                                    RoundedRectangle(cornerRadius: iconH * 0.23, style: .continuous)
-                                        .strokeBorder(.white.opacity(0.3), lineWidth: 0.75)
-                                )
-                                .overlay {
-                                    Image(systemName: sampleSymbols[idx])
-                                        .font(.system(size: iconH * 0.44, weight: .medium))
-                                        .foregroundStyle(.white)
-                                }
-                                .frame(width: iconH, height: iconH)
-                                .shadow(color: .black.opacity(0.28), radius: 3, y: 2)
-
+                            appIconView(app: app, size: iconH)
                             if iconMode == .standard {
-                                Capsule()
-                                    .fill(.white.opacity(0.72))
-                                    .frame(width: iconH * 0.65, height: max(h * 0.008, 3))
+                                Text(verbatim: app.name)
+                                    .font(.system(size: max(h * 0.0105, 7), weight: .medium))
+                                    .foregroundStyle(.white.opacity(0.9))
+                                    .lineLimit(1)
+                                    .shadow(color: .black.opacity(0.48), radius: 2, y: 1)
                             }
                         }
-                        .position(x: cx, y: topY + iconH / 2 + (iconMode == .standard ? h * 0.007 : 0))
+                        .position(x: cx, y: topY + iconH / 2 + (iconMode == .standard ? h * 0.008 : 0))
                     }
                 }
 
-                // Simulated translucent Dock
-                let dockY = h * grid.dockTop
-                let dockH = iconH * 1.24
-                RoundedRectangle(cornerRadius: dockH * 0.34, style: .continuous)
-                    .fill(.ultraThinMaterial)
-                    .overlay(
-                        RoundedRectangle(cornerRadius: dockH * 0.34, style: .continuous)
-                            .strokeBorder(.white.opacity(0.28), lineWidth: 1)
-                    )
-                    .overlay {
-                        HStack(spacing: colPitch * 0.25) {
-                            ForEach(0..<4, id: \.self) { i in
-                                RoundedRectangle(cornerRadius: iconH * 0.23, style: .continuous)
-                                    .fill(Color(hex: sampleColors[i]).opacity(0.85))
-                                    .frame(width: iconH * 0.92, height: iconH * 0.92)
-                            }
-                        }
-                    }
-                    .frame(width: w - w * 0.08, height: dockH)
+                // Subtle iOS Home Screen page indicator pill above Dock
+                HStack(spacing: 4) {
+                    Circle().fill(.white.opacity(0.92)).frame(width: 4.5, height: 4.5)
+                    Circle().fill(.white.opacity(0.42)).frame(width: 4, height: 4)
+                    Circle().fill(.white.opacity(0.42)).frame(width: 4, height: 4)
+                }
+                .padding(.horizontal, 8)
+                .padding(.vertical, 4)
+                .background(Capsule().fill(.ultraThinMaterial).opacity(0.85))
+                .position(x: w / 2, y: dockY - max(h * 0.02, 12))
+
+                // Frosted glass iOS Dock
+                frostedDock(w: w, dockH: dockH, iconH: iconH, colPitch: colPitch)
                     .position(x: w / 2, y: dockY + dockH * 0.38)
             }
         }
         .allowsHitTesting(false)
+    }
+
+    private func appIconView(app: SampleApp, size: CGFloat) -> some View {
+        let radius = size * 0.23
+        return RoundedRectangle(cornerRadius: radius, style: .continuous)
+            .fill(LinearGradient(
+                colors: [Color(hex: app.topHex).opacity(0.88), Color(hex: app.bottomHex).opacity(0.86)],
+                startPoint: .top, endPoint: .bottom
+            ))
+            .overlay {
+                // Top glass specular sheen
+                RoundedRectangle(cornerRadius: radius, style: .continuous)
+                    .fill(LinearGradient(
+                        colors: [.white.opacity(0.32), .white.opacity(0.04), .clear],
+                        startPoint: .top, endPoint: .center
+                    ))
+            }
+            .overlay(
+                RoundedRectangle(cornerRadius: radius, style: .continuous)
+                    .strokeBorder(
+                        LinearGradient(
+                            colors: [.white.opacity(0.48), .white.opacity(0.14)],
+                            startPoint: .top, endPoint: .bottom
+                        ),
+                        lineWidth: 0.75
+                    )
+            )
+            .overlay {
+                Image(systemName: app.symbol)
+                    .font(.system(size: size * 0.43, weight: .medium))
+                    .foregroundStyle(.white.opacity(0.96))
+                    .shadow(color: .black.opacity(0.22), radius: 2, y: 1)
+            }
+            .frame(width: size, height: size)
+            .shadow(color: .black.opacity(0.32), radius: 4, y: 2.5)
+    }
+
+    private func frostedDock(w: CGFloat, dockH: CGFloat, iconH: CGFloat, colPitch: CGFloat) -> some View {
+        let radius = dockH * 0.34
+        return RoundedRectangle(cornerRadius: radius, style: .continuous)
+            .fill(.ultraThinMaterial)
+            .overlay(
+                RoundedRectangle(cornerRadius: radius, style: .continuous)
+                    .fill(Color.white.opacity(0.12))
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: radius, style: .continuous)
+                    .strokeBorder(
+                        LinearGradient(
+                            colors: [.white.opacity(0.45), .white.opacity(0.12)],
+                            startPoint: .top, endPoint: .bottom
+                        ),
+                        lineWidth: 1
+                    )
+            )
+            .overlay {
+                HStack(spacing: colPitch * 0.22) {
+                    ForEach(Array(Self.dockApps.enumerated()), id: \.offset) { _, app in
+                        appIconView(app: app, size: iconH * 0.92)
+                    }
+                }
+            }
+            .frame(width: w - w * 0.08, height: dockH)
+            .shadow(color: .black.opacity(0.26), radius: 8, y: 4)
     }
 }

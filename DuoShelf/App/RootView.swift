@@ -34,6 +34,12 @@ struct RootView: View {
             model.activeLayer = .inside
             model.insideMode = .propShelf
         }
+        // `-DuoShelfSkin gold24k` previews a skin (UI checks).
+        let arguments = ProcessInfo.processInfo.arguments
+        if let index = arguments.firstIndex(of: "-DuoShelfSkin"), index + 1 < arguments.count,
+           let skin = SkinID(rawValue: arguments[index + 1]) {
+            model.setSkin(skin)
+        }
         #endif
         editor = model
     }

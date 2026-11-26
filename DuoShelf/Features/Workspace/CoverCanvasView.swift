@@ -10,7 +10,7 @@ struct CoverCanvasView: View {
         let palette = editor.project.skin.palette
         GeometryReader { proxy in
             ZStack {
-                LinearGradient(colors: [palette.doorTop, palette.doorBottom], startPoint: .top, endPoint: .bottom)
+                MaterialSurface(spec: editor.project.skin.doorMaterial)
                 DoorDetails(palette: palette)
                 Color.clear
                     .contentShape(Rectangle())

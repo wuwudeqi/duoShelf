@@ -44,7 +44,7 @@ struct WorkspaceView: View {
         }
         .sheet(item: $noteTarget) { target in
             NoteEditorView(editor: editor, elementID: target.id)
-                .presentationDetents([.medium, .large])
+                .presentationDetents([.large])
         }
         .sheet(isPresented: $showExport) {
             ExportFlowView(editor: editor)

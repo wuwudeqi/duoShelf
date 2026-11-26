@@ -13,7 +13,7 @@ struct InsideCanvasView: View {
         GeometryReader { proxy in
             ZStack {
                 ShelfCabinetView(
-                    palette: project.skin.palette,
+                    skin: project.skin,
                     grid: screen.homeGrid,
                     iconMode: project.inside.iconGridMode,
                     offset: project.inside.shelfYOffset
@@ -52,18 +52,19 @@ struct InsideCanvasView: View {
 
 /// Layered cabinet: back panel, side frame, top light strip and one board per icon row.
 struct ShelfCabinetView: View {
-    let palette: SkinPalette
+    let skin: SkinID
     let grid: HomeGridMetrics
     let iconMode: IconGridMode
     let offset: Double
 
     var body: some View {
+        let palette = skin.palette
         GeometryReader { proxy in
             let size = proxy.size
             let frameWidth = size.width * 0.035
             let boardHeight = max(size.height * 0.011, 4)
             ZStack(alignment: .topLeading) {
-                LinearGradient(colors: [palette.interiorTop, palette.interiorBottom], startPoint: .top, endPoint: .bottom)
+                MaterialSurface(spec: skin.interiorMaterial)
 
                 // Light strip glow under the top frame.
                 LinearGradient(
@@ -74,21 +75,21 @@ struct ShelfCabinetView: View {
 
                 let surfaces = ShelfLayout.shelfSurfaces(for: grid, mode: iconMode, offset: offset)
                 ForEach(Array(surfaces.enumerated()), id: \.offset) { _, surface in
-                    ShelfBoard(palette: palette, height: boardHeight)
+                    ShelfBoard(skin: skin, height: boardHeight)
                         .frame(width: size.width - frameWidth * 2)
                         .offset(x: frameWidth, y: surface * size.height)
                 }
 
-                ShelfBoard(palette: palette, height: boardHeight * 1.6)
+                ShelfBoard(skin: skin, height: boardHeight * 1.6)
                     .frame(width: size.width - frameWidth * 2)
                     .offset(x: frameWidth, y: ShelfLayout.dockSurface(for: grid, offset: offset) * size.height)
 
                 HStack {
-                    Rectangle().fill(palette.frame.gradient).frame(width: frameWidth)
+                    MaterialSurface(spec: skin.frameMaterial).frame(width: frameWidth)
                     Spacer()
-                    Rectangle().fill(palette.frame.gradient).frame(width: frameWidth)
+                    MaterialSurface(spec: skin.frameMaterial).frame(width: frameWidth)
                 }
-                Rectangle().fill(palette.frame.gradient).frame(height: frameWidth * 1.4)
+                MaterialSurface(spec: skin.frameMaterial).frame(height: frameWidth * 1.4)
             }
         }
         .allowsHitTesting(false)
@@ -96,13 +97,13 @@ struct ShelfCabinetView: View {
 }
 
 private struct ShelfBoard: View {
-    let palette: SkinPalette
+    let skin: SkinID
     let height: CGFloat
 
     var body: some View {
         VStack(spacing: 0) {
-            Rectangle().fill(palette.board).frame(height: height)
-            Rectangle().fill(palette.boardEdge).frame(height: max(height * 0.35, 1.5))
+            MaterialSurface(spec: skin.boardMaterial).frame(height: height)
+            Rectangle().fill(skin.palette.boardEdge).frame(height: max(height * 0.35, 1.5))
         }
         .shadow(color: .black.opacity(0.22), radius: height * 0.9, x: 0, y: height * 0.8)
     }

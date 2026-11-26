@@ -117,12 +117,12 @@ struct PropDrawerView: View {
                     editor.setSkin(skin)
                 } label: {
                     HStack {
-                        RoundedRectangle(cornerRadius: 6)
-                            .fill(LinearGradient(
-                                colors: [skin.palette.doorTop, skin.palette.doorBottom],
-                                startPoint: .top, endPoint: .bottom
-                            ))
-                            .frame(width: 34, height: 48)
+                        HStack(spacing: 3) {
+                            MaterialSurface(spec: skin.doorMaterial)
+                            MaterialSurface(spec: skin.interiorMaterial)
+                        }
+                        .frame(width: 52, height: 48)
+                        .clipShape(RoundedRectangle(cornerRadius: 6))
                         Text(skin.displayName)
                         if skin.isPro { ProBadge() }
                         Spacer()

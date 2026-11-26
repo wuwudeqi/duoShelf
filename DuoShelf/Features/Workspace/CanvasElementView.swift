@@ -43,6 +43,23 @@ struct CanvasElementView: View {
                 if case .note = element.content {
                     Button("Edit Note", systemImage: "pencil") { onEditNote(element.id) }
                 }
+                if case let .photo(photo) = element.content {
+                    Menu("Frame", systemImage: "photo.artframe") {
+                        ForEach(PhotoFrameStyle.allCases, id: \.self) { style in
+                            Button {
+                                var updated = photo
+                                updated.frame = style
+                                editor.updateContent(of: element.id, to: .photo(updated))
+                            } label: {
+                                if style == photo.frame {
+                                    Label(style.displayName, systemImage: "checkmark")
+                                } else {
+                                    Text(style.displayName)
+                                }
+                            }
+                        }
+                    }
+                }
                 Button("Bring to Front", systemImage: "square.3.layers.3d.top.filled") {
                     editor.bringToFront(element.id)
                 }

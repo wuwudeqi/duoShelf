@@ -179,23 +179,38 @@ struct PhotoElementView: View {
         let inset = width * insetRatio
         let imageWidth = width - inset * 2
         let imageHeight = imageWidth / max(photo.aspectRatio, 0.1)
-        VStack(spacing: 0) {
-            LocalImage(url: url)
-                .frame(width: imageWidth, height: imageHeight)
-                .clipped()
-                .padding(.horizontal, inset)
-                .padding(.top, inset)
-                .padding(.bottom, photo.frame == .polaroid ? inset * 3.5 : inset)
+        LocalImage(url: url)
+            .frame(width: imageWidth, height: imageHeight)
+            .clipped()
+            .padding(.horizontal, inset)
+            .padding(.top, photo.frame == .film ? inset * 2.2 : inset)
+            .padding(.bottom, bottomInset(inset))
+            .background(frameBackground)
+            .overlay { if photo.frame == .film { FilmSprockets(width: width) } }
+            .mask {
+                if photo.frame == .tornPaper {
+                    TornEdgeShape()
+                } else {
+                    Rectangle()
+                }
+            }
+            .unifiedShadow(depth: width / 120)
+    }
+
+    private func bottomInset(_ inset: CGFloat) -> CGFloat {
+        switch photo.frame {
+        case .polaroid: inset * 3.5
+        case .film: inset * 2.2
+        case .tornPaper: inset * 2
+        case .plain: 0
         }
-        .background(frameBackground)
-        .unifiedShadow(depth: width / 120)
     }
 
     private var insetRatio: CGFloat {
         switch photo.frame {
         case .polaroid: 0.06
-        case .film: 0.08
-        case .tornPaper: 0.05
+        case .film: 0.05
+        case .tornPaper: 0.06
         case .plain: 0
         }
     }
@@ -203,9 +218,66 @@ struct PhotoElementView: View {
     @ViewBuilder
     private var frameBackground: some View {
         switch photo.frame {
-        case .polaroid, .tornPaper, .plain: Color.white
+        case .polaroid, .plain: Color.white
         case .film: Color(hex: 0x1C1C1C)
+        case .tornPaper: Color(hex: 0xC9A774)
         }
+    }
+}
+
+extension PhotoFrameStyle {
+    var displayName: LocalizedStringKey {
+        switch self {
+        case .polaroid: "Polaroid"
+        case .film: "Film Strip"
+        case .tornPaper: "Torn Paper"
+        case .plain: "No Frame"
+        }
+    }
+}
+
+/// Sprocket holes along the top and bottom of a film frame.
+private struct FilmSprockets: View {
+    let width: CGFloat
+
+    var body: some View {
+        let hole = width * 0.045
+        VStack {
+            row(hole: hole)
+            Spacer()
+            row(hole: hole)
+        }
+        .padding(.vertical, hole * 0.5)
+        .allowsHitTesting(false)
+    }
+
+    private func row(hole: CGFloat) -> some View {
+        HStack(spacing: hole * 0.9) {
+            ForEach(0..<9, id: \.self) { _ in
+                RoundedRectangle(cornerRadius: hole * 0.2)
+                    .fill(Color(hex: 0xEDE6D6))
+                    .frame(width: hole, height: hole * 0.8)
+            }
+        }
+    }
+}
+
+/// Rectangle with a ragged, hand-torn bottom edge.
+struct TornEdgeShape: Shape {
+    func path(in rect: CGRect) -> Path {
+        var path = Path()
+        path.move(to: CGPoint(x: rect.minX, y: rect.minY))
+        path.addLine(to: CGPoint(x: rect.maxX, y: rect.minY))
+        let teeth = 14
+        let depth = rect.width * 0.025
+        for index in (0...teeth).reversed() {
+            let x = rect.minX + rect.width * CGFloat(index) / CGFloat(teeth)
+            let jitter = CGFloat((index * 7919) % 5) / 4
+            let y = rect.maxY - (index.isMultiple(of: 2) ? depth * (0.4 + jitter) : 0)
+            path.addLine(to: CGPoint(x: x, y: y))
+        }
+        path.closeSubpath()
+        return path
     }
 }
 

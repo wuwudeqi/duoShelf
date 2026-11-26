@@ -30,6 +30,10 @@ struct RootView: View {
         if ProcessInfo.processInfo.arguments.contains("-DuoShelfStartInside") {
             model.activeLayer = .inside
         }
+        if ProcessInfo.processInfo.arguments.contains("-DuoShelfPropShelf") {
+            model.activeLayer = .inside
+            model.insideMode = .propShelf
+        }
         #endif
         editor = model
     }

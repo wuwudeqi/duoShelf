@@ -29,19 +29,24 @@ struct StickerElementView: View {
 
     var body: some View {
         let definition = StickerCatalog.definition(for: sticker.stickerID)
-        Image(systemName: definition?.symbolName ?? "questionmark.square.dashed")
-            .resizable()
-            .scaledToFit()
-            .foregroundStyle(Color(hex: definition?.tint ?? 0x888888).gradient)
-            .padding(width * 0.08)
-            .frame(width: width, height: width)
-            .background(
-                Circle()
-                    .fill(.white)
-                    .padding(width * 0.02)
-                    .opacity(0.9)
-            )
-            .unifiedShadow(depth: width / 80)
+        Group {
+            if let definition, definition.hasArtwork {
+                definition.image
+                    .resizable()
+                    .interpolation(.high)
+                    .scaledToFit()
+            } else {
+                // Placeholder until the artwork is generated.
+                Image(systemName: definition?.fallbackSymbol ?? "questionmark.square.dashed")
+                    .resizable()
+                    .scaledToFit()
+                    .foregroundStyle(Color(hex: 0xE8A87C).gradient)
+                    .padding(width * 0.14)
+                    .background(Circle().fill(.white.opacity(0.9)).padding(width * 0.04))
+            }
+        }
+        .frame(width: width, height: width)
+        .unifiedShadow(depth: width / 80)
     }
 }
 

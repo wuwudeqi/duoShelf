@@ -8,7 +8,7 @@ let package = Package(
         .library(name: "ThemeCanvasCore", targets: ["ThemeCanvasCore"]),
     ],
     targets: [
-        .target(name: "ThemeCanvasCore"),
+        .target(name: "ThemeCanvasCore", resources: [.process("Resources")]),
         .testTarget(name: "ThemeCanvasCoreTests", dependencies: ["ThemeCanvasCore"]),
     ]
 )

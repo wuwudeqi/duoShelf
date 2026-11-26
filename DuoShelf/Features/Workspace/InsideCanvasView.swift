@@ -118,13 +118,13 @@ private struct PropShelfView: View {
 
     var body: some View {
         let surfaces = ShelfLayout.shelfSurfaces(for: grid, mode: iconMode, offset: offset)
-        let perRow = 4
-        let itemSize = min(size.width * 0.15, size.height * grid.rowPitch * 0.7)
+        let perRow = 6
+        let itemSize = min(size.width * 0.135, size.height * grid.rowPitch * 0.8)
         ForEach(Array(StickerCatalog.all.enumerated()), id: \.element.id) { index, sticker in
             let row = index / perRow
             if row < surfaces.count {
                 let column = index % perRow
-                let x = size.width * (0.17 + Double(column) * 0.22)
+                let x = size.width * (0.115 + Double(column) * 0.154)
                 let y = surfaces[row] * size.height - itemSize / 2
                 Button {
                     onPick(sticker.id)

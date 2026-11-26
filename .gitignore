@@ -12,3 +12,6 @@ xcuserdata/
 
 # macOS
 .DS_Store
+
+# Midjourney raw downloads (large; selected cut-outs live in design/stickers)
+midjourney_session/

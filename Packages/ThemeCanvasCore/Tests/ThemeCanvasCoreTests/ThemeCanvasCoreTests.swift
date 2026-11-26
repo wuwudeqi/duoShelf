@@ -62,7 +62,20 @@ struct CanvasModelTests {
         let ids = StickerCatalog.all.map(\.id)
         #expect(Set(ids).count == ids.count)
         #expect(StickerCatalog.definition(for: "couple.heart") != nil)
+        #expect(StickerCatalog.all.count == 36)
+        for collection in StickerCollection.allCases {
+            #expect(StickerCatalog.stickers(in: collection).count == 9)
+        }
     }
+
+    #if canImport(AppKit)
+    @Test func everyStickerArtworkExistsInBundle() {
+        for sticker in StickerCatalog.all {
+            guard let name = sticker.assetName else { continue }
+            #expect(Bundle.module.image(forResource: name) != nil, "Missing artwork \(name)")
+        }
+    }
+    #endif
 }
 
 @Suite("Undo history")

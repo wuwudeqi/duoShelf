@@ -112,17 +112,11 @@ struct ExportFlowView: View {
 
             Button {
                 let needsPro = ProGate.requiresPro(editor.project, quality: quality)
-                if needsPro && !isProUnlocked {
-                    stage = .paywall
-                } else {
-                    startExport()
-                }
+                if needsPro && !isProUnlocked { stage = .paywall } else { startExport() }
             } label: {
                 Label("Save to Photos", systemImage: "square.and.arrow.down")
-                    .font(.headline)
-                    .foregroundStyle(.black)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 14)
+                    .font(.headline).foregroundStyle(.black)
+                    .frame(maxWidth: .infinity).padding(.vertical, 14)
                     .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(.white))
             }
             .buttonStyle(.plain)
@@ -155,18 +149,20 @@ struct ExportFlowView: View {
     }
 
     private func miniLayerThumb(isCover: Bool) -> some View {
-        Group {
-            if isCover, let image = BackdropCatalog.coverImage(for: editor.project.skin) {
-                image.resizable().scaledToFill()
-            } else if !isCover, let image = BackdropCatalog.insideImage(for: editor.project.skin) {
-                image.resizable().scaledToFill()
-            } else {
-                MaterialSurface(spec: isCover ? editor.project.skin.doorMaterial : editor.project.skin.interiorMaterial)
+        Color.clear
+            .frame(width: 28, height: 50)
+            .overlay {
+                if isCover, let image = BackdropCatalog.coverImage(for: editor.project.skin) {
+                    image.resizable().scaledToFill()
+                } else if !isCover, let image = BackdropCatalog.insideImage(for: editor.project.skin) {
+                    image.resizable().scaledToFill()
+                } else {
+                    MaterialSurface(spec: isCover ? editor.project.skin.doorMaterial : editor.project.skin.interiorMaterial)
+                }
             }
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).strokeBorder(.white.opacity(0.18), lineWidth: 0.5))
+            .clipped()
+            .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).strokeBorder(.white.opacity(0.18), lineWidth: 0.5))
     }
 
     private func tierRow(_ option: ExportQuality) -> some View {
@@ -338,22 +334,25 @@ private struct ExportPaywallView: View {
             VStack(spacing: 10) {
                 Button {} label: {
                     Text("Unlock for ¥18")
-                        .font(.headline)
-                        .foregroundStyle(Color(hex: 0x1A150D))
+                        .font(.headline.weight(.semibold))
+                        .foregroundStyle(Color(hex: 0x161108))
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 14)
                         .background(
                             RoundedRectangle(cornerRadius: 16, style: .continuous).fill(
                                 LinearGradient(
-                                    colors: [Color(hex: 0xF8E096), Color(hex: 0xD9A43B)],
+                                    colors: [Color(hex: 0xF8E096).opacity(0.88), Color(hex: 0xD9A43B).opacity(0.82)],
                                     startPoint: .topLeading, endPoint: .bottomTrailing
                                 )
                             )
                         )
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                                .strokeBorder(Color(hex: 0xFFF2C6).opacity(0.35), lineWidth: 0.75)
+                        )
                 }
                 .buttonStyle(.plain)
                 .disabled(true)
-                .opacity(0.65)
 
                 Text("Purchasing is connected in stage 4.").font(.caption2).foregroundStyle(.white.opacity(0.5))
 

@@ -106,9 +106,10 @@ private struct ProjectGalleryCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             ZStack(alignment: .top) {
-                coverPreview
+                Color.clear
                     .frame(height: 196)
-                    .frame(maxWidth: .infinity)
+                    .overlay { coverPreview }
+                    .clipped()
                     .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                     .overlay(
                         RoundedRectangle(cornerRadius: 14, style: .continuous)

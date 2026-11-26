@@ -383,20 +383,22 @@ private struct FastenerChip: View {
 
     var body: some View {
         Button(action: onSelect) {
-            HStack(spacing: 10) {
+            HStack(spacing: 8) {
                 fastenerPreview
                 Text(fastener == .tape ? "Washi Tape" : "Magnet Pin")
                     .font(.subheadline.weight(.medium))
                     .foregroundStyle(isSelected ? .white : .white.opacity(0.75))
-                Spacer()
-                if isSelected {
-                    Image(systemName: "checkmark.circle.fill")
-                        .font(.subheadline)
-                        .foregroundStyle(.white)
-                }
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.85)
+                Spacer(minLength: 4)
+                Image(systemName: "checkmark.circle.fill")
+                    .font(.subheadline)
+                    .foregroundStyle(.white)
+                    .opacity(isSelected ? 1 : 0)
             }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 11)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 12)
+            .frame(maxWidth: .infinity)
             .background(
                 RoundedRectangle(cornerRadius: 14, style: .continuous)
                     .fill(isSelected ? .white.opacity(0.13) : .white.opacity(0.05))

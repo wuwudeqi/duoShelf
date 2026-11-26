@@ -362,7 +362,6 @@ private struct SkinGalleryCard: View {
                     skinThumbnail(isCover: true)
                     skinThumbnail(isCover: false)
                 }
-                .frame(height: 112)
 
                 HStack(spacing: 6) {
                     Text(skin.displayName)
@@ -398,8 +397,9 @@ private struct SkinGalleryCard: View {
     }
 
     private func skinThumbnail(isCover: Bool) -> some View {
-        ZStack(alignment: .bottom) {
-            Group {
+        Color.clear
+            .frame(height: 112)
+            .overlay {
                 if isCover, let image = BackdropCatalog.coverImage(for: skin) {
                     image.resizable().scaledToFill()
                 } else if !isCover, let image = BackdropCatalog.insideImage(for: skin) {
@@ -408,22 +408,21 @@ private struct SkinGalleryCard: View {
                     MaterialSurface(spec: isCover ? skin.doorMaterial : skin.interiorMaterial)
                 }
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .clipped()
-
-            Text(isCover ? "Cover" : "Inside")
-                .font(.system(size: 8, weight: .semibold, design: .rounded))
-                .foregroundStyle(.white.opacity(0.9))
-                .padding(.horizontal, 5)
-                .padding(.vertical, 2)
-                .background(Capsule().fill(.black.opacity(0.45)))
-                .padding(.bottom, 5)
-        }
-        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .strokeBorder(.white.opacity(0.16), lineWidth: 0.75)
-        )
+            .overlay(alignment: .bottom) {
+                Text(isCover ? "Cover" : "Inside")
+                    .font(.system(size: 8, weight: .semibold, design: .rounded))
+                    .foregroundStyle(.white.opacity(0.92))
+                    .padding(.horizontal, 5)
+                    .padding(.vertical, 2)
+                    .background(Capsule().fill(.black.opacity(0.5)))
+                    .padding(.bottom, 5)
+            }
+            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .strokeBorder(.white.opacity(0.16), lineWidth: 0.75)
+            )
     }
 }
 

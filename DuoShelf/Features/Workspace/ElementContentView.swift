@@ -78,20 +78,28 @@ struct NoteElementView: View {
     private var paper: some View {
         switch note.paper {
         case .kraft:
-            Rectangle().fill(Color(hex: 0xC9A774))
+            TextureAsset.kraft.image
+                .resizable(resizingMode: .tile)
+                .overlay(Rectangle().strokeBorder(Color.black.opacity(0.08), lineWidth: 0.75))
         case .grid:
-            Rectangle().fill(Color(hex: 0xFDFDF8))
-                .overlay(GridPattern(spacing: width / 10).stroke(Color(hex: 0xBFD7EA), lineWidth: 0.5))
+            TextureAsset.grid.image
+                .resizable(resizingMode: .tile)
+                .overlay(Rectangle().strokeBorder(Color.black.opacity(0.06), lineWidth: 0.75))
         case .stickyNote:
-            Rectangle().fill(Color(hex: 0xFFE680))
+            LinearGradient(
+                colors: [Color(hex: 0xFFEB8A), Color(hex: 0xFAD964)],
+                startPoint: .top, endPoint: .bottom
+            )
         case .receipt:
-            Rectangle().fill(.white)
+            TextureAsset.receipt.image
+                .resizable(resizingMode: .tile)
                 .overlay(alignment: .bottom) {
                     Text(verbatim: "- - - - - - - - - - - -")
                         .font(.system(size: width * 0.06, design: .monospaced))
                         .foregroundStyle(.gray)
                         .padding(.bottom, width * 0.05)
                 }
+                .mask(TornEdgeShape())
         }
     }
 

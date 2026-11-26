@@ -75,6 +75,12 @@ struct CanvasModelTests {
             #expect(Bundle.module.image(forResource: name) != nil, "Missing artwork \(name)")
         }
     }
+
+    @Test func everySeamlessTextureExistsInBundle() {
+        for texture in TextureAsset.allCases {
+            #expect(Bundle.module.image(forResource: texture.rawValue) != nil, "Missing texture \(texture.rawValue)")
+        }
+    }
     #endif
 }
 

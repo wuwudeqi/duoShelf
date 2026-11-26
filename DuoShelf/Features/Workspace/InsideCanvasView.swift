@@ -12,11 +12,12 @@ struct InsideCanvasView: View {
         let screen = editor.device.insideScreen
         GeometryReader { proxy in
             ZStack {
-                ShelfCabinetView(
+                Cabinet3DCavityView(
                     skin: project.skin,
                     grid: screen.homeGrid,
                     iconMode: project.inside.iconGridMode,
-                    offset: project.inside.shelfYOffset
+                    offset: project.inside.shelfYOffset,
+                    showCenterDivider: editor.device.isFoldable
                 )
                 Color.black.opacity(project.inside.homeDimming)
                     .allowsHitTesting(false)

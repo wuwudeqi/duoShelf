@@ -1,17 +1,22 @@
 import SwiftUI
 import ThemeCanvasCore
 
-/// The lock screen / outer display: a cabinet door covered in photos, notes and stickers.
+/// The lock screen / outer display: a 3D cabinet door covered in photos, notes and stickers.
 struct CoverCanvasView: View {
     let editor: EditorModel
     var onEditNote: (UUID) -> Void = { _ in }
 
     var body: some View {
-        let palette = editor.project.skin.palette
+        let project = editor.project
+        let screen = editor.device.insideScreen
         GeometryReader { proxy in
             ZStack {
-                MaterialSurface(spec: editor.project.skin.doorMaterial)
-                DoorDetails(palette: palette)
+                Cabinet3DDoorSurface(
+                    skin: project.skin,
+                    grid: screen.homeGrid,
+                    iconMode: project.inside.iconGridMode,
+                    offset: project.inside.shelfYOffset
+                )
                 Color.clear
                     .contentShape(Rectangle())
                     .onTapGesture { editor.selectedElementID = nil }
@@ -27,27 +32,5 @@ struct CoverCanvasView: View {
             }
         }
         .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
-    }
-}
-
-/// Panel inset and handle that make the cover read as a cabinet door.
-private struct DoorDetails: View {
-    let palette: SkinPalette
-
-    var body: some View {
-        GeometryReader { proxy in
-            let inset = proxy.size.width * 0.05
-            ZStack {
-                RoundedRectangle(cornerRadius: 18, style: .continuous)
-                    .strokeBorder(palette.frame.opacity(0.55), lineWidth: 2)
-                    .padding(inset)
-                Capsule()
-                    .fill(palette.frame.gradient)
-                    .frame(width: proxy.size.width * 0.018, height: proxy.size.height * 0.1)
-                    .unifiedShadow(depth: 0.6)
-                    .position(x: proxy.size.width - inset * 1.8, y: proxy.size.height * 0.5)
-            }
-        }
-        .allowsHitTesting(false)
     }
 }

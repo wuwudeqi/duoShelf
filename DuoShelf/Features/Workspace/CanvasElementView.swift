@@ -13,6 +13,10 @@ struct CanvasElementView: View {
     @GestureState private var pinchScale: CGFloat = 1
     @GestureState private var twist: Angle = .zero
 
+    private var isInteracting: Bool {
+        dragOffset != .zero || pinchScale != 1 || twist != .zero
+    }
+
     private var liveTransform: ElementTransform {
         element.transform
             .translated(dx: dragOffset.width / canvasSize.width, dy: dragOffset.height / canvasSize.height)
@@ -26,19 +30,23 @@ struct CanvasElementView: View {
         ElementContentView(content: element.content, width: width, assetURL: editor.assetURL(named:))
             .overlay {
                 if isSelected {
-                    RoundedRectangle(cornerRadius: 4)
-                        .strokeBorder(Color.accentColor, style: StrokeStyle(lineWidth: 1.5 / transform.scale, dash: [5, 3]))
-                        .padding(-6)
+                    SelectionFrameOverlay(inverseScale: 1 / max(transform.scale, 0.2))
+                        .padding(-7 / max(transform.scale, 0.2))
                 }
             }
-            .scaleEffect(transform.scale)
+            .scaleEffect(transform.scale * (isInteracting ? 1.025 : 1))
             .rotationEffect(.radians(transform.rotation))
+            .animation(.spring(duration: 0.22, bounce: 0.2), value: isInteracting)
             .contentShape(Rectangle())
             .gesture(moveGesture.simultaneously(with: pinchGesture).simultaneously(with: twistGesture))
             .onTapGesture(count: 2) {
                 if case .note = element.content { onEditNote(element.id) }
             }
-            .onTapGesture { editor.selectedElementID = element.id }
+            .onTapGesture {
+                withAnimation(.snappy(duration: 0.2)) {
+                    editor.selectedElementID = element.id
+                }
+            }
             .contextMenu {
                 if case .note = element.content {
                     Button("Edit Note", systemImage: "pencil") { onEditNote(element.id) }
@@ -105,6 +113,132 @@ struct CanvasElementView: View {
             .onEnded { value in
                 editor.updateTransform(of: element.id, to: element.transform.rotated(by: value.rotation.radians))
             }
+    }
+}
+
+/// Luminous studio selection frame with scale-compensated hairline & corner pins.
+private struct SelectionFrameOverlay: View {
+    let inverseScale: CGFloat
+
+    var body: some View {
+        let radius = 6 * inverseScale
+        let lineWidth = 1.4 * inverseScale
+        let dotSize = 6.5 * inverseScale
+        ZStack {
+            RoundedRectangle(cornerRadius: radius, style: .continuous)
+                .strokeBorder(Color.white.opacity(0.92), lineWidth: lineWidth)
+                .shadow(color: .black.opacity(0.45), radius: 2.5 * inverseScale, x: 0, y: 1 * inverseScale)
+
+            VStack {
+                HStack {
+                    cornerDot(size: dotSize)
+                    Spacer()
+                    cornerDot(size: dotSize)
+                }
+                Spacer()
+                HStack {
+                    cornerDot(size: dotSize)
+                    Spacer()
+                    cornerDot(size: dotSize)
+                }
+            }
+            .padding(-dotSize * 0.35)
+        }
+        .allowsHitTesting(false)
+    }
+
+    private func cornerDot(size: CGFloat) -> some View {
+        Circle()
+            .fill(.white)
+            .overlay(Circle().strokeBorder(Color.accentColor.opacity(0.9), lineWidth: size * 0.22))
+            .frame(width: size, height: size)
+            .shadow(color: .black.opacity(0.35), radius: size * 0.28, x: 0, y: size * 0.14)
+    }
+}
+
+/// Floating frosted-glass contextual action bar for the currently selected canvas element.
+struct SelectionToolbar: View {
+    let element: CanvasElement
+    let onEditNote: () -> Void
+    let onSelectFrame: (PhotoFrameStyle) -> Void
+    let onBringToFront: () -> Void
+    let onDelete: () -> Void
+    let onDismiss: () -> Void
+
+    var body: some View {
+        HStack(spacing: 4) {
+            if case .note = element.content {
+                toolbarButton(title: "Edit", icon: "pencil", action: onEditNote)
+                GlassHairlineDivider()
+            }
+            if case let .photo(photo) = element.content {
+                Menu {
+                    ForEach(PhotoFrameStyle.allCases, id: \.self) { style in
+                        Button { onSelectFrame(style) } label: {
+                            if style == photo.frame {
+                                Label(style.displayName, systemImage: "checkmark")
+                            } else {
+                                Text(style.displayName)
+                            }
+                        }
+                    }
+                } label: {
+                    HStack(spacing: 5) {
+                        Image(systemName: "photo.artframe").font(.system(size: 13, weight: .semibold))
+                        Text(photo.frame.displayName).font(.caption.weight(.semibold))
+                    }
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 11)
+                    .frame(height: 32)
+                    .contentShape(Capsule())
+                }
+                GlassHairlineDivider()
+            }
+
+            toolbarButton(title: "Front", icon: "square.3.layers.3d.top.filled", action: onBringToFront)
+            GlassHairlineDivider()
+
+            Button(role: .destructive, action: onDelete) {
+                HStack(spacing: 4) {
+                    Image(systemName: "trash").font(.system(size: 13, weight: .semibold))
+                    Text("Delete").font(.caption.weight(.semibold))
+                }
+                .foregroundStyle(Color(hex: 0xFF6E6E))
+                .padding(.horizontal, 10)
+                .frame(height: 32)
+                .contentShape(Capsule())
+            }
+            .buttonStyle(.plain)
+
+            GlassHairlineDivider()
+
+            Button(action: onDismiss) {
+                Image(systemName: "xmark")
+                    .font(.system(size: 11, weight: .bold))
+                    .foregroundStyle(.white.opacity(0.65))
+                    .frame(width: 28, height: 32)
+                    .contentShape(Circle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(Text("Deselect"))
+        }
+        .padding(.horizontal, 6)
+        .padding(.vertical, 4)
+        .studioGlassCapsule(highlighted: true)
+    }
+
+    private func toolbarButton(title: LocalizedStringKey, icon: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 5) {
+                Image(systemName: icon).font(.system(size: 13, weight: .semibold))
+                Text(title).font(.caption.weight(.semibold))
+            }
+            .foregroundStyle(.white)
+            .padding(.horizontal, 11)
+            .frame(height: 32)
+            .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
     }
 }
 

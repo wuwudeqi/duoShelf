@@ -9,7 +9,7 @@ final class DemoWalkthroughUITests: XCTestCase {
     override func setUp() async throws {
         continueAfterFailure = false
         app = XCUIApplication()
-        app.launchArguments = ["-DuoShelfUseTemporaryStore"]
+        app.launchArguments = ["-DuoShelfUseTemporaryStore", "-DuoShelfSkipPhotosWrite"]
         app.launch()
     }
 

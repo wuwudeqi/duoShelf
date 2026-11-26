@@ -15,6 +15,7 @@ struct WorkspaceView: View {
     @State private var showProjects = false
     @State private var showAlignment = false
     @State private var showExport = false
+    @State private var showOcclusionPreview = ProcessInfo.processInfo.arguments.contains("-DuoShelfPreviewOverlay")
     @State private var noteTarget: NoteEditTarget?
 
     var body: some View {
@@ -91,6 +92,13 @@ struct WorkspaceView: View {
                 .disabled(!editor.canRedo)
                 .accessibilityLabel(Text("Redo"))
                 .accessibilityIdentifier("redoButton")
+            Button {
+                withAnimation(.snappy) { showOcclusionPreview.toggle() }
+            } label: {
+                Image(systemName: showOcclusionPreview ? "eye.fill" : "eye")
+            }
+            .accessibilityLabel(Text("Preview Clock & Icons"))
+            .accessibilityIdentifier("previewOverlayButton")
             Button { showExport = true } label: { Image(systemName: "square.and.arrow.down") }
                 .accessibilityLabel(Text("Save Wallpaper"))
                 .accessibilityIdentifier("saveButton")
@@ -120,10 +128,25 @@ struct WorkspaceView: View {
 
     private var cover: some View {
         CoverCanvasView(editor: editor, onEditNote: { noteTarget = NoteEditTarget(id: $0) })
+            .overlay {
+                if showOcclusionPreview {
+                    LockScreenOcclusionOverlay()
+                        .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+                }
+            }
     }
 
     private var inside: some View {
         InsideCanvasView(editor: editor, onEditNote: { noteTarget = NoteEditTarget(id: $0) })
+            .overlay {
+                if showOcclusionPreview && editor.insideMode == .homeScene {
+                    HomeScreenOcclusionOverlay(
+                        grid: editor.device.insideScreen.homeGrid,
+                        iconMode: editor.project.inside.iconGridMode
+                    )
+                    .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+                }
+            }
     }
 
     // MARK: - Inside controls

@@ -81,6 +81,12 @@ struct CanvasModelTests {
             #expect(Bundle.module.image(forResource: texture.rawValue) != nil, "Missing texture \(texture.rawValue)")
         }
     }
+
+    @Test func everyBackdropExistsInBundle() {
+        for name in BackdropCatalog.allAssetNames {
+            #expect(Bundle.module.image(forResource: name) != nil, "Missing backdrop \(name)")
+        }
+    }
     #endif
 }
 

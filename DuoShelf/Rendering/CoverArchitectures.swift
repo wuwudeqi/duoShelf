@@ -12,20 +12,60 @@ struct CoverArchitectureView: View {
     var sweep: Double = 0
 
     var body: some View {
-        switch skin {
-        case .creamWhite:
-            CuteJournalCover(skin: skin, sweep: sweep)
-        case .walnut:
-            WalnutSlatsCover(skin: skin, sweep: sweep)
-        case .matteBlack:
-            LuggageCaseCover(skin: skin, sweep: sweep)
-        case .gold24k:
-            JewelryBoxCover(skin: skin, sweep: sweep)
-        case .acrylic:
-            FrostedShowcaseCover(skin: skin, grid: grid, iconMode: iconMode, offset: offset, sweep: sweep)
-        case .cyberGradient:
-            CyberDeckCover(skin: skin, grid: grid, iconMode: iconMode, offset: offset, sweep: sweep)
+        if let cgiCover = BackdropCatalog.coverImage(for: skin) {
+            CGICoverBackdropView(image: cgiCover, skin: skin, sweep: sweep)
+        } else {
+            switch skin {
+            case .creamWhite:
+                CuteJournalCover(skin: skin, sweep: sweep)
+            case .walnut:
+                WalnutSlatsCover(skin: skin, sweep: sweep)
+            case .matteBlack:
+                LuggageCaseCover(skin: skin, sweep: sweep)
+            case .gold24k:
+                JewelryBoxCover(skin: skin, sweep: sweep)
+            case .acrylic:
+                FrostedShowcaseCover(skin: skin, grid: grid, iconMode: iconMode, offset: offset, sweep: sweep)
+            case .cyberGradient:
+                CyberDeckCover(skin: skin, grid: grid, iconMode: iconMode, offset: offset, sweep: sweep)
+            }
         }
+    }
+}
+
+/// Renders a full-bleed Midjourney CGI cover backdrop with a subtle outer
+/// rim and Live Photo light sweep overlay.
+private struct CGICoverBackdropView: View {
+    let image: Image
+    let skin: SkinID
+    let sweep: Double
+
+    var body: some View {
+        GeometryReader { proxy in
+            ZStack {
+                image
+                    .resizable()
+                    .interpolation(.high)
+                    .scaledToFill()
+                    .frame(width: proxy.size.width, height: proxy.size.height)
+                    .clipped()
+
+                // Live Photo diagonal specular light sweep (strictly 0 when sweep == 0)
+                if sweep > 0 && sweep < 1 {
+                    let envelope = sin(sweep * .pi)
+                    LinearGradient(
+                        colors: [.clear, skin.theme3D.ledGlow.opacity(0.45 * envelope), .clear],
+                        startPoint: UnitPoint(x: sweep * 1.4 - 0.5, y: sweep * 1.4 - 0.5),
+                        endPoint: UnitPoint(x: sweep * 1.4 + 0.1, y: sweep * 1.4 + 0.1)
+                    )
+                    .blendMode(.plusLighter)
+                }
+
+                RoundedRectangle(cornerRadius: 28, style: .continuous)
+                    .strokeBorder(Color.white.opacity(0.18), lineWidth: 1.5)
+            }
+        }
+        .allowsHitTesting(false)
     }
 }
 

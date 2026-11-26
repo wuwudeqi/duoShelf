@@ -24,14 +24,28 @@ struct Cabinet3DCavityView: View {
             )
 
             ZStack(alignment: .topLeading) {
-                backWall(theme: theme, rect: backRect, total: size)
-                angledWalls(theme: theme, backRect: backRect, size: size)
-                ceilingLight(theme: theme, backRect: backRect, size: size)
+                if let cgiInside = BackdropCatalog.insideImage(for: skin) {
+                    cgiInside
+                        .resizable()
+                        .interpolation(.high)
+                        .scaledToFill()
+                        .frame(width: size.width, height: size.height)
+                        .clipped()
+                } else {
+                    backWall(theme: theme, rect: backRect, total: size)
+                    angledWalls(theme: theme, backRect: backRect, size: size)
+                    ceilingLight(theme: theme, backRect: backRect, size: size)
+                }
                 shelvesLayer(theme: theme, backRect: backRect, size: size)
                 if showCenterDivider {
                     centerDivider(theme: theme, size: size)
                 }
-                outerChassisRim(theme: theme, size: size)
+                if BackdropCatalog.insideImage(for: skin) == nil {
+                    outerChassisRim(theme: theme, size: size)
+                } else {
+                    RoundedRectangle(cornerRadius: 28, style: .continuous)
+                        .strokeBorder(Color.white.opacity(0.2), lineWidth: 1.5)
+                }
             }
         }
         .allowsHitTesting(false)

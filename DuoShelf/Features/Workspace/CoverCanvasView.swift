@@ -11,7 +11,7 @@ struct CoverCanvasView: View {
         let screen = editor.device.insideScreen
         GeometryReader { proxy in
             ZStack {
-                Cabinet3DDoorSurface(
+                CoverArchitectureView(
                     skin: project.skin,
                     grid: screen.homeGrid,
                     iconMode: project.inside.iconGridMode,

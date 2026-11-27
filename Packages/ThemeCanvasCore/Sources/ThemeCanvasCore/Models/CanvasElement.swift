@@ -28,13 +28,49 @@ public enum ElementContent: Codable, Hashable, Sendable {
     case photo(PhotoContent)
     case note(NoteContent)
     case sticker(StickerContent)
+    case calendar(CalendarContent)
+    case cdDisc(CDContent)
 
     public var defaultBaseWidth: Double {
         switch self {
         case .photo: 0.42
         case .note: 0.38
         case .sticker: 0.18
+        case .calendar: 0.34
+        case .cdDisc: 0.32
         }
+    }
+}
+
+// MARK: - Calendar & CD hero props
+
+public enum CalendarStyle: String, Codable, CaseIterable, Sendable {
+    case classicWhite
+    case vintageCream
+    case obsidianDark
+}
+
+public struct CalendarContent: Codable, Hashable, Sendable {
+    public var style: CalendarStyle
+
+    public init(style: CalendarStyle = .classicWhite) {
+        self.style = style
+    }
+}
+
+public enum CDStyle: String, Codable, CaseIterable, Sendable {
+    case holographic
+    case sunsetChrome
+    case cyberNeon
+}
+
+public struct CDContent: Codable, Hashable, Sendable {
+    public var style: CDStyle
+    public var label: String
+
+    public init(style: CDStyle = .holographic, label: String = "DUO MIX") {
+        self.style = style
+        self.label = label
     }
 }
 

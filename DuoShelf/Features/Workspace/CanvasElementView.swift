@@ -248,6 +248,8 @@ extension CanvasElement {
         case .photo: "element.photo"
         case .note: "element.note"
         case let .sticker(sticker): "element.sticker.\(sticker.stickerID)"
+        case .calendar: "element.calendar"
+        case .cdDisc: "element.cd"
         }
     }
     var accessibilityLabel: Text {
@@ -255,6 +257,8 @@ extension CanvasElement {
         case .photo: Text("Photo")
         case let .note(note): Text("Note: \(note.text)")
         case .sticker: Text("Sticker")
+        case .calendar: Text("Calendar")
+        case .cdDisc: Text("CD Disc")
         }
     }
 }

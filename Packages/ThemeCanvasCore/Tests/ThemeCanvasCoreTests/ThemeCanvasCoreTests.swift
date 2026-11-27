@@ -170,18 +170,26 @@ struct ShelfLayoutTests {
 @Suite("Pro gate")
 struct ProGateTests {
     @Test func freeProjectNeedsNoPurchaseForStills() {
-        #expect(!ProGate.requiresPro(ProjectPresets.starter(), quality: .stillImages))
+        #expect(!ProGate.requiresPro(ProjectPresets.starter(skin: .creamWhite), quality: .stillImages))
     }
 
     @Test func spatial3DIsFreeButNeedsIOS26() {
-        #expect(!ProGate.requiresPro(ProjectPresets.starter(), quality: .spatial3D))
+        #expect(!ProGate.requiresPro(ProjectPresets.starter(skin: .creamWhite), quality: .spatial3D))
         #expect(!ExportQuality.spatial3D.isAvailable(onMajorOSVersion: 18))
         #expect(ExportQuality.spatial3D.isAvailable(onMajorOSVersion: 26))
         #expect(ExportQuality.stillImages.isAvailable(onMajorOSVersion: 17))
     }
 
     @Test func livePhotoAlwaysNeedsPro() {
-        #expect(ProGate.requiresPro(ProjectPresets.starter(), quality: .livePhoto))
+        #expect(ProGate.requiresPro(ProjectPresets.starter(skin: .creamWhite), quality: .livePhoto))
+    }
+
+    @Test func showcaseDensityReturnsSpaciousShelves() {
+        let grid = DeviceProfile.iPhoneStandard.insideScreen.homeGrid
+        let showcase = ShelfLayout.shelfSurfaces(for: grid, mode: .standard, density: .showcase)
+        let full = ShelfLayout.shelfSurfaces(for: grid, mode: .standard, density: .appGrid)
+        #expect(showcase.count == 3)
+        #expect(full.count == 6)
     }
 
     @Test func proSkinOrStickerNeedsPro() {

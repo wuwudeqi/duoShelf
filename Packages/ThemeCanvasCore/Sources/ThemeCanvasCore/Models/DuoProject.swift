@@ -32,6 +32,14 @@ public enum IconGridMode: String, Codable, CaseIterable, Sendable {
     case large
 }
 
+/// How many shelves the inside cabinet renders.
+public enum ShelfDensity: String, Codable, CaseIterable, Sendable {
+    /// 3 spacious architectural shelves with strong breathing room (DuoFridge vibe).
+    case showcase
+    /// Full icon-aligned rows (5-6 shelves) so every home screen app icon stands on a board.
+    case appGrid
+}
+
 public struct InsideState: Codable, Hashable, Sendable {
     public static let dimmingRange: ClosedRange<Double> = 0...0.6
     public static let shelfOffsetRange: ClosedRange<Double> = -0.03...0.03
@@ -44,17 +52,32 @@ public struct InsideState: Codable, Hashable, Sendable {
     public var iconGridMode: IconGridMode
     /// Manual vertical shelf correction, as a fraction of the canvas height.
     public var shelfYOffset: Double
+    /// Spacious 3-shelf showcase vs full app-icon-row grid.
+    public var shelfDensity: ShelfDensity
 
     public init(
         decorItems: [CanvasElement] = [],
         homeDimming: Double = 0.1,
         iconGridMode: IconGridMode = .standard,
-        shelfYOffset: Double = 0
+        shelfYOffset: Double = 0,
+        shelfDensity: ShelfDensity = .appGrid
     ) {
         self.decorItems = decorItems
         self.homeDimming = min(max(homeDimming, Self.dimmingRange.lowerBound), Self.dimmingRange.upperBound)
         self.iconGridMode = iconGridMode
         self.shelfYOffset = min(max(shelfYOffset, Self.shelfOffsetRange.lowerBound), Self.shelfOffsetRange.upperBound)
+        self.shelfDensity = shelfDensity
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        decorItems = try container.decodeIfPresent([CanvasElement].self, forKey: .decorItems) ?? []
+        let rawDim = try container.decodeIfPresent(Double.self, forKey: .homeDimming) ?? 0.1
+        homeDimming = min(max(rawDim, Self.dimmingRange.lowerBound), Self.dimmingRange.upperBound)
+        iconGridMode = try container.decodeIfPresent(IconGridMode.self, forKey: .iconGridMode) ?? .standard
+        let rawOff = try container.decodeIfPresent(Double.self, forKey: .shelfYOffset) ?? 0
+        shelfYOffset = min(max(rawOff, Self.shelfOffsetRange.lowerBound), Self.shelfOffsetRange.upperBound)
+        shelfDensity = try container.decodeIfPresent(ShelfDensity.self, forKey: .shelfDensity) ?? .appGrid
     }
 }
 

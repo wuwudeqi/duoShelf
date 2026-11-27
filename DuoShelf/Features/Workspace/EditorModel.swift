@@ -159,6 +159,10 @@ final class EditorModel {
         mutate { $0.inside.iconGridMode = mode }
     }
 
+    func setShelfDensity(_ density: ShelfDensity) {
+        mutate { $0.inside.shelfDensity = density }
+    }
+
     func setShelfOffset(_ offset: Double) {
         mutate(recordUndo: false) { $0.inside.shelfYOffset = offset }
     }

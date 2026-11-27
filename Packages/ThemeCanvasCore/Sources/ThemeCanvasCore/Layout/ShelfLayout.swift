@@ -15,15 +15,23 @@ public enum ShelfLayout {
     public static func shelfSurfaces(
         for grid: HomeGridMetrics,
         mode: IconGridMode,
-        offset: Double = 0
+        offset: Double = 0,
+        density: ShelfDensity = .appGrid
     ) -> [Double] {
-        (0..<grid.rows).map { row in
+        let allRows: [Double] = (0..<grid.rows).map { row in
             let iconTop = grid.firstRowTop + Double(row) * grid.rowPitch
             let occupied: Double = switch mode {
             case .standard: grid.iconHeight + grid.labelHeight
             case .large: grid.iconHeight * largeIconScale
             }
             return iconTop + occupied + surfaceGap + offset
+        }
+        switch density {
+        case .appGrid:
+            return allRows
+        case .showcase:
+            // Pick every second row (3 spacious shelves) for airy gallery feel.
+            return allRows.enumerated().compactMap { $0.offset.isMultiple(of: 2) ? $0.element : nil }
         }
     }
 

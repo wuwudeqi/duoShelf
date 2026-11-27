@@ -8,6 +8,7 @@ struct Cabinet3DCavityView: View {
     let grid: HomeGridMetrics
     let iconMode: IconGridMode
     let offset: Double
+    var density: ShelfDensity = .appGrid
     var showCenterDivider: Bool = false
 
     var body: some View {
@@ -39,15 +40,6 @@ struct Cabinet3DCavityView: View {
                 }
                 if cgiInside == nil {
                     outerChassisRim(theme: theme, size: size)
-                } else {
-                    RoundedRectangle(cornerRadius: 28, style: .continuous)
-                        .strokeBorder(
-                            LinearGradient(
-                                colors: [theme.shelfHighlight.opacity(0.32), .white.opacity(0.08), .black.opacity(0.24)],
-                                startPoint: .topLeading, endPoint: .bottomTrailing
-                            ),
-                            lineWidth: 1.5
-                        )
                 }
             }
         }
@@ -149,7 +141,7 @@ struct Cabinet3DCavityView: View {
 
     @ViewBuilder
     private func shelvesLayer(theme: Cabinet3DTheme, backRect: CGRect, size: CGSize, usesCGI: Bool) -> some View {
-        let surfaces = ShelfLayout.shelfSurfaces(for: grid, mode: iconMode, offset: offset)
+        let surfaces = ShelfLayout.shelfSurfaces(for: grid, mode: iconMode, offset: offset, density: density)
         let dockY = ShelfLayout.dockSurface(for: grid, offset: offset)
         let frontInset = usesCGI ? size.width * theme.shelfFrontInset : size.width * 0.026
         let backInset = usesCGI ? size.width * theme.shelfBackInset : backRect.minX

@@ -16,6 +16,7 @@ struct WorkspaceView: View {
     @State private var showAlignment = false
     @State private var showExport = false
     @State private var showOcclusionPreview = ProcessInfo.processInfo.arguments.contains("-DuoShelfPreviewOverlay")
+    @State private var hideHUD = ProcessInfo.processInfo.arguments.contains("-DuoShelfZenMode")
     @State private var noteTarget: NoteEditTarget?
     @Namespace private var modeNamespace
 
@@ -26,42 +27,49 @@ struct WorkspaceView: View {
 
     var body: some View {
         ZStack {
-            StudioBackdrop(skin: editor.project.skin, isInside: editor.activeLayer == .inside)
+            // 100% Edge-to-Edge Full-Screen Wallpaper Canvas (folded or unfolded)
+            canvasArea
                 .ignoresSafeArea()
 
-            VStack(spacing: 10) {
-                topBar
-                canvasArea
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                if let element = selectedElement, !(editor.activeLayer == .inside && editor.insideMode == .propShelf) {
-                    SelectionToolbar(
-                        element: element,
-                        onEditNote: { noteTarget = NoteEditTarget(id: element.id) },
-                        onSelectFrame: { style in
-                            guard case var .photo(photo) = element.content else { return }
-                            photo.frame = style
-                            editor.updateContent(of: element.id, to: .photo(photo))
-                        },
-                        onBringToFront: { editor.bringToFront(element.id) },
-                        onDelete: { withAnimation(.snappy(duration: 0.28)) { editor.delete(element.id) } },
-                        onDismiss: { withAnimation(.snappy(duration: 0.22)) { editor.selectedElementID = nil } }
-                    )
-                    .transition(.asymmetric(
-                        insertion: .move(edge: .bottom).combined(with: .opacity).combined(with: .scale(scale: 0.94)),
-                        removal: .opacity.combined(with: .scale(scale: 0.96))
-                    ))
+            // Floating liquid-glass HUD overlay (tap empty canvas to toggle Zen mode)
+            if !hideHUD {
+                VStack(spacing: 10) {
+                    topBar
+                    Spacer()
+                    if let element = selectedElement, !(editor.activeLayer == .inside && editor.insideMode == .propShelf) {
+                        SelectionToolbar(
+                            element: element,
+                            onEditNote: { noteTarget = NoteEditTarget(id: element.id) },
+                            onSelectFrame: { style in
+                                guard case var .photo(photo) = element.content else { return }
+                                photo.frame = style
+                                editor.updateContent(of: element.id, to: .photo(photo))
+                            },
+                            onBringToFront: { editor.bringToFront(element.id) },
+                            onDelete: { withAnimation(.snappy(duration: 0.28)) { editor.delete(element.id) } },
+                            onDismiss: { withAnimation(.snappy(duration: 0.22)) { editor.selectedElementID = nil } }
+                        )
+                        .transition(.asymmetric(
+                            insertion: .move(edge: .bottom).combined(with: .opacity).combined(with: .scale(scale: 0.94)),
+                            removal: .opacity.combined(with: .scale(scale: 0.96))
+                        ))
+                    }
+                    if editor.activeLayer == .inside {
+                        insideControls
+                            .transition(.move(edge: .bottom).combined(with: .opacity))
+                    }
+                    bottomBar
                 }
-                if editor.activeLayer == .inside || sizeClass == .regular {
-                    insideControls
-                        .transition(.move(edge: .bottom).combined(with: .opacity))
-                }
-                bottomBar
+                .padding(.horizontal, 14)
+                .padding(.top, 4)
+                .padding(.bottom, 6)
+                .transition(.opacity)
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 8)
         }
         .animation(.snappy(duration: 0.28), value: editor.selectedElementID)
         .animation(.snappy(duration: 0.32), value: editor.activeLayer)
+        .animation(.easeInOut(duration: 0.22), value: hideHUD)
+        .statusBarHidden(showOcclusionPreview || hideHUD)
         .preferredColorScheme(.dark)
         .sheet(isPresented: $showDrawer) {
             PropDrawerView(editor: editor)
@@ -186,51 +194,43 @@ struct WorkspaceView: View {
         .foregroundStyle(.white)
     }
 
-    // MARK: - Canvas
+    // MARK: - Canvas (100% Edge-to-Edge Full-Screen Folded / Unfolded)
 
-    @ViewBuilder
     private var canvasArea: some View {
-        Group {
-            if sizeClass == .regular {
-                // Unfolded foldable / wide window: show both spaces side by side.
-                HStack(spacing: 16) {
-                    cover.aspectRatio(editor.device.coverScreen.aspectRatio, contentMode: .fit)
-                    inside.aspectRatio(editor.device.insideScreen.aspectRatio, contentMode: .fit)
-                }
-            } else {
-                DoorFlipContainer(isOpen: editor.activeLayer == .inside) {
-                    cover.aspectRatio(editor.device.coverScreen.aspectRatio, contentMode: .fit)
-                } inside: {
-                    inside.aspectRatio(editor.device.insideScreen.aspectRatio, contentMode: .fit)
-                }
-            }
+        DoorFlipContainer(isOpen: editor.activeLayer == .inside) {
+            cover.frame(maxWidth: .infinity, maxHeight: .infinity)
+        } inside: {
+            inside.frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-        .shadow(color: .black.opacity(0.45), radius: 24, x: 0, y: 12)
     }
 
     private var cover: some View {
-        CoverCanvasView(editor: editor, onEditNote: { noteTarget = NoteEditTarget(id: $0) })
-            .overlay {
-                if showOcclusionPreview {
-                    LockScreenOcclusionOverlay()
-                        .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
-                }
+        CoverCanvasView(
+            editor: editor,
+            onEditNote: { noteTarget = NoteEditTarget(id: $0) },
+            onBackgroundTap: { withAnimation(.easeInOut(duration: 0.22)) { hideHUD.toggle() } }
+        )
+        .overlay {
+            if showOcclusionPreview {
+                LockScreenOcclusionOverlay()
             }
-            .canvasRimHighlight()
+        }
     }
 
     private var inside: some View {
-        InsideCanvasView(editor: editor, onEditNote: { noteTarget = NoteEditTarget(id: $0) })
-            .overlay {
-                if showOcclusionPreview && editor.insideMode == .homeScene {
-                    HomeScreenOcclusionOverlay(
-                        grid: editor.device.insideScreen.homeGrid,
-                        iconMode: editor.project.inside.iconGridMode
-                    )
-                    .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
-                }
+        InsideCanvasView(
+            editor: editor,
+            onEditNote: { noteTarget = NoteEditTarget(id: $0) },
+            onBackgroundTap: { withAnimation(.easeInOut(duration: 0.22)) { hideHUD.toggle() } }
+        )
+        .overlay {
+            if showOcclusionPreview && editor.insideMode == .homeScene {
+                HomeScreenOcclusionOverlay(
+                    grid: editor.device.insideScreen.homeGrid,
+                    iconMode: editor.project.inside.iconGridMode
+                )
             }
-            .canvasRimHighlight()
+        }
     }
 
     // MARK: - Inside controls
@@ -299,27 +299,25 @@ struct WorkspaceView: View {
 
     private var bottomBar: some View {
         HStack(spacing: 12) {
-            if sizeClass != .regular {
-                let isCover = editor.activeLayer == .cover
-                Button {
-                    withAnimation(.spring(duration: 0.68, bounce: 0.16)) { editor.toggleLayer() }
-                } label: {
-                    HStack(spacing: 8) {
-                        Image(systemName: isCover ? "door.left.hand.open" : "door.left.hand.closed")
-                            .font(.system(size: 16, weight: .semibold))
-                            .contentTransition(.symbolEffect(.replace))
-                        Text(isCover ? "Open Cabinet" : "Close Door")
-                            .font(.subheadline.weight(.semibold))
-                    }
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, 18)
-                    .frame(height: 46)
-                    .contentShape(Capsule())
+            let isCover = editor.activeLayer == .cover
+            Button {
+                withAnimation(.spring(duration: 0.68, bounce: 0.16)) { editor.toggleLayer() }
+            } label: {
+                HStack(spacing: 8) {
+                    Image(systemName: isCover ? "door.left.hand.open" : "door.left.hand.closed")
+                        .font(.system(size: 16, weight: .semibold))
+                        .contentTransition(.symbolEffect(.replace))
+                    Text(isCover ? "Open Cabinet" : "Close Door")
+                        .font(.subheadline.weight(.semibold))
                 }
-                .buttonStyle(.plain)
-                .studioGlassCapsule(highlighted: !isCover)
-                .accessibilityIdentifier("doorToggle")
+                .foregroundStyle(.white)
+                .padding(.horizontal, 18)
+                .frame(height: 46)
+                .contentShape(Capsule())
             }
+            .buttonStyle(.plain)
+            .studioGlassCapsule(highlighted: !isCover)
+            .accessibilityIdentifier("doorToggle")
 
             Spacer(minLength: 8)
 
@@ -452,6 +450,13 @@ private struct AlignmentPanel: View {
             }
 
             HStack(spacing: 4) {
+                densityButton("Showcase (3)", mode: .showcase)
+                densityButton("App Grid (6)", mode: .appGrid)
+            }
+            .padding(3)
+            .background(Capsule().fill(.black.opacity(0.28)))
+
+            HStack(spacing: 4) {
                 iconModeButton("Standard Icons", mode: .standard)
                 iconModeButton("Large Icons", mode: .large)
             }
@@ -489,6 +494,22 @@ private struct AlignmentPanel: View {
                 .shadow(color: .black.opacity(0.32), radius: 16, x: 0, y: 8)
         }
         .tint(.white)
+    }
+
+    private func densityButton(_ title: LocalizedStringKey, mode: ShelfDensity) -> some View {
+        let isSelected = editor.project.inside.shelfDensity == mode
+        return Button {
+            withAnimation(.snappy(duration: 0.22)) { editor.setShelfDensity(mode) }
+        } label: {
+            Text(title)
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(isSelected ? Color(hex: 0x141416) : .white.opacity(0.75))
+                .frame(maxWidth: .infinity)
+                .frame(height: 28)
+                .background { if isSelected { Capsule().fill(.white) } }
+                .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
     }
 
     private func iconModeButton(_ title: LocalizedStringKey, mode: IconGridMode) -> some View {

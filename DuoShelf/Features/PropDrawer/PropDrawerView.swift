@@ -120,6 +120,30 @@ struct PropDrawerView: View {
         }
     }
 
+    private func heroWidgetTile<Preview: View>(
+        title: LocalizedStringKey,
+        subtitle: LocalizedStringKey,
+        @ViewBuilder preview: () -> Preview,
+        action: @escaping () -> Void
+    ) -> some View {
+        Button(action: action) {
+            HStack(spacing: 10) {
+                preview()
+                    .frame(width: 58, height: 64)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title).font(.caption.weight(.semibold)).foregroundStyle(.white)
+                    Text(subtitle).font(.caption2).foregroundStyle(.white.opacity(0.6))
+                }
+                Spacer(minLength: 0)
+            }
+            .padding(10)
+            .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(.white.opacity(0.07)))
+            .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(.white.opacity(0.12), lineWidth: 0.75))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+
     private var destinationHint: LocalizedStringKey {
         editor.insertionLayer == .cover ? "Adds to the cabinet door (lock screen)" : "Adds to the home screen shelves"
     }
@@ -128,6 +152,28 @@ struct PropDrawerView: View {
 
     private var stickersSection: some View {
         VStack(spacing: 14) {
+            // Featured 3D Hero Widgets (Calendar + Holographic CD)
+            HStack(spacing: 10) {
+                heroWidgetTile(
+                    title: "Flip Calendar",
+                    subtitle: "Live date"
+                ) {
+                    CalendarElementView(calendar: CalendarContent(style: .classicWhite), width: 54)
+                } action: {
+                    editor.add(.calendar(CalendarContent(style: .classicWhite)))
+                    dismiss()
+                }
+                heroWidgetTile(
+                    title: "Holographic CD",
+                    subtitle: "Acrylic case"
+                ) {
+                    CDDiscElementView(disc: CDContent(style: .holographic), width: 54)
+                } action: {
+                    editor.add(.cdDisc(CDContent(style: .holographic)))
+                    dismiss()
+                }
+            }
+
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
                     ForEach(StickerFilter.allCases) { filter in

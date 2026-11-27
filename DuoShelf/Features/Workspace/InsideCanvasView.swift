@@ -6,6 +6,7 @@ import ThemeCanvasCore
 struct InsideCanvasView: View {
     let editor: EditorModel
     var onEditNote: (UUID) -> Void = { _ in }
+    var onBackgroundTap: () -> Void = {}
 
     var body: some View {
         let project = editor.project
@@ -17,6 +18,7 @@ struct InsideCanvasView: View {
                     grid: screen.homeGrid,
                     iconMode: project.inside.iconGridMode,
                     offset: project.inside.shelfYOffset,
+                    density: editor.insideMode == .propShelf ? .appGrid : project.inside.shelfDensity,
                     showCenterDivider: editor.device.isFoldable
                 )
                 Color.black.opacity(project.inside.homeDimming)
@@ -26,7 +28,13 @@ struct InsideCanvasView: View {
                 case .homeScene:
                     Color.clear
                         .contentShape(Rectangle())
-                        .onTapGesture { editor.selectedElementID = nil }
+                        .onTapGesture {
+                            if editor.selectedElementID != nil {
+                                editor.selectedElementID = nil
+                            } else {
+                                onBackgroundTap()
+                            }
+                        }
                     ForEach(editor.elements(in: .inside)) { element in
                         CanvasElementView(
                             element: element,
@@ -47,7 +55,6 @@ struct InsideCanvasView: View {
                 }
             }
         }
-        .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
     }
 }
 

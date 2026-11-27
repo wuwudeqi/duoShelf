@@ -2,8 +2,7 @@ import SwiftUI
 import ThemeCanvasCore
 import UIKit
 
-/// Draws an element's content at a given width. Shared by the editor and,
-/// later, by the exporter so both render identically.
+/// Draws an element's content at a given width.
 struct ElementContentView: View {
     let content: ElementContent
     let width: CGFloat
@@ -17,6 +16,10 @@ struct ElementContentView: View {
             NoteElementView(note: note, width: width)
         case let .sticker(sticker):
             StickerElementView(sticker: sticker, width: width)
+        case let .calendar(calendar):
+            CalendarElementView(calendar: calendar, width: width)
+        case let .cdDisc(disc):
+            CDDiscElementView(disc: disc, width: width)
         }
     }
 }

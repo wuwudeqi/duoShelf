@@ -144,6 +144,7 @@ private struct ExportInsideCanvas: View {
                     grid: grid,
                     iconMode: project.inside.iconGridMode,
                     offset: project.inside.shelfYOffset,
+                    density: project.inside.shelfDensity,
                     showCenterDivider: showCenterDivider
                 )
                 Color.black.opacity(project.inside.homeDimming)

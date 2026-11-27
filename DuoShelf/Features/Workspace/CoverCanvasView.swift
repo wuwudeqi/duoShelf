@@ -5,6 +5,7 @@ import ThemeCanvasCore
 struct CoverCanvasView: View {
     let editor: EditorModel
     var onEditNote: (UUID) -> Void = { _ in }
+    var onBackgroundTap: () -> Void = {}
 
     var body: some View {
         let project = editor.project
@@ -19,7 +20,13 @@ struct CoverCanvasView: View {
                 )
                 Color.clear
                     .contentShape(Rectangle())
-                    .onTapGesture { editor.selectedElementID = nil }
+                    .onTapGesture {
+                        if editor.selectedElementID != nil {
+                            editor.selectedElementID = nil
+                        } else {
+                            onBackgroundTap()
+                        }
+                    }
                 ForEach(editor.elements(in: .cover)) { element in
                     CanvasElementView(
                         element: element,
@@ -31,6 +38,5 @@ struct CoverCanvasView: View {
                 }
             }
         }
-        .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
     }
 }

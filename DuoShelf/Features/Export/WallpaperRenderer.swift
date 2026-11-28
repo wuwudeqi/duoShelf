@@ -108,7 +108,7 @@ private struct ExportCoverCanvas: View {
                     sweep: sweep
                 )
                 ForEach(project.cover) { element in
-                    let width = element.baseWidth * size.width
+                    let width = element.baseWidth * min(size.width, size.height)
                     ElementContentView(content: element.content, width: width, assetURL: assetURL)
                         .shadow(
                             color: .black.opacity(spatial3DBoost ? 0.34 : 0),
@@ -150,7 +150,7 @@ private struct ExportInsideCanvas: View {
                 Color.black.opacity(project.inside.homeDimming)
                 if includeDecorItems {
                     ForEach(project.inside.decorItems) { element in
-                        let width = element.baseWidth * size.width
+                        let width = element.baseWidth * min(size.width, size.height)
                         ElementContentView(content: element.content, width: width, assetURL: assetURL)
                             .scaleEffect(element.transform.scale)
                             .rotationEffect(.radians(element.transform.rotation))

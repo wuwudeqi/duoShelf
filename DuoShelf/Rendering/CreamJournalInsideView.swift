@@ -12,7 +12,7 @@ struct CreamJournalInsideView: View {
     let isDualBay: Bool
 
     var body: some View {
-        let cgiInside = BackdropCatalog.insideImage(for: .creamWhite)
+        let cgiInside = BackdropCatalog.insideImage(for: .creamWhite, isWide: isDualBay)
         GeometryReader { proxy in
             let w = proxy.size.width
             let h = proxy.size.height
@@ -71,7 +71,7 @@ struct CreamJournalInsideView: View {
             let yStart = h * 0.115
             let yEnd = h * 0.845
             let bands: [(CGFloat, CGFloat)] = isDualBay
-                ? [(w * 0.125, w * 0.435), (w * 0.565, w * 0.875)]
+                ? [(w * 0.088, w * 0.448), (w * 0.552, w * 0.912)]
                 : [(w * 0.145, w * 0.845)]
 
             for (xStart, xEnd) in bands {
@@ -114,12 +114,12 @@ struct CreamJournalInsideView: View {
                 }
                 Rectangle().fill(ink.opacity(0.32)).frame(height: 0.9)
             }
-            .frame(width: w * 0.31)
-            .offset(x: w * 0.125, y: headerY)
+            .frame(width: w * 0.36)
+            .offset(x: w * 0.088, y: headerY)
 
             // Right page header with weekday dot tracker (leaves right margin clear for ribbon)
-            rightPageHeader(width: w * 0.275, fontSize: fontSize, ink: ink, accent: accent, h: h)
-                .offset(x: w * 0.555, y: headerY)
+            rightPageHeader(width: w * 0.315, fontSize: fontSize, ink: ink, accent: accent, h: h)
+                .offset(x: w * 0.552, y: headerY)
         } else {
             rightPageHeader(width: w * 0.615, fontSize: fontSize, ink: ink, accent: accent, h: h)
                 .offset(x: w * 0.145, y: headerY)
@@ -164,8 +164,8 @@ struct CreamJournalInsideView: View {
         ForEach(Array(surfaces.enumerated()), id: \.offset) { _, yFrac in
             let y = yFrac * h
             if isDualBay {
-                singleRuleRow(x: w * 0.125, width: w * 0.31, y: y, bullet: bulletSize, color: ruleColor)
-                singleRuleRow(x: w * 0.565, width: w * 0.31, y: y, bullet: bulletSize, color: ruleColor)
+                singleRuleRow(x: w * 0.088, width: w * 0.36, y: y, bullet: bulletSize, color: ruleColor)
+                singleRuleRow(x: w * 0.552, width: w * 0.36, y: y, bullet: bulletSize, color: ruleColor)
             } else {
                 singleRuleRow(x: w * 0.145, width: w * 0.695, y: y, bullet: bulletSize, color: ruleColor)
             }
@@ -193,10 +193,10 @@ struct CreamJournalInsideView: View {
         let pocketH = max(h * 0.095, 58)
 
         if isDualBay {
-            pocketSleeve(width: w * 0.335, height: pocketH, label: "NOTES")
-                .offset(x: w * 0.112, y: pocketTop)
-            pocketSleeve(width: w * 0.335, height: pocketH, label: "DOCK")
-                .offset(x: w * 0.553, y: pocketTop)
+            pocketSleeve(width: w * 0.375, height: pocketH, label: "NOTES")
+                .offset(x: w * 0.082, y: pocketTop)
+            pocketSleeve(width: w * 0.375, height: pocketH, label: "DOCK")
+                .offset(x: w * 0.545, y: pocketTop)
         } else {
             pocketSleeve(width: w * 0.72, height: pocketH, label: "POCKET · DOCK")
                 .offset(x: w * 0.135, y: pocketTop)
@@ -246,9 +246,9 @@ struct CreamJournalInsideView: View {
     @ViewBuilder
     private func indexTabLabels(w: CGFloat, h: CGFloat) -> some View {
         // Aligns delicately onto the 3 physical pastel-peach tabs peeking along right edge
-        let tabFont = max(w * (isDualBay ? 0.010 : 0.020), 8.5)
-        let tabX = w * (isDualBay ? 0.954 : 0.936)
-        let tabYs: [CGFloat] = [0.108, 0.205, 0.305]
+        let tabFont = max(w * (isDualBay ? 0.0085 : 0.020), 8.5)
+        let tabX = w * (isDualBay ? 0.974 : 0.936)
+        let tabYs: [CGFloat] = isDualBay ? [0.072, 0.185, 0.295] : [0.108, 0.205, 0.305]
         let labels = ["01", "02", "03"]
 
         ForEach(0..<3, id: \.self) { idx in
@@ -307,9 +307,9 @@ struct CreamJournalInsideView: View {
     }
 
     private func silkRibbonBookmark(w: CGFloat, h: CGFloat) -> some View {
-        let ribW = max(w * (isDualBay ? 0.026 : 0.050), 15)
-        let ribH = h * 0.145
-        let posX = isDualBay ? w * 0.864 : w * 0.822
+        let ribW = max(w * (isDualBay ? 0.022 : 0.050), 15)
+        let ribH = h * (isDualBay ? 0.175 : 0.145)
+        let posX = isDualBay ? w * 0.902 : w * 0.822
 
         return JournalRibbonShape()
             .fill(

@@ -8,7 +8,10 @@ public enum BackdropCatalog {
         return Image(name, bundle: .module)
     }
 
-    public static func insideImage(for skin: SkinID) -> Image? {
+    public static func insideImage(for skin: SkinID, isWide: Bool = false) -> Image? {
+        if isWide, skin == .creamWhite {
+            return Image("backdrop_creamWhite_inside_wide", bundle: .module)
+        }
         guard let name = insideAssetName(for: skin) else { return nil }
         return Image(name, bundle: .module)
     }

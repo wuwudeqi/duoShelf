@@ -22,7 +22,7 @@ final class EditorModel {
     var activeLayer: CanvasLayer = .cover
     var insideMode: InsideMode = .homeScene
     var selectedElementID: UUID?
-    var device: DeviceProfile = .iPhoneStandard
+    var device: DeviceProfile = .iPhone15ProMax
     /// Increments on every committed change; drives haptic feedback.
     private(set) var changeCount = 0
 

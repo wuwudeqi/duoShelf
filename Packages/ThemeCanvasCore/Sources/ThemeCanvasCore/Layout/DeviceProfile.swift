@@ -86,6 +86,21 @@ extension DeviceProfile {
         firstRowTop: 0.082, rowPitch: 0.118, iconHeight: 0.073, labelHeight: 0.019, dockTop: 0.885
     )
 
+    public static let iPhone15ProMax: DeviceProfile = {
+        let grid = HomeGridMetrics(
+            rows: 6, columns: 4,
+            firstRowTop: 0.080, rowPitch: 0.116, iconHeight: 0.070, labelHeight: 0.018, dockTop: 0.888
+        )
+        let screen = ScreenSpec(pixelWidth: 1290, pixelHeight: 2796, homeGrid: grid)
+        return DeviceProfile(
+            id: "iphone-15-pro-max",
+            displayName: "iPhone 15 Pro Max",
+            coverScreen: screen,
+            insideScreen: screen,
+            isFoldable: false
+        )
+    }()
+
     public static let iPhoneStandard: DeviceProfile = {
         let screen = ScreenSpec(pixelWidth: 1179, pixelHeight: 2556, homeGrid: standardPhoneGrid)
         return DeviceProfile(id: "iphone-6.1", displayName: "iPhone 6.1\"", coverScreen: screen, insideScreen: screen, isFoldable: false)
@@ -105,18 +120,20 @@ extension DeviceProfile {
             rows: 5, columns: 4,
             firstRowTop: 0.090, rowPitch: 0.140, iconHeight: 0.090, labelHeight: 0.022, dockTop: 0.870
         )
+        // Official Apple iPhone Duo (A3447 / iPhone19,4) unfolded landscape display:
+        // 2007×2853 panel rotated 270° -> 2853×2007 wide (~1.42:1)
         let innerGrid = HomeGridMetrics(
-            rows: 6, columns: 6,
-            firstRowTop: 0.085, rowPitch: 0.120, iconHeight: 0.068, labelHeight: 0.018, dockTop: 0.885
+            rows: 4, columns: 6,
+            firstRowTop: 0.120, rowPitch: 0.175, iconHeight: 0.102, labelHeight: 0.025, dockTop: 0.858
         )
         return DeviceProfile(
             id: "iphone-duo",
             displayName: "iPhone Duo",
             coverScreen: ScreenSpec(pixelWidth: 1398, pixelHeight: 2034, homeGrid: outerGrid),
-            insideScreen: ScreenSpec(pixelWidth: 1878, pixelHeight: 2670, homeGrid: innerGrid),
+            insideScreen: ScreenSpec(pixelWidth: 2853, pixelHeight: 2007, homeGrid: innerGrid),
             isFoldable: true
         )
     }()
 
-    public static let all: [DeviceProfile] = [.iPhoneStandard, .iPhoneMax, .iPhoneDuo]
+    public static let all: [DeviceProfile] = [.iPhone15ProMax, .iPhoneDuo, .iPhoneStandard, .iPhoneMax]
 }

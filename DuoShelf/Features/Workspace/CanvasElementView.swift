@@ -26,7 +26,7 @@ struct CanvasElementView: View {
 
     var body: some View {
         let transform = liveTransform
-        let width = element.baseWidth * canvasSize.width
+        let width = element.baseWidth * min(canvasSize.width, canvasSize.height)
         ElementContentView(content: element.content, width: width, assetURL: editor.assetURL(named:))
             .overlay {
                 if isSelected {

@@ -384,7 +384,13 @@ struct PhotoElementView: View {
         let imageHeight = imageWidth / max(photo.aspectRatio, 0.1)
         let cornerRadius = frameCornerRadius
 
-        LocalImage(url: url)
+        Group {
+            if photo.assetName == "sample.polaroid" {
+                SamplePolaroidArtwork()
+            } else {
+                LocalImage(url: url)
+            }
+        }
             .frame(width: imageWidth, height: imageHeight)
             .clipped()
             .overlay {
@@ -427,6 +433,15 @@ struct PhotoElementView: View {
                             ),
                             lineWidth: 0.75
                         )
+                        .allowsHitTesting(false)
+                }
+            }
+            .overlay(alignment: .bottom) {
+                if photo.assetName == "sample.polaroid", photo.frame == .polaroid {
+                    Text("Sunday Light ♡")
+                        .font(.custom("Bradley Hand", size: max(width * 0.088, 9)))
+                        .foregroundStyle(Color(hex: 0x5C4B3B).opacity(0.82))
+                        .padding(.bottom, inset * 0.85)
                         .allowsHitTesting(false)
                 }
             }
@@ -507,48 +522,6 @@ extension PhotoFrameStyle {
         case .film: "Film Strip"
         case .tornPaper: "Torn Paper"
         case .plain: "No Frame"
-        }
-    }
-}
-
-/// Sprocket holes and subtle 35mm edge markings along the top and bottom of a film frame.
-private struct FilmSprockets: View {
-    let width: CGFloat
-
-    var body: some View {
-        let hole = width * 0.044
-        VStack(spacing: 0) {
-            row(hole: hole)
-                .padding(.top, hole * 0.42)
-            HStack {
-                Text(verbatim: "35MM")
-                Spacer()
-                Text(verbatim: "24A")
-            }
-            .font(.system(size: max(width * 0.028, 5), weight: .bold, design: .monospaced))
-            .foregroundStyle(Color(hex: 0xD9A24E).opacity(0.72))
-            .padding(.horizontal, width * 0.06)
-            .padding(.top, hole * 0.14)
-
-            Spacer()
-
-            row(hole: hole)
-                .padding(.bottom, hole * 0.42)
-        }
-        .allowsHitTesting(false)
-    }
-
-    private func row(hole: CGFloat) -> some View {
-        HStack(spacing: hole * 0.88) {
-            ForEach(0..<9, id: \.self) { _ in
-                RoundedRectangle(cornerRadius: hole * 0.22, style: .continuous)
-                    .fill(Color(hex: 0xECE5D5))
-                    .overlay {
-                        RoundedRectangle(cornerRadius: hole * 0.22, style: .continuous)
-                            .strokeBorder(Color.black.opacity(0.35), lineWidth: 0.5)
-                    }
-                    .frame(width: hole, height: hole * 0.78)
-            }
         }
     }
 }

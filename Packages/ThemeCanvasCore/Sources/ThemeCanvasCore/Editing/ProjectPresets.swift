@@ -51,12 +51,8 @@ public enum ProjectPresets {
                 transform: ElementTransform(center: NormPoint(x: 0.19, y: 0.72), scale: 0.66, rotation: -0.10)
             ),
             CanvasElement(
-                content: .note(NoteContent(
-                    paper: .grid,
-                    fastener: .tape,
-                    text: "Weekend Plan:\nFilm roll + vinyl\nwith you ♡"
-                )),
-                transform: ElementTransform(center: NormPoint(x: 0.74, y: 0.66), scale: 0.78, rotation: 0.04)
+                content: .photo(PhotoContent(assetName: "sample.polaroid", frame: .polaroid, aspectRatio: 0.92)),
+                transform: ElementTransform(center: NormPoint(x: 0.74, y: 0.65), scale: 0.80, rotation: 0.05)
             ),
             CanvasElement(
                 content: .sticker(StickerContent(stickerID: "desk.coffee")),

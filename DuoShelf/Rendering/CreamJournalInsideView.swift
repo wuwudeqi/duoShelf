@@ -25,9 +25,13 @@ struct CreamJournalInsideView: View {
                 editorialHeaders(w: w, h: h)
                 stationeryRules(surfaces: surfaces, w: w, h: h)
                 dockPocketLayer(dockY: dockY, w: w, h: h)
-                indexTabLabels(w: w, h: h)
+                if isDualBay {
+                    indexTabLabels(w: w, h: h)
+                    goldPaperclipAccent(w: w, h: h)
+                } else {
+                    clipboardMetalClasp(w: w, h: h)
+                }
                 washiTapeAccent(w: w, h: h)
-                goldPaperclipAccent(w: w, h: h)
                 silkRibbonBookmark(w: w, h: h)
             }
         }
@@ -38,27 +42,73 @@ struct CreamJournalInsideView: View {
 
     @ViewBuilder
     private func backdropLayer(_ image: Image?, w: CGFloat, h: CGFloat) -> some View {
-        if let image {
-            if isDualBay {
-                image
-                    .resizable()
-                    .interpolation(.high)
-                    .frame(width: w, height: h)
-            } else {
-                // Single-screen slab iPhone: frame right page so 6-ring metal spine hugs left edge
-                image
-                    .resizable()
-                    .interpolation(.high)
-                    .frame(width: w * 1.92, height: h)
-                    .offset(x: -w * 0.92)
-                    .frame(width: w, height: h, alignment: .leading)
-                    .clipped()
-            }
+        if isDualBay, let image {
+            image
+                .resizable()
+                .interpolation(.high)
+                .frame(width: w, height: h)
         } else {
-            LinearGradient(
-                colors: [Color(hex: 0xFBF6EB), Color(hex: 0xF3E9D6)],
-                startPoint: .top, endPoint: .bottom
-            )
+            // Standard tall iPhone: symmetric luxury leather clipboard journal
+            // (zero cramped left rings, full-width centered paper block).
+            let leatherMarginX = w * 0.048
+            let paperTop = h * 0.068
+            let paperBottom = h * 0.036
+            let paperW = w - leatherMarginX * 2
+            let paperH = h - paperTop - paperBottom
+
+            ZStack(alignment: .topLeading) {
+                // Real pebbled cream leather backing board
+                if let leather = BackdropCatalog.coverImage(for: .creamWhite) {
+                    leather
+                        .resizable()
+                        .interpolation(.high)
+                        .scaledToFill()
+                        .frame(width: w, height: h)
+                        .clipped()
+                        .overlay(Color(hex: 0xEDE4D5).opacity(0.24))
+                } else {
+                    Color(hex: 0xE6DAC6)
+                }
+
+                // Subtle perimeter saddle-stitching around the leather board
+                RoundedRectangle(cornerRadius: 24, style: .continuous)
+                    .strokeBorder(
+                        Color(hex: 0x9C8466).opacity(0.55),
+                        style: StrokeStyle(lineWidth: 1.3, dash: [5, 3.5])
+                    )
+                    .padding(w * 0.022)
+
+                // Layered paper stack depth under the main sheet
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .fill(Color(hex: 0xDED3C0))
+                    .frame(width: paperW, height: paperH)
+                    .offset(x: leatherMarginX + 3, y: paperTop + 5)
+                    .shadow(color: Color(hex: 0x4A3824).opacity(0.28), radius: 8, y: 4)
+
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .fill(Color(hex: 0xEBE2D1))
+                    .frame(width: paperW, height: paperH)
+                    .offset(x: leatherMarginX + 1.5, y: paperTop + 2.5)
+
+                // Main warm-ivory stationery sheet
+                ZStack {
+                    LinearGradient(
+                        colors: [Color(hex: 0xFAF5EA), Color(hex: 0xF3EBDC)],
+                        startPoint: .top, endPoint: .bottom
+                    )
+                    TextureAsset.kraft.image
+                        .resizable(resizingMode: .tile)
+                        .opacity(0.06)
+                        .blendMode(.multiply)
+                }
+                .frame(width: paperW, height: paperH)
+                .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                .overlay {
+                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                        .strokeBorder(Color.white.opacity(0.65), lineWidth: 1)
+                }
+                .offset(x: leatherMarginX, y: paperTop)
+            }
         }
     }
 
@@ -68,11 +118,11 @@ struct CreamJournalInsideView: View {
         Canvas { ctx, _ in
             let dotColor = Color(hex: 0x8F795E).opacity(0.22)
             let step = max(w * (isDualBay ? 0.022 : 0.044), 10)
-            let yStart = h * 0.115
+            let yStart = h * (isDualBay ? 0.115 : 0.135)
             let yEnd = h * 0.845
             let bands: [(CGFloat, CGFloat)] = isDualBay
                 ? [(w * 0.088, w * 0.448), (w * 0.552, w * 0.912)]
-                : [(w * 0.145, w * 0.845)]
+                : [(w * 0.105, w * 0.895)]
 
             for (xStart, xEnd) in bands {
                 var y = yStart
@@ -95,7 +145,7 @@ struct CreamJournalInsideView: View {
     private func editorialHeaders(w: CGFloat, h: CGFloat) -> some View {
         let ink = Color(hex: 0x6F5B44)
         let accent = Color(hex: 0xC9765E)
-        let headerY = h * 0.072
+        let headerY = h * (isDualBay ? 0.072 : 0.105)
         let fontSize = max(w * (isDualBay ? 0.0115 : 0.022), 8.5)
 
         if isDualBay {
@@ -121,8 +171,8 @@ struct CreamJournalInsideView: View {
             rightPageHeader(width: w * 0.315, fontSize: fontSize, ink: ink, accent: accent, h: h)
                 .offset(x: w * 0.552, y: headerY)
         } else {
-            rightPageHeader(width: w * 0.615, fontSize: fontSize, ink: ink, accent: accent, h: h)
-                .offset(x: w * 0.145, y: headerY)
+            rightPageHeader(width: w * 0.69, fontSize: fontSize, ink: ink, accent: accent, h: h)
+                .offset(x: w * 0.105, y: headerY)
         }
     }
 
@@ -167,7 +217,7 @@ struct CreamJournalInsideView: View {
                 singleRuleRow(x: w * 0.088, width: w * 0.36, y: y, bullet: bulletSize, color: ruleColor)
                 singleRuleRow(x: w * 0.552, width: w * 0.36, y: y, bullet: bulletSize, color: ruleColor)
             } else {
-                singleRuleRow(x: w * 0.145, width: w * 0.695, y: y, bullet: bulletSize, color: ruleColor)
+                singleRuleRow(x: w * 0.105, width: w * 0.79, y: y, bullet: bulletSize, color: ruleColor)
             }
         }
     }
@@ -198,8 +248,8 @@ struct CreamJournalInsideView: View {
             pocketSleeve(width: w * 0.375, height: pocketH, label: "DOCK")
                 .offset(x: w * 0.545, y: pocketTop)
         } else {
-            pocketSleeve(width: w * 0.72, height: pocketH, label: "POCKET · DOCK")
-                .offset(x: w * 0.135, y: pocketTop)
+            pocketSleeve(width: w * 0.81, height: pocketH, label: "POCKET · DOCK")
+                .offset(x: w * 0.095, y: pocketTop)
         }
     }
 
@@ -306,10 +356,52 @@ struct CreamJournalInsideView: View {
             .position(x: posX, y: posY)
     }
 
+    /// Brushed champagne-gold clipboard clasp centered at the top edge for standard tall iPhones.
+    private func clipboardMetalClasp(w: CGFloat, h: CGFloat) -> some View {
+        let claspW = w * 0.34
+        let claspH = max(h * 0.028, 22)
+        let archW = claspW * 0.44
+        let archH = claspH * 0.82
+        let goldGrad = LinearGradient(
+            colors: [Color(hex: 0xF5E0A8), Color(hex: 0xC9A258), Color(hex: 0xEED492), Color(hex: 0xA8823B)],
+            startPoint: .topLeading, endPoint: .bottomTrailing
+        )
+
+        return ZStack(alignment: .top) {
+            // Top wire hanging arch
+            RoundedRectangle(cornerRadius: archH * 0.48, style: .continuous)
+                .strokeBorder(goldGrad, lineWidth: max(claspH * 0.16, 3))
+                .frame(width: archW, height: archH)
+                .offset(y: -archH * 0.52)
+
+            // Main horizontal brushed brass clamping plate
+            RoundedRectangle(cornerRadius: claspH * 0.28, style: .continuous)
+                .fill(goldGrad)
+                .overlay {
+                    RoundedRectangle(cornerRadius: claspH * 0.28, style: .continuous)
+                        .strokeBorder(Color.white.opacity(0.45), lineWidth: 1)
+                }
+                .overlay {
+                    HStack {
+                        Circle().fill(Color(hex: 0x7A5A22).opacity(0.65)).frame(width: claspH * 0.24, height: claspH * 0.24)
+                        Spacer()
+                        Capsule().fill(Color.white.opacity(0.48)).frame(width: claspW * 0.46, height: 2)
+                        Spacer()
+                        Circle().fill(Color(hex: 0x7A5A22).opacity(0.65)).frame(width: claspH * 0.24, height: claspH * 0.24)
+                    }
+                    .padding(.horizontal, claspW * 0.08)
+                }
+                .frame(width: claspW, height: claspH)
+                .shadow(color: Color(hex: 0x3D2C16).opacity(0.32), radius: 6, y: 4)
+        }
+        .position(x: w * 0.5, y: h * 0.068)
+    }
+
     private func silkRibbonBookmark(w: CGFloat, h: CGFloat) -> some View {
-        let ribW = max(w * (isDualBay ? 0.022 : 0.050), 15)
-        let ribH = h * (isDualBay ? 0.175 : 0.145)
-        let posX = isDualBay ? w * 0.902 : w * 0.822
+        let ribW = max(w * (isDualBay ? 0.022 : 0.048), 15)
+        let ribH = h * (isDualBay ? 0.175 : 0.140)
+        let posX = isDualBay ? w * 0.902 : w * 0.858
+        let topY = isDualBay ? h * 0.025 : h * 0.068
 
         return JournalRibbonShape()
             .fill(
@@ -331,7 +423,7 @@ struct CreamJournalInsideView: View {
             }
             .frame(width: ribW, height: ribH)
             .shadow(color: Color(hex: 0x2F3D2E).opacity(0.34), radius: 4, x: 1.5, y: 3)
-            .position(x: posX, y: ribH * 0.5 + h * 0.025)
+            .position(x: posX, y: ribH * 0.5 + topY)
     }
 }
 

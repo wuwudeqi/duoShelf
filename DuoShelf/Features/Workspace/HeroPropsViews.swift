@@ -225,3 +225,96 @@ struct CDDiscElementView: View {
         .unifiedShadow(depth: width / 85)
     }
 }
+// MARK: - Built-in Sample Polaroid Artwork
+
+/// Sprocket holes and subtle 35mm edge markings along the top and bottom of a film frame.
+struct FilmSprockets: View {
+    let width: CGFloat
+
+    var body: some View {
+        let hole = width * 0.044
+        VStack(spacing: 0) {
+            row(hole: hole).padding(.top, hole * 0.42)
+            HStack {
+                Text(verbatim: "35MM")
+                Spacer()
+                Text(verbatim: "24A")
+            }
+            .font(.system(size: max(width * 0.028, 5), weight: .bold, design: .monospaced))
+            .foregroundStyle(Color(hex: 0xD9A24E).opacity(0.72))
+            .padding(.horizontal, width * 0.06)
+            .padding(.top, hole * 0.14)
+            Spacer()
+            row(hole: hole).padding(.bottom, hole * 0.42)
+        }
+        .allowsHitTesting(false)
+    }
+
+    private func row(hole: CGFloat) -> some View {
+        HStack(spacing: hole * 0.88) {
+            ForEach(0..<9, id: \.self) { _ in
+                RoundedRectangle(cornerRadius: hole * 0.22, style: .continuous)
+                    .fill(Color(hex: 0xECE5D5))
+                    .overlay {
+                        RoundedRectangle(cornerRadius: hole * 0.22, style: .continuous)
+                            .strokeBorder(Color.black.opacity(0.35), lineWidth: 0.5)
+                    }
+                    .frame(width: hole, height: hole * 0.78)
+            }
+        }
+    }
+}
+
+/// Built-in golden-hour coastal sample photo displayed inside starter Polaroid
+/// presets until the user replaces it with their own Photo Library image.
+struct SamplePolaroidArtwork: View {
+    var body: some View {
+        GeometryReader { proxy in
+            let w = proxy.size.width
+            let h = proxy.size.height
+            ZStack {
+                LinearGradient(
+                    colors: [Color(hex: 0x8CA6C8), Color(hex: 0xDFB19E), Color(hex: 0xF5CFA0)],
+                    startPoint: .top, endPoint: .bottom
+                )
+                Circle()
+                    .fill(
+                        RadialGradient(
+                            colors: [Color(hex: 0xFFF9E6), Color(hex: 0xFFD99B).opacity(0.75), .clear],
+                            center: .center, startRadius: 2, endRadius: w * 0.28
+                        )
+                    )
+                    .frame(width: w * 0.52, height: w * 0.52)
+                    .position(x: w * 0.62, y: h * 0.44)
+                Capsule()
+                    .fill(Color.white.opacity(0.38))
+                    .frame(width: w * 0.42, height: h * 0.06)
+                    .blur(radius: 3)
+                    .position(x: w * 0.28, y: h * 0.30)
+                VStack(spacing: 0) {
+                    Spacer()
+                    LinearGradient(
+                        colors: [Color(hex: 0x8A9BB0), Color(hex: 0x5E728A)],
+                        startPoint: .top, endPoint: .bottom
+                    )
+                    .frame(height: h * 0.36)
+                    .overlay(alignment: .top) {
+                        VStack(spacing: max(h * 0.02, 2)) {
+                            ForEach(0..<4, id: \.self) { idx in
+                                Capsule()
+                                    .fill(Color(hex: 0xFFE6B5).opacity(0.68 - Double(idx) * 0.12))
+                                    .frame(width: w * (0.24 - CGFloat(idx) * 0.035), height: max(h * 0.015, 2))
+                            }
+                        }
+                        .padding(.top, h * 0.03)
+                        .offset(x: w * 0.12)
+                    }
+                }
+                RadialGradient(
+                    colors: [.clear, Color(hex: 0x3A2418).opacity(0.24)],
+                    center: .center, startRadius: w * 0.35, endRadius: w * 0.85
+                )
+            }
+        }
+    }
+}

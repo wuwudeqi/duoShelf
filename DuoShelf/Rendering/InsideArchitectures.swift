@@ -20,7 +20,7 @@ struct InsideArchitectureView: View {
     var body: some View {
         switch skin {
         case .creamWhite:
-            OpenJournalSpreadView(grid: grid, iconMode: iconMode, offset: offset, density: density, isDualBay: isDualBay)
+            CreamJournalInsideView(grid: grid, iconMode: iconMode, offset: offset, density: density, isDualBay: isDualBay)
         case .walnut:
             AsymmetricWalnutShelfView(grid: grid, iconMode: iconMode, offset: offset, density: density, isDualBay: isDualBay)
         case .matteBlack:

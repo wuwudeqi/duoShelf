@@ -35,7 +35,7 @@ struct InsideArchitectureView: View {
     }
 }
 
-// MARK: - 1. Open Spread Journal (奶油手账本展开跨页)
+// MARK: - 1. Open Spread Journal (高定奶油 6 孔活页手账本)
 
 private struct OpenJournalSpreadView: View {
     let grid: HomeGridMetrics
@@ -45,78 +45,73 @@ private struct OpenJournalSpreadView: View {
     let isDualBay: Bool
 
     var body: some View {
+        let cgiInside = BackdropCatalog.insideImage(for: .creamWhite)
         GeometryReader { proxy in
             let w = proxy.size.width
             let h = proxy.size.height
-            let margin = w * 0.032
             let surfaces = ShelfLayout.shelfSurfaces(for: grid, mode: iconMode, offset: offset, density: density)
             let dockY = ShelfLayout.dockSurface(for: grid, offset: offset)
 
             ZStack(alignment: .topLeading) {
-                // Outer leather hardcover peek around the open paper block
-                Color(hex: 0xD6C3A8)
-
-                // Warm cream paper spread
-                ZStack {
+                if let cgiInside {
+                    if isDualBay {
+                        // Full 6-ring open spread on iPhone Duo (7:10 native aspect, zero crop)
+                        cgiInside
+                            .resizable()
+                            .interpolation(.high)
+                            .frame(width: w, height: h)
+                    } else {
+                        // On single-screen slab iPhones, frame the right page so the
+                        // champagne-gold rings hug the left edge and tabs sit on the right.
+                        cgiInside
+                            .resizable()
+                            .interpolation(.high)
+                            .frame(width: w * 1.92, height: h)
+                            .offset(x: -w * 0.92)
+                            .frame(width: w, height: h, alignment: .leading)
+                            .clipped()
+                    }
+                } else {
                     LinearGradient(
                         colors: [Color(hex: 0xFBF6EB), Color(hex: 0xF3E9D6)],
                         startPoint: .top, endPoint: .bottom
                     )
-                    TextureAsset.kraft.image
-                        .resizable(resizingMode: .tile)
-                        .opacity(0.08)
-                        .blendMode(.multiply)
                 }
-                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                .shadow(color: Color(hex: 0x5C462A).opacity(0.28), radius: 6, y: 2)
-                .padding(margin)
 
-                // Soft notebook ruled lines & subtle dot guides aligned to icon rows
+                // Subtle icon-aligned stationery ruled & dotted guides strictly on the paper areas
                 ForEach(Array(surfaces.enumerated()), id: \.offset) { _, yFrac in
-                    let y = yFrac * h
-                    Rectangle()
-                        .fill(Color(hex: 0xCBB79A).opacity(0.55))
-                        .frame(width: w - margin * 3.2, height: 1.2)
-                        .offset(x: margin * 1.6, y: y)
+                    journalRuleLine(y: yFrac * h, width: w, opacity: 0.34, height: 1.0)
                 }
-
-                // Bottom memo footer rule for Dock
-                Rectangle()
-                    .fill(Color(hex: 0xBFA888).opacity(0.65))
-                    .frame(width: w - margin * 3.2, height: 1.5)
-                    .offset(x: margin * 1.6, y: dockY * h)
-
-                // Pastel peach ribbon bookmark on right page
-                BookmarkRibbonShape()
-                    .fill(LinearGradient(
-                        colors: [Color(hex: 0xF4B3A4), Color(hex: 0xE29280)],
-                        startPoint: .top, endPoint: .bottom
-                    ))
-                    .frame(width: max(w * 0.038, 14), height: h * 0.16)
-                    .shadow(color: Color(hex: 0x6B4338).opacity(0.28), radius: 4, x: 1, y: 3)
-                    .position(x: w * (isDualBay ? 0.88 : 0.84), y: h * 0.08)
-
-                // Curved book-spine center gutter shadow on Duo unfolded spread
-                if isDualBay {
-                    HStack(spacing: 0) {
-                        LinearGradient(
-                            colors: [.clear, Color(hex: 0x6E563A).opacity(0.28)],
-                            startPoint: .leading, endPoint: .trailing
-                        )
-                        .frame(width: w * 0.045)
-                        Rectangle().fill(Color(hex: 0x4A3822).opacity(0.32)).frame(width: 1.5)
-                        LinearGradient(
-                            colors: [Color(hex: 0x6E563A).opacity(0.22), .white.opacity(0.35), .clear],
-                            startPoint: .leading, endPoint: .trailing
-                        )
-                        .frame(width: w * 0.055)
-                    }
-                    .frame(height: h - margin * 2)
-                    .position(x: w * 0.5, y: h * 0.5)
-                }
+                journalRuleLine(y: dockY * h, width: w, opacity: 0.48, height: 1.25)
             }
         }
         .allowsHitTesting(false)
+    }
+
+    @ViewBuilder
+    private func journalRuleLine(y: CGFloat, width w: CGFloat, opacity: Double, height: CGFloat) -> some View {
+        let ruleColor = Color(hex: 0x9C8668).opacity(opacity)
+        if isDualBay {
+            // Left page safe paper band (avoids outer leather rim & center 6 rings)
+            Path { p in
+                p.move(to: CGPoint(x: w * 0.125, y: y))
+                p.addLine(to: CGPoint(x: w * 0.435, y: y))
+            }
+            .stroke(ruleColor, style: StrokeStyle(lineWidth: height, dash: [3, 5]))
+            // Right page safe paper band
+            Path { p in
+                p.move(to: CGPoint(x: w * 0.565, y: y))
+                p.addLine(to: CGPoint(x: w * 0.875, y: y))
+            }
+            .stroke(ruleColor, style: StrokeStyle(lineWidth: height, dash: [3, 5]))
+        } else {
+            // Single-page safe paper band (clear of left rings & right index tabs)
+            Path { p in
+                p.move(to: CGPoint(x: w * 0.14, y: y))
+                p.addLine(to: CGPoint(x: w * 0.84, y: y))
+            }
+            .stroke(ruleColor, style: StrokeStyle(lineWidth: height, dash: [3, 5]))
+        }
     }
 }
 

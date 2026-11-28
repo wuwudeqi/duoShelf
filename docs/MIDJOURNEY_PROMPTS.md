@@ -145,3 +145,22 @@ Basic 每月的 Fast 额度有限，**优先保证贴纸和纹理**，皮肤参�
 | 皮肤参考 | `ref_door_<皮肤>` `ref_inside_<皮肤>`（可选） |
 
 **拿到素材后我会做：**抠掉白底导出透明 PNG（2 倍、3 倍尺寸）→ 统一裁切留白 → 加上引擎的顶光阴影 → 替换占位贴纸、更新贴纸目录（同时确定哪几个是 Pro 贴纸）。
+
+
+---
+
+## Session 5：奶油手账高定版（Cream White · 6 孔活页手账套）
+
+把选中的 2 张图放到项目根目录的 `midjourney_session5/` 文件夹里即可：
+- 外封面命名：`cream_cover.png`（或任意含 `cover` 字样）
+- 内展开命名：`cream_inside.png`（或任意含 `inside` 字样）
+
+### 1. 奶油高定手账 · 外封面（锁屏，`--ar 9:19`）
+```text
+Strictly flat-lay orthographic top-down view, edge-to-edge full-bleed close-up of a luxury cream-white fine pebbled calfskin leather journal cover, filling the entire frame completely with no background. Delicate warm taupe saddle-stitching running neatly along the outer perimeter, a subtle recessed vertical spine crease near the left edge, and a refined matching cream leather tab clasp with a brushed champagne-gold snap button on the middle-right edge. Clean uninterrupted warm ivory leather surface across the center, soft diffused daylight studio lighting, ultra-realistic macro leather grain and subtle bevel shadows, product photography, Octane render quality --no text, logo, embossing, watermark, hands, pen, desk, table, border margin, tilted angle, perspective --ar 9:19 --stylize 150
+```
+
+### 2. 奶油高定手账 · 6 孔金属活页双跨页内展开（iPhone Duo `1878×2670` 专属比例，`--ar 7:10`）
+```text
+Strictly flat-lay orthographic top-down view, edge-to-edge full-bleed open luxury cream-white pebbled leather 6-ring binder journal spread, symmetrical left and right blank warm ivory paper pages filling the entire frame with no background table. A slim cream leather cover border with fine taupe stitching frames all four outer edges, layered thick cream paper page edges with realistic subtle depth shadow. Down the exact vertical center spine sit six brushed champagne-gold metal binder rings (grouped three near top, three near bottom) with crisp punched paper holes and realistic soft contact shadows. Four minimal low-saturation pastel warm-beige and soft-peach rounded index tabs peek along the far right page edge. Both paper pages are completely blank with natural fine paper fiber texture, soft even diffused studio lighting, museum stationery photography --no text, handwriting, numbers, calendar, grid lines, dots, stickers, pen, clips, hands, desk, table, tilted perspective --ar 7:10 --stylize 150
+```

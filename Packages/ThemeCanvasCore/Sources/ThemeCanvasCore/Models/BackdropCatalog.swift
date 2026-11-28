@@ -15,11 +15,12 @@ public enum BackdropCatalog {
 
     public static func coverAssetName(for skin: SkinID) -> String? {
         switch skin {
+        case .creamWhite: "backdrop_creamWhite_cover"
         case .walnut: "backdrop_walnut_cover"
         case .matteBlack: "backdrop_matteBlack_cover"
         case .acrylic: "backdrop_acrylic_cover"
         case .cyberGradient: "backdrop_cyberGradient_cover"
-        case .creamWhite, .gold24k: nil
+        case .gold24k: nil
         }
     }
 

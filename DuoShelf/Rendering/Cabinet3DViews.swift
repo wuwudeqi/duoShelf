@@ -1,8 +1,8 @@
 import SwiftUI
 import ThemeCanvasCore
 
-/// One-point perspective 3D showcase cabinet interior with angled side walls,
-/// recessed ceiling LED light strip, beveled 3D shelf decks and ambient occlusion.
+/// One-point perspective 3D showcase cabinet interior — dispatches to 6 distinct
+/// physical interior architectures in `InsideArchitectureView`.
 struct Cabinet3DCavityView: View {
     let skin: SkinID
     let grid: HomeGridMetrics
@@ -12,180 +12,14 @@ struct Cabinet3DCavityView: View {
     var showCenterDivider: Bool = false
 
     var body: some View {
-        let theme = skin.theme3D
-        let cgiInside = BackdropCatalog.insideImage(for: skin)
-        GeometryReader { proxy in
-            let size = proxy.size
-            let insetX = size.width * 0.088
-            let topY = size.height * 0.052
-            let bottomY = size.height * 0.042
-            let backRect = CGRect(x: insetX, y: topY, width: size.width - insetX * 2, height: size.height - topY - bottomY)
-
-            ZStack(alignment: .topLeading) {
-                if let cgiInside {
-                    cgiInside
-                        .resizable()
-                        .interpolation(.high)
-                        .scaledToFill()
-                        .frame(width: size.width, height: size.height)
-                        .clipped()
-                } else {
-                    backWall(theme: theme, rect: backRect, total: size)
-                    angledWalls(theme: theme, backRect: backRect, size: size)
-                    ceilingLight(theme: theme, backRect: backRect, size: size)
-                }
-                shelvesLayer(theme: theme, backRect: backRect, size: size, usesCGI: cgiInside != nil)
-                if showCenterDivider {
-                    centerDivider(theme: theme, size: size)
-                }
-                if cgiInside == nil {
-                    outerChassisRim(theme: theme, size: size)
-                }
-            }
-        }
-        .allowsHitTesting(false)
-    }
-
-    // MARK: - Procedural Fallback Walls & Lighting
-
-    @ViewBuilder
-    private func backWall(theme: Cabinet3DTheme, rect: CGRect, total: CGSize) -> some View {
-        ZStack {
-            LinearGradient(colors: [theme.backWallTop, theme.backWallBottom], startPoint: .top, endPoint: .bottom)
-            if theme.usesWoodTexture {
-                TextureAsset.walnut.image.resizable(resizingMode: .tile).opacity(0.14).blendMode(.multiply)
-            }
-            VStack(spacing: 3) {
-                ForEach(0..<3, id: \.self) { _ in
-                    Capsule().fill(Color.black.opacity(theme.aoStrength * 0.45)).frame(width: rect.width * 0.22, height: 2.2)
-                }
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-            .padding(.top, total.height * 0.032)
-            RadialGradient(
-                colors: [.clear, .black.opacity(theme.aoStrength * 0.65)],
-                center: .center, startRadius: rect.width * 0.28, endRadius: max(rect.width, rect.height) * 0.72
-            )
-        }
-        .frame(width: rect.width, height: rect.height)
-        .position(x: rect.midX, y: rect.midY)
-    }
-
-    @ViewBuilder
-    private func angledWalls(theme: Cabinet3DTheme, backRect: CGRect, size: CGSize) -> some View {
-        let leftQuad = QuadShape(
-            tl: .zero, tr: CGPoint(x: backRect.minX, y: backRect.minY),
-            br: CGPoint(x: backRect.minX, y: backRect.maxY), bl: CGPoint(x: 0, y: size.height)
+        InsideArchitectureView(
+            skin: skin,
+            grid: grid,
+            iconMode: iconMode,
+            offset: offset,
+            density: density,
+            isDualBay: showCenterDivider
         )
-        let rightQuad = QuadShape(
-            tl: CGPoint(x: backRect.maxX, y: backRect.minY), tr: CGPoint(x: size.width, y: 0),
-            br: CGPoint(x: size.width, y: size.height), bl: CGPoint(x: backRect.maxX, y: backRect.maxY)
-        )
-        leftQuad
-            .fill(LinearGradient(colors: [theme.wallNear, theme.wallFar], startPoint: .leading, endPoint: .trailing))
-            .overlay {
-                if theme.usesWoodTexture {
-                    TextureAsset.walnut.image.resizable(resizingMode: .tile).opacity(0.32).blendMode(.multiply).clipShape(leftQuad)
-                }
-            }
-        rightQuad
-            .fill(LinearGradient(colors: [theme.wallFar, theme.wallNear], startPoint: .leading, endPoint: .trailing))
-            .overlay {
-                if theme.usesWoodTexture {
-                    TextureAsset.walnut.image.resizable(resizingMode: .tile).opacity(0.32).blendMode(.multiply).clipShape(rightQuad)
-                }
-            }
-        sideWallGlows(theme: theme, backRect: backRect, size: size)
-        QuadShape(
-            tl: .zero, tr: CGPoint(x: size.width, y: 0),
-            br: CGPoint(x: backRect.maxX, y: backRect.minY), bl: CGPoint(x: backRect.minX, y: backRect.minY)
-        )
-        .fill(LinearGradient(colors: [theme.bezelOuter, theme.ceilingColor], startPoint: .top, endPoint: .bottom))
-        QuadShape(
-            tl: CGPoint(x: backRect.minX, y: backRect.maxY), tr: CGPoint(x: backRect.maxX, y: backRect.maxY),
-            br: CGPoint(x: size.width, y: size.height), bl: CGPoint(x: 0, y: size.height)
-        )
-        .fill(LinearGradient(colors: [theme.floorFar, theme.floorNear], startPoint: .top, endPoint: .bottom))
-        Path { p in
-            p.move(to: CGPoint(x: backRect.minX, y: backRect.minY))
-            p.addLine(to: CGPoint(x: backRect.minX, y: backRect.maxY))
-            p.move(to: CGPoint(x: backRect.maxX, y: backRect.minY))
-            p.addLine(to: CGPoint(x: backRect.maxX, y: backRect.maxY))
-        }
-        .stroke(Color.black.opacity(theme.aoStrength * 0.55), lineWidth: 1)
-    }
-
-    @ViewBuilder
-    private func sideWallGlows(theme: Cabinet3DTheme, backRect: CGRect, size: CGSize) -> some View {
-        let stripW = max(size.width * 0.012, 3)
-        let grad = LinearGradient(colors: [theme.ledGlow.opacity(0.65), theme.ledGlow.opacity(0.08)], startPoint: .top, endPoint: .bottom)
-        grad.frame(width: stripW, height: size.height * 0.88).blur(radius: 3)
-            .position(x: backRect.minX * 0.48, y: size.height * 0.48)
-        grad.frame(width: stripW, height: size.height * 0.88).blur(radius: 3)
-            .position(x: size.width - backRect.minX * 0.48, y: size.height * 0.48)
-    }
-
-    @ViewBuilder
-    private func ceilingLight(theme: Cabinet3DTheme, backRect: CGRect, size: CGSize) -> some View {
-        LinearGradient(colors: [theme.ledGlow.opacity(0.72), theme.ledGlow.opacity(0.18), .clear], startPoint: .top, endPoint: .bottom)
-            .frame(width: size.width, height: size.height * 0.24)
-        Capsule()
-            .fill(theme.ledCore)
-            .frame(width: backRect.width * 0.78, height: max(size.height * 0.011, 5))
-            .shadow(color: theme.ledGlow, radius: 10, x: 0, y: 4)
-            .shadow(color: theme.ledCore.opacity(0.9), radius: 3, x: 0, y: 1)
-            .position(x: size.width / 2, y: backRect.minY * 0.62)
-    }
-
-    // MARK: - 3D Perspective Shelves
-
-    @ViewBuilder
-    private func shelvesLayer(theme: Cabinet3DTheme, backRect: CGRect, size: CGSize, usesCGI: Bool) -> some View {
-        let surfaces = ShelfLayout.shelfSurfaces(for: grid, mode: iconMode, offset: offset, density: density)
-        let dockY = ShelfLayout.dockSurface(for: grid, offset: offset)
-        let frontInset = usesCGI ? size.width * theme.shelfFrontInset : size.width * 0.026
-        let backInset = usesCGI ? size.width * theme.shelfBackInset : backRect.minX
-        let lipH = max(size.height * 0.0125, 5)
-        let deckDepth = max(size.height * 0.022, 8)
-
-        ForEach(Array(surfaces.enumerated()), id: \.offset) { _, surface in
-            PerspectiveShelfPlank(
-                theme: theme, frontY: surface * size.height, deckDepth: deckDepth, lipHeight: lipH,
-                frontLeftX: frontInset, frontRightX: size.width - frontInset,
-                backLeftX: backInset, backRightX: size.width - backInset
-            )
-        }
-        PerspectiveShelfPlank(
-            theme: theme, frontY: dockY * size.height, deckDepth: deckDepth * 1.25, lipHeight: lipH * 1.32,
-            frontLeftX: frontInset, frontRightX: size.width - frontInset,
-            backLeftX: backInset, backRightX: size.width - backInset
-        )
-    }
-
-    // MARK: - Duo Unfolded Center Divider & Outer Rim
-
-    private func centerDivider(theme: Cabinet3DTheme, size: CGSize) -> some View {
-        Rectangle()
-            .fill(LinearGradient(colors: [theme.bezelInner, theme.bezelOuter, theme.bezelInner], startPoint: .leading, endPoint: .trailing))
-            .frame(width: max(size.width * 0.028, 10), height: size.height)
-            .shadow(color: .black.opacity(0.45), radius: 8)
-            .position(x: size.width / 2, y: size.height / 2)
-    }
-
-    private func outerChassisRim(theme: Cabinet3DTheme, size: CGSize) -> some View {
-        RoundedRectangle(cornerRadius: 28, style: .continuous)
-            .strokeBorder(
-                LinearGradient(
-                    colors: [theme.bezelOuter, theme.bezelInner, theme.bezelOuter.opacity(0.85)],
-                    startPoint: .topLeading, endPoint: .bottomTrailing
-                ),
-                lineWidth: max(size.width * 0.026, 7)
-            )
-            .overlay {
-                RoundedRectangle(cornerRadius: 28, style: .continuous)
-                    .strokeBorder(Color.white.opacity(0.32), lineWidth: 1.2)
-                    .padding(1)
-            }
     }
 }
 
@@ -193,7 +27,7 @@ struct Cabinet3DCavityView: View {
 /// center specular light bead (acrylic), 24K brushed metallic bevel (gold24k),
 /// warm museum under-glow (walnut/matteBlack), crisp dual-tone neon rim
 /// (cyberGradient), and soft warm diffuse shadow (creamWhite).
-private struct PerspectiveShelfPlank: View {
+struct PerspectiveShelfPlank: View {
     let theme: Cabinet3DTheme
     let frontY: CGFloat
     let deckDepth: CGFloat

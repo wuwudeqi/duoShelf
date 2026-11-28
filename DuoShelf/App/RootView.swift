@@ -40,6 +40,10 @@ struct RootView: View {
            let skin = SkinID(rawValue: arguments[index + 1]) {
             model.setSkin(skin)
         }
+        if let index = arguments.firstIndex(of: "-DuoShelfDevice"), index + 1 < arguments.count,
+           let device = DeviceProfile.all.first(where: { $0.id == arguments[index + 1] }) {
+            model.device = device
+        }
         #endif
         editor = model
     }

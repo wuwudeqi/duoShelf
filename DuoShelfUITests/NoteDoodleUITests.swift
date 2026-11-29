@@ -5,12 +5,12 @@ import XCTest
 final class NoteDoodleUITests: XCTestCase {
     func testDoodleOnNote() throws {
         let app = XCUIApplication()
-        app.launchArguments = ["-DuoShelfUseTemporaryStore"]
+        app.launchArguments = ["-DuoShelfUseTemporaryStore", "-AppleLanguages", "(en)"]
         app.launch()
 
         let note = app.descendants(matching: .any)["element.note"].firstMatch
         XCTAssertTrue(note.waitForExistence(timeout: 5))
-        note.doubleTap()
+        note.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).doubleTap()
 
         let preview = app.descendants(matching: .any)["notePreview"].firstMatch
         XCTAssertTrue(preview.waitForExistence(timeout: 5))

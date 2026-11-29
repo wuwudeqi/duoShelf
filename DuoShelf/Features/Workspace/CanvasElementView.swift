@@ -38,15 +38,17 @@ struct CanvasElementView: View {
             .rotationEffect(.radians(transform.rotation))
             .animation(.spring(duration: 0.22, bounce: 0.2), value: isInteracting)
             .contentShape(Rectangle())
-            .gesture(moveGesture.simultaneously(with: pinchGesture).simultaneously(with: twistGesture))
-            .onTapGesture(count: 2) {
-                if case .note = element.content { onEditNote(element.id) }
-            }
-            .onTapGesture {
-                withAnimation(.snappy(duration: 0.2)) {
-                    editor.selectedElementID = element.id
+            .gesture(
+                TapGesture(count: 2).onEnded {
+                    if case .note = element.content { onEditNote(element.id) }
                 }
-            }
+                .exclusively(before: TapGesture(count: 1).onEnded {
+                    withAnimation(.snappy(duration: 0.2)) {
+                        editor.selectedElementID = element.id
+                    }
+                })
+            )
+            .simultaneousGesture(moveGesture.simultaneously(with: pinchGesture).simultaneously(with: twistGesture))
             .contextMenu {
                 if case .note = element.content {
                     Button("Edit Note", systemImage: "pencil") { onEditNote(element.id) }
@@ -75,11 +77,11 @@ struct CanvasElementView: View {
                     editor.delete(element.id)
                 }
             }
-            .position(x: transform.center.x * canvasSize.width, y: transform.center.y * canvasSize.height)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(element.accessibilityLabel)
             .accessibilityIdentifier(element.accessibilityID)
             .accessibilityAddTraits(isSelected ? .isSelected : [])
+            .position(x: transform.center.x * canvasSize.width, y: transform.center.y * canvasSize.height)
     }
 
     private var moveGesture: some Gesture {

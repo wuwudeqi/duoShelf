@@ -32,6 +32,7 @@ targets:
         excludes:
           - "Resources/Info.plist"
           - "Resources/DuoShelf.entitlements"
+          - "Resources/DuoShelf.storekit"
     dependencies:
       - package: ThemeCanvasCore
     entitlements:
@@ -43,6 +44,12 @@ targets:
       path: DuoShelf/Resources/Info.plist
       properties:
         CFBundleDisplayName: DuoShelf
+        CFBundleLocalizations:
+          - en
+          - zh-Hans
+          - zh-Hant
+          - ja
+          - ko
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         DuoShelfAppGroupID: $(APP_GROUP_ID)
@@ -93,6 +100,7 @@ schemes:
         DuoShelf: all
     run:
       config: Debug
+      storeKitConfiguration: DuoShelf/Resources/DuoShelf.storekit
     test:
       config: Debug
       targets:

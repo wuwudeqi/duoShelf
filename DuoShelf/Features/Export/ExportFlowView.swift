@@ -9,6 +9,7 @@ struct ExportFlowView: View {
     var isProUnlocked = false
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(StoreKitEntitlementManager.self) private var entitlements
     @State private var quality: ExportQuality = .stillImages
     @State private var includeOuterHome = false
     @State private var stage: Stage = .choose
@@ -22,6 +23,7 @@ struct ExportFlowView: View {
     }
 
     private let osMajorVersion = ProcessInfo.processInfo.operatingSystemVersion.majorVersion
+    private var hasProAccess: Bool { isProUnlocked || entitlements.isPro }
 
     var body: some View {
         NavigationStack {
@@ -29,11 +31,14 @@ struct ExportFlowView: View {
                 switch stage {
                 case .choose: chooser
                 case .paywall:
-                    ExportPaywallView {
-                        editor.convertToFreeVersion()
-                        quality = .stillImages
-                        startExport()
-                    }
+                    ExportPaywallView(
+                        onUnlocked: { startExport() },
+                        onUseFree: {
+                            editor.convertToFreeVersion()
+                            quality = .stillImages
+                            startExport()
+                        }
+                    )
                 case .exporting:
                     ExportProgressCard(value: progressValue, status: progressStatus)
                 case .saved:
@@ -94,7 +99,7 @@ struct ExportFlowView: View {
                     .exportCard(radius: 14)
             }
 
-            if ProGate.requiresPro(editor.project, quality: .stillImages) {
+            if ProGate.requiresPro(editor.project, quality: .stillImages) && !hasProAccess {
                 HStack(spacing: 10) {
                     Image(systemName: "crown.fill")
                         .font(.subheadline)
@@ -112,7 +117,7 @@ struct ExportFlowView: View {
 
             Button {
                 let needsPro = ProGate.requiresPro(editor.project, quality: quality)
-                if needsPro && !isProUnlocked { stage = .paywall } else { startExport() }
+                if needsPro && !hasProAccess { stage = .paywall } else { startExport() }
             } label: {
                 Label("Save to Photos", systemImage: "square.and.arrow.down")
                     .font(.headline).foregroundStyle(.black)
@@ -306,136 +311,6 @@ struct ExportFlowView: View {
             image: coverImage,
             isCover: true
         )
-    }
-}
-
-// MARK: - Paywall
-
-private struct ExportPaywallView: View {
-    let onUseFree: () -> Void
-
-    var body: some View {
-        VStack(spacing: 18) {
-            heroCard
-
-            VStack(spacing: 12) {
-                PaywallBenefitRow(symbol: "paintpalette.fill", title: "All 6 cabinet skins",
-                                  subtitle: "24K Gold, Clear Acrylic, Matte Black & Cyber Gradient")
-                PaywallBenefitRow(symbol: "livephoto", title: "Live wallpapers with light sweeps",
-                                  subtitle: "Smooth 2-second wake animation and Spatial 3D")
-                PaywallBenefitRow(symbol: "sparkles", title: "Pro stickers and every future theme pack",
-                                  subtitle: "Collectible figurines unlocked across all works")
-            }
-            .padding(16)
-            .exportCard(radius: 20, fill: .white.opacity(0.05))
-
-            Spacer()
-
-            VStack(spacing: 10) {
-                Button {} label: {
-                    Text("Unlock for ¥18")
-                        .font(.headline.weight(.semibold))
-                        .foregroundStyle(Color(hex: 0x161108))
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 14)
-                        .background(
-                            RoundedRectangle(cornerRadius: 16, style: .continuous).fill(
-                                LinearGradient(
-                                    colors: [Color(hex: 0xF8E096).opacity(0.88), Color(hex: 0xD9A43B).opacity(0.82)],
-                                    startPoint: .topLeading, endPoint: .bottomTrailing
-                                )
-                            )
-                        )
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                                .strokeBorder(Color(hex: 0xFFF2C6).opacity(0.35), lineWidth: 0.75)
-                        )
-                }
-                .buttonStyle(.plain)
-                .disabled(true)
-
-                Text("Purchasing is connected in stage 4.").font(.caption2).foregroundStyle(.white.opacity(0.5))
-
-                Button("Use free skin and save still images", action: onUseFree)
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(.white.opacity(0.9))
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 10)
-                    .background(Capsule().fill(.white.opacity(0.08)))
-                    .accessibilityIdentifier("paywall.useFree")
-            }
-        }
-        .padding(18)
-    }
-
-    private var heroCard: some View {
-        VStack(spacing: 14) {
-            ZStack {
-                Circle()
-                    .fill(RadialGradient(
-                        colors: [Color(hex: 0xF3D27A).opacity(0.38), .clear],
-                        center: .center, startRadius: 6, endRadius: 56
-                    ))
-                    .frame(width: 112, height: 112)
-                Circle()
-                    .fill(LinearGradient(
-                        colors: [Color(hex: 0x3A2F18), Color(hex: 0x1E1910)],
-                        startPoint: .topLeading, endPoint: .bottomTrailing
-                    ))
-                    .frame(width: 72, height: 72)
-                    .overlay(Circle().strokeBorder(Color(hex: 0xF3D27A).opacity(0.65), lineWidth: 1.5))
-                Image(systemName: "crown.fill")
-                    .font(.system(size: 32, weight: .semibold))
-                    .foregroundStyle(LinearGradient(
-                        colors: [Color(hex: 0xFFF2C6), Color(hex: 0xD9A43B)],
-                        startPoint: .top, endPoint: .bottom
-                    ))
-            }
-
-            VStack(spacing: 6) {
-                Text("Unlock everything, once and forever")
-                    .font(.title3.bold())
-                    .foregroundStyle(.white)
-                    .multilineTextAlignment(.center)
-                Text("One-time purchase · No subscription")
-                    .font(.caption.weight(.medium))
-                    .foregroundStyle(Color(hex: 0xF3D27A))
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 4)
-                    .background(Capsule().fill(Color(hex: 0xF3D27A).opacity(0.14)))
-            }
-        }
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 20)
-            .padding(.horizontal, 16)
-            .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(
-                LinearGradient(colors: [Color(hex: 0x262117), Color(hex: 0x1A1815)], startPoint: .top, endPoint: .bottom)
-            ))
-            .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(Color(hex: 0xF3D27A).opacity(0.28), lineWidth: 1))
-    }
-}
-
-private struct PaywallBenefitRow: View {
-    let symbol: String
-    let title: LocalizedStringKey
-    let subtitle: LocalizedStringKey
-
-    var body: some View {
-        HStack(spacing: 12) {
-            ZStack {
-                Circle()
-                    .fill(Color(hex: 0xF3D27A).opacity(0.14))
-                    .frame(width: 34, height: 34)
-                Image(systemName: symbol)
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(Color(hex: 0xF3D27A))
-            }
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.subheadline.weight(.semibold)).foregroundStyle(.white)
-                Text(subtitle).font(.caption2).foregroundStyle(.white.opacity(0.55))
-            }
-            Spacer(minLength: 0)
-        }
     }
 }
 

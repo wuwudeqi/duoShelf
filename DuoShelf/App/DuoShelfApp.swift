@@ -4,11 +4,16 @@ import ThemeCanvasCore
 @main
 struct DuoShelfApp: App {
     @State private var library = ProjectLibrary(store: AppEnvironment.makeProjectStore())
+    @State private var entitlements = StoreKitEntitlementManager()
 
     var body: some Scene {
         WindowGroup {
             RootView()
                 .environment(library)
+                .environment(entitlements)
+                .task {
+                    await entitlements.start()
+                }
         }
     }
 }

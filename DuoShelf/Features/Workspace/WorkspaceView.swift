@@ -26,46 +26,49 @@ struct WorkspaceView: View {
     }
 
     var body: some View {
-        ZStack {
-            // 100% Edge-to-Edge Full-Screen Wallpaper Canvas (folded or unfolded)
-            canvasArea
-                .ignoresSafeArea()
-
-            // Floating liquid-glass HUD overlay (tap empty canvas to toggle Zen mode)
-            if !hideHUD {
-                VStack(spacing: 10) {
+        // 100% Edge-to-Edge Full-Screen Wallpaper Canvas (folded or unfolded)
+        canvasArea
+            .ignoresSafeArea()
+            .overlay(alignment: .top) {
+                if !hideHUD {
                     topBar
-                    Spacer()
-                    if let element = selectedElement, !(editor.activeLayer == .inside && editor.insideMode == .propShelf) {
-                        SelectionToolbar(
-                            element: element,
-                            onEditNote: { noteTarget = NoteEditTarget(id: element.id) },
-                            onSelectFrame: { style in
-                                guard case var .photo(photo) = element.content else { return }
-                                photo.frame = style
-                                editor.updateContent(of: element.id, to: .photo(photo))
-                            },
-                            onBringToFront: { editor.bringToFront(element.id) },
-                            onDelete: { withAnimation(.snappy(duration: 0.28)) { editor.delete(element.id) } },
-                            onDismiss: { withAnimation(.snappy(duration: 0.22)) { editor.selectedElementID = nil } }
-                        )
-                        .transition(.asymmetric(
-                            insertion: .move(edge: .bottom).combined(with: .opacity).combined(with: .scale(scale: 0.94)),
-                            removal: .opacity.combined(with: .scale(scale: 0.96))
-                        ))
-                    }
-                    if editor.activeLayer == .inside {
-                        insideControls
-                            .transition(.move(edge: .bottom).combined(with: .opacity))
-                    }
-                    bottomBar
+                        .padding(.horizontal, 14)
+                        .padding(.top, 4)
+                        .transition(.opacity)
                 }
-                .padding(.horizontal, 14)
-                .padding(.top, 4)
-                .padding(.bottom, 6)
-                .transition(.opacity)
             }
-        }
+            .overlay(alignment: .bottom) {
+                if !hideHUD {
+                    VStack(spacing: 10) {
+                        if let element = selectedElement, !(editor.activeLayer == .inside && editor.insideMode == .propShelf) {
+                            SelectionToolbar(
+                                element: element,
+                                onEditNote: { noteTarget = NoteEditTarget(id: element.id) },
+                                onSelectFrame: { style in
+                                    guard case var .photo(photo) = element.content else { return }
+                                    photo.frame = style
+                                    editor.updateContent(of: element.id, to: .photo(photo))
+                                },
+                                onBringToFront: { editor.bringToFront(element.id) },
+                                onDelete: { withAnimation(.snappy(duration: 0.28)) { editor.delete(element.id) } },
+                                onDismiss: { withAnimation(.snappy(duration: 0.22)) { editor.selectedElementID = nil } }
+                            )
+                            .transition(.asymmetric(
+                                insertion: .move(edge: .bottom).combined(with: .opacity).combined(with: .scale(scale: 0.94)),
+                                removal: .opacity.combined(with: .scale(scale: 0.96))
+                            ))
+                        }
+                        if editor.activeLayer == .inside {
+                            insideControls
+                                .transition(.move(edge: .bottom).combined(with: .opacity))
+                        }
+                        bottomBar
+                    }
+                    .padding(.horizontal, 14)
+                    .padding(.bottom, 6)
+                    .transition(.opacity)
+                }
+            }
         .animation(.snappy(duration: 0.28), value: editor.selectedElementID)
         .animation(.snappy(duration: 0.32), value: editor.activeLayer)
         .animation(.easeInOut(duration: 0.22), value: hideHUD)
@@ -198,9 +201,13 @@ struct WorkspaceView: View {
 
     private var canvasArea: some View {
         DoorFlipContainer(isOpen: editor.activeLayer == .inside) {
-            cover.frame(maxWidth: .infinity, maxHeight: .infinity)
+            cover
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .accessibilityHidden(editor.activeLayer != .cover)
         } inside: {
-            inside.frame(maxWidth: .infinity, maxHeight: .infinity)
+            inside
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .accessibilityHidden(editor.activeLayer != .inside)
         }
     }
 

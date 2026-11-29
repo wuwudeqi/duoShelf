@@ -9,7 +9,7 @@ final class DemoWalkthroughUITests: XCTestCase {
     override func setUp() async throws {
         continueAfterFailure = false
         app = XCUIApplication()
-        app.launchArguments = ["-DuoShelfUseTemporaryStore", "-DuoShelfSkipPhotosWrite"]
+        app.launchArguments = ["-DuoShelfUseTemporaryStore", "-DuoShelfSkipPhotosWrite", "-AppleLanguages", "(en)"]
         app.launch()
     }
 
@@ -37,7 +37,7 @@ final class DemoWalkthroughUITests: XCTestCase {
         tap("drawer.paper.grid")
         pause(1)
         let notes = app.descendants(matching: .any).matching(identifier: "element.note")
-        notes.element(boundBy: notes.count - 1).doubleTap()
+        notes.element(boundBy: notes.count - 1).coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).doubleTap()
         let field = app.descendants(matching: .any)["noteText"]
         XCTAssertTrue(field.waitForExistence(timeout: 5))
         field.tap()

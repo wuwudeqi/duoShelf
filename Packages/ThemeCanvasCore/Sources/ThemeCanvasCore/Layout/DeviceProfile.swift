@@ -94,7 +94,7 @@ extension DeviceProfile {
         let screen = ScreenSpec(pixelWidth: 1290, pixelHeight: 2796, homeGrid: grid)
         return DeviceProfile(
             id: "iphone-15-pro-max",
-            displayName: "iPhone 15 Pro Max",
+            displayName: "15 Pro Max",
             coverScreen: screen,
             insideScreen: screen,
             isFoldable: false

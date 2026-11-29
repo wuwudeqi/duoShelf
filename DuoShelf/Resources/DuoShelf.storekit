@@ -1,0 +1,53 @@
+{
+  "appPolicies" : {
+    "eula" : "",
+    "policies" : [
+      {
+        "locale" : "en_US",
+        "policyText" : "",
+        "policyURL" : ""
+      }
+    ]
+  },
+  "identifier" : "F7A2B1C0-4D3E-4A9F-8B12-1029384756AB",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "2.99",
+      "familyShareable" : true,
+      "internalID" : "6740000001",
+      "localizations" : [
+        {
+          "description" : "Unlock all 6 skins, Live wallpapers with light sweeps, Pro stickers, and all future theme packs forever.",
+          "displayName" : "DuoShelf Pro (Lifetime)",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "永久解锁全部 6 套材质皮肤、实况流光壁纸、Pro 专属贴纸及未来持续上新的全部主题包。",
+          "displayName" : "DuoShelf Pro 永久买断",
+          "locale" : "zh_CN"
+        }
+      ],
+      "productID" : "app.duoshelf.pro.lifetime",
+      "referenceName" : "DuoShelf Pro Lifetime",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_locale" : "zh_CN",
+    "_storefront" : "CHN",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}

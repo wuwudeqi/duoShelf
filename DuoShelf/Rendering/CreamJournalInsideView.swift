@@ -10,6 +10,22 @@ struct CreamJournalInsideView: View {
     let offset: Double
     let density: ShelfDensity
     let isDualBay: Bool
+    var referenceDate: Date = .now
+
+    private var currentSeasonLabel: String {
+        switch Calendar.current.component(.month, from: referenceDate) {
+        case 3, 4, 5: "SPRING"
+        case 6, 7, 8: "SUMMER"
+        case 9, 10, 11: "AUTUMN"
+        default: "WINTER"
+        }
+    }
+
+    /// 0 = Monday ... 6 = Sunday, matching `["M", "T", "W", "T", "F", "S", "S"]`.
+    private var mondayBasedWeekdayIndex: Int {
+        let weekday = Calendar.current.component(.weekday, from: referenceDate)
+        return (weekday + 5) % 7
+    }
 
     var body: some View {
         let cgiInside = BackdropCatalog.insideImage(for: .creamWhite, isWide: isDualBay)
@@ -157,7 +173,7 @@ struct CreamJournalInsideView: View {
                         .tracking(1.6)
                         .foregroundStyle(ink.opacity(0.78))
                     Spacer()
-                    Text("AUTUMN")
+                    Text(verbatim: currentSeasonLabel)
                         .font(.system(size: fontSize * 0.88, weight: .medium, design: .serif))
                         .tracking(1.2)
                         .foregroundStyle(ink.opacity(0.5))
@@ -187,7 +203,7 @@ struct CreamJournalInsideView: View {
                 Spacer()
                 HStack(spacing: max(fontSize * 0.32, 2.5)) {
                     ForEach(Array(days.enumerated()), id: \.offset) { idx, letter in
-                        let isToday = idx == 5
+                        let isToday = idx == mondayBasedWeekdayIndex
                         Text(letter)
                             .font(.system(size: fontSize * 0.78, weight: isToday ? .bold : .medium, design: .rounded))
                             .foregroundStyle(isToday ? .white : ink.opacity(0.6))

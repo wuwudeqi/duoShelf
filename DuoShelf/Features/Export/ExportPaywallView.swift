@@ -25,7 +25,7 @@ struct ExportPaywallView: View {
                 PaywallBenefitRow(
                     symbol: "livephoto",
                     title: "Live wallpapers with light sweeps",
-                    subtitle: "Smooth 2-second wake animation and Spatial 3D"
+                    subtitle: "Smooth 60fps per-skin wake animation with zero jump"
                 )
                 PaywallBenefitRow(
                     symbol: "sparkles",

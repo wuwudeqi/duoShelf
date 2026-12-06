@@ -39,31 +39,12 @@ private struct CGICoverBackdropView: View {
                 image.resizable().interpolation(.high).scaledToFill()
                     .frame(width: proxy.size.width, height: proxy.size.height)
                     .clipped()
-                LiveSweepOverlay(color: skin.theme3D.ledGlow, sweep: sweep, intensity: 0.45)
+                SkinLiveSweepView(skin: skin, sweep: sweep)
                 RoundedRectangle(cornerRadius: 28, style: .continuous)
                     .strokeBorder(Color.white.opacity(0.18), lineWidth: 1.5)
             }
         }
         .allowsHitTesting(false)
-    }
-}
-
-/// Diagonal specular light sweep used on Live Photo exports (strictly 0 when sweep == 0).
-private struct LiveSweepOverlay: View {
-    let color: Color
-    let sweep: Double
-    var intensity: Double = 0.45
-
-    var body: some View {
-        if sweep > 0 && sweep < 1 {
-            let envelope = sin(sweep * .pi)
-            LinearGradient(
-                colors: [.clear, color.opacity(intensity * envelope), .clear],
-                startPoint: UnitPoint(x: sweep * 1.4 - 0.5, y: sweep * 1.4 - 0.5),
-                endPoint: UnitPoint(x: sweep * 1.4 + 0.1, y: sweep * 1.4 + 0.1)
-            )
-            .blendMode(.plusLighter)
-        }
     }
 }
 
@@ -94,7 +75,7 @@ private struct CuteJournalCover: View {
                 stitchedBorder(spineW: spineW, w: w, h: h)
                 elasticBand(w: w, h: h)
                 leatherClasp(w: w, h: h)
-                LiveSweepOverlay(color: Color(hex: 0xFFF4DC), sweep: sweep, intensity: 0.35)
+                SkinLiveSweepView(skin: skin, sweep: sweep)
 
                 RoundedRectangle(cornerRadius: 28, style: .continuous)
                     .strokeBorder(
@@ -246,6 +227,7 @@ private struct WalnutSlatsCover: View {
                     .frame(width: w * 0.16, height: h * 0.018)
                     .shadow(color: .black.opacity(0.35), radius: 2, y: 1)
                     .position(x: w * 0.82, y: h * 0.93)
+                SkinLiveSweepView(skin: skin, sweep: sweep)
             }
         }
         .allowsHitTesting(false)
@@ -287,6 +269,7 @@ private struct LuggageCaseCover: View {
                         .shadow(color: .black.opacity(0.55), radius: 4, x: -2, y: 2)
                         .position(x: w - w * 0.024, y: h * yFrac)
                 }
+                SkinLiveSweepView(skin: skin, sweep: sweep)
                 RoundedRectangle(cornerRadius: 28, style: .continuous)
                     .strokeBorder(
                         LinearGradient(
@@ -350,7 +333,7 @@ private struct JewelryBoxCover: View {
                     .position(x: w * 0.5, y: h * 0.942)
 
                 jewelryClasp(w: w, h: h)
-                LiveSweepOverlay(color: Color(hex: 0xFFF7D1), sweep: sweep, intensity: 0.55)
+                SkinLiveSweepView(skin: skin, sweep: sweep)
                 outerGoldBezel(w: w)
             }
         }
@@ -503,6 +486,7 @@ private struct FrostedShowcaseCover: View {
                     .frame(width: w * 0.075, height: w * 0.075)
                     .shadow(color: Color(hex: 0x2F6B94).opacity(0.35), radius: 5, x: -2, y: 3)
                     .position(x: w * 0.90, y: h * 0.5)
+                SkinLiveSweepView(skin: skin, sweep: sweep)
                 RoundedRectangle(cornerRadius: 28, style: .continuous)
                     .strokeBorder(
                         LinearGradient(
@@ -556,6 +540,7 @@ private struct CyberDeckCover: View {
                 Capsule().fill(Color(hex: 0xFF3CAC)).frame(width: w * 0.32, height: 3.5)
                     .shadow(color: Color(hex: 0xFF3CAC), radius: 6)
                     .position(x: w * 0.5, y: h * 0.945)
+                SkinLiveSweepView(skin: skin, sweep: sweep)
             }
         }
         .allowsHitTesting(false)

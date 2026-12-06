@@ -17,13 +17,32 @@ struct ExportFlowView: View {
     @State private var progressValue: Double = 0
     @State private var progressStatus: LocalizedStringKey = "Rendering wallpapers…"
     @State private var errorMessage: String?
+    @State private var showShareVideo = false
 
     private enum Stage: Equatable {
         case choose, paywall, exporting, saved
     }
 
-    private let osMajorVersion = ProcessInfo.processInfo.operatingSystemVersion.majorVersion
     private var hasProAccess: Bool { isProUnlocked || entitlements.isPro }
+
+    /// On `< iOS 26`, Spatial 3D is completely hidden per PRD §2.3 (never dimmed).
+    private var availableQualities: [ExportQuality] {
+        let major = ProcessInfo.processInfo.operatingSystemVersion.majorVersion
+        return ExportQuality.allCases.filter { option in
+            if option == .spatial3D {
+                if #available(iOS 26.0, *) {
+                    return option.isAvailable(onMajorOSVersion: major)
+                } else {
+                    return false
+                }
+            }
+            return option.isAvailable(onMajorOSVersion: major)
+        }
+    }
+
+    private var wallpaperCount: Int {
+        (editor.device.isFoldable && includeOuterHome) ? 3 : 2
+    }
 
     var body: some View {
         NavigationStack {
@@ -42,9 +61,12 @@ struct ExportFlowView: View {
                 case .exporting:
                     ExportProgressCard(value: progressValue, status: progressStatus)
                 case .saved:
-                    ExportGuideView(wallpapers: renderedWallpapers, lockScreenStep: lockScreenStep) {
-                        dismiss()
-                    }
+                    ExportGuideView(
+                        wallpapers: renderedWallpapers,
+                        lockScreenStep: lockScreenStep,
+                        onShareVideo: { showShareVideo = true },
+                        onDone: { dismiss() }
+                    )
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -65,6 +87,14 @@ struct ExportFlowView: View {
                 Button("OK", role: .cancel) {}
             } message: {
                 Text(errorMessage ?? "")
+            }
+            .sheet(isPresented: $showShareVideo) {
+                ShareVideoSheet(editor: editor)
+            }
+            .onAppear {
+                if !availableQualities.contains(quality) {
+                    quality = .stillImages
+                }
             }
             .animation(.snappy, value: stage)
         }
@@ -87,7 +117,7 @@ struct ExportFlowView: View {
             exportSummaryHeader
 
             VStack(spacing: 10) {
-                ForEach(ExportQuality.allCases, id: \.self) { option in
+                ForEach(availableQualities, id: \.self) { option in
                     tierRow(option)
                 }
             }
@@ -115,17 +145,32 @@ struct ExportFlowView: View {
 
             Spacer()
 
-            Button {
-                let needsPro = ProGate.requiresPro(editor.project, quality: quality)
-                if needsPro && !hasProAccess { stage = .paywall } else { startExport() }
-            } label: {
-                Label("Save to Photos", systemImage: "square.and.arrow.down")
-                    .font(.headline).foregroundStyle(.black)
-                    .frame(maxWidth: .infinity).padding(.vertical, 14)
-                    .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(.white))
+            VStack(spacing: 10) {
+                Button {
+                    let needsPro = ProGate.requiresPro(editor.project, quality: quality)
+                    if needsPro && !hasProAccess { stage = .paywall } else { startExport() }
+                } label: {
+                    Label("Save to Photos", systemImage: "square.and.arrow.down")
+                        .font(.headline).foregroundStyle(.black)
+                        .frame(maxWidth: .infinity).padding(.vertical, 14)
+                        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(.white))
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("export.save")
+
+                Button {
+                    showShareVideo = true
+                } label: {
+                    Label("Share Showcase Video", systemImage: "film.stack")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.white.opacity(0.92))
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 12)
+                        .exportCard(radius: 16, fill: .white.opacity(0.08), stroke: .white.opacity(0.16))
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("export.shareVideo")
             }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier("export.save")
         }
         .padding(18)
     }
@@ -142,7 +187,7 @@ struct ExportFlowView: View {
                 Text(editor.project.skin.displayName)
                     .font(.headline)
                     .foregroundStyle(.white)
-                Text(verbatim: "\(editor.device.displayName) · 2 wallpapers")
+                Text("\(editor.device.displayName) · \(wallpaperCount) wallpapers")
                     .font(.caption)
                     .foregroundStyle(.white.opacity(0.6))
             }
@@ -171,7 +216,6 @@ struct ExportFlowView: View {
     }
 
     private func tierRow(_ option: ExportQuality) -> some View {
-        let available = option.isAvailable(onMajorOSVersion: osMajorVersion)
         let isSelected = quality == option
         return Button {
             withAnimation(.snappy(duration: 0.2)) { quality = option }
@@ -191,7 +235,7 @@ struct ExportFlowView: View {
                         Text(option.displayName).font(.headline).foregroundStyle(.white)
                         if option.requiresPro { ProBadge() }
                     }
-                    Text(available ? option.detail : "Requires iOS 26 or later")
+                    Text(option.detail)
                         .font(.caption)
                         .foregroundStyle(.white.opacity(0.6))
                         .multilineTextAlignment(.leading)
@@ -213,8 +257,6 @@ struct ExportFlowView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .disabled(!available)
-        .opacity(available ? 1 : 0.4)
         .accessibilityIdentifier("export.tier.\(option.rawValue)")
     }
 
@@ -278,7 +320,11 @@ struct ExportFlowView: View {
         }
 
         WallpaperRenderer.cacheCleanInsideBase(
-            project: project, device: device, assetURL: assetLookup, appGroupID: AppEnvironment.appGroupID
+            project: project,
+            device: device,
+            assetURL: assetLookup,
+            appGroupID: AppEnvironment.appGroupID,
+            includeOuterHome: includeOuterHome
         )
         return outputs
     }
@@ -349,66 +395,94 @@ private struct ExportProgressCard: View {
 private struct ExportGuideView: View {
     let wallpapers: [RenderedWallpaper]
     let lockScreenStep: LocalizedStringKey
+    let onShareVideo: () -> Void
     let onDone: () -> Void
 
-    var body: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            HStack(spacing: 10) {
-                Image(systemName: "checkmark.seal.fill")
-                    .font(.title3)
-                    .foregroundStyle(Color(hex: 0x4CD964))
-                Text("\(wallpapers.count) wallpapers saved to Photos")
-                    .font(.headline)
-                    .foregroundStyle(.white)
-            }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 10)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .exportCard(radius: 14, fill: Color(hex: 0x4CD964).opacity(0.12), stroke: Color(hex: 0x4CD964).opacity(0.28))
+    private var hasOuterHome: Bool { wallpapers.count >= 3 }
 
-            HStack(spacing: 14) {
-                ForEach(Array(wallpapers.enumerated()), id: \.element.id) { index, item in
-                    VStack(spacing: 8) {
-                        Image(uiImage: item.image)
-                            .resizable()
-                            .scaledToFit()
-                            .frame(height: 156)
-                            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                            .padding(4)
-                            .exportCard(radius: 20, fill: Color(hex: 0x0B0B0D), stroke: .white.opacity(0.2), lineWidth: 1)
-                            .shadow(color: .black.opacity(0.4), radius: 10, x: 0, y: 6)
-                            .overlay(alignment: .topLeading) {
-                                Text(verbatim: "\(index + 1)")
-                                    .font(.caption.bold())
-                                    .frame(width: 24, height: 24)
-                                    .background(Circle().fill(.black.opacity(0.78)))
-                                    .overlay(Circle().strokeBorder(.white.opacity(0.3), lineWidth: 0.75))
-                                    .foregroundStyle(.white)
-                                    .padding(10)
-                            }
-                        Text(item.title).font(.caption.weight(.medium)).foregroundStyle(.white.opacity(0.75))
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            ScrollView(showsIndicators: false) {
+                VStack(alignment: .leading, spacing: 18) {
+                    HStack(spacing: 10) {
+                        Image(systemName: "checkmark.seal.fill")
+                            .font(.title3)
+                            .foregroundStyle(Color(hex: 0x4CD964))
+                        Text("\(wallpapers.count) wallpapers saved to Photos")
+                            .font(.headline)
+                            .foregroundStyle(.white)
                     }
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 10)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .exportCard(radius: 14, fill: Color(hex: 0x4CD964).opacity(0.12), stroke: Color(hex: 0x4CD964).opacity(0.28))
+
+                    HStack(spacing: hasOuterHome ? 10 : 14) {
+                        ForEach(Array(wallpapers.enumerated()), id: \.element.id) { index, item in
+                            VStack(spacing: 8) {
+                                Image(uiImage: item.image)
+                                    .resizable()
+                                    .scaledToFit()
+                                    .frame(height: hasOuterHome ? 132 : 156)
+                                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                                    .padding(4)
+                                    .exportCard(radius: 20, fill: Color(hex: 0x0B0B0D), stroke: .white.opacity(0.2), lineWidth: 1)
+                                    .shadow(color: .black.opacity(0.4), radius: 10, x: 0, y: 6)
+                                    .overlay(alignment: .topLeading) {
+                                        Text(verbatim: "\(index + 1)")
+                                            .font(.caption.bold())
+                                            .frame(width: 24, height: 24)
+                                            .background(Circle().fill(.black.opacity(0.78)))
+                                            .overlay(Circle().strokeBorder(.white.opacity(0.3), lineWidth: 0.75))
+                                            .foregroundStyle(.white)
+                                            .padding(10)
+                                    }
+                                Text(item.title)
+                                    .font(.caption.weight(.medium))
+                                    .foregroundStyle(.white.opacity(0.78))
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.8)
+                            }
+                        }
+                    }
+                    .frame(maxWidth: .infinity)
+
+                    VStack(alignment: .leading, spacing: 14) {
+                        GuideStep(number: 1, text: lockScreenStep)
+                        Divider().overlay(.white.opacity(0.1))
+                        GuideStep(number: 2, text: "Tap Add, choose Customize Home Screen, pick image ②, turn off Blur, then Done.")
+                        if hasOuterHome {
+                            Divider().overlay(.white.opacity(0.1))
+                            GuideStep(
+                                number: 3,
+                                text: "Fold your iPhone Duo, customize the outer Home Screen, pick image ③ Outer Home, and turn off Blur."
+                            )
+                        }
+                    }
+                    .padding(16)
+                    .exportCard(radius: 18)
                 }
             }
-            .frame(maxWidth: .infinity)
 
-            VStack(alignment: .leading, spacing: 14) {
-                GuideStep(number: 1, text: lockScreenStep)
-                Divider().overlay(.white.opacity(0.1))
-                GuideStep(number: 2, text: "Tap Add, choose Customize Home Screen, pick image ②, turn off Blur, then Done.")
+            VStack(spacing: 10) {
+                Button(action: onShareVideo) {
+                    Label("Share Showcase Video", systemImage: "film.stack")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.white.opacity(0.92))
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 12)
+                        .exportCard(radius: 16, fill: .white.opacity(0.08), stroke: .white.opacity(0.16))
+                }
+                .buttonStyle(.plain)
+
+                Button(action: onDone) {
+                    Text("Done").font(.headline).foregroundStyle(.black)
+                        .frame(maxWidth: .infinity).padding(.vertical, 14)
+                        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(.white))
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("guide.done")
             }
-            .padding(16)
-            .exportCard(radius: 18)
-
-            Spacer()
-
-        Button(action: onDone) {
-            Text("Done").font(.headline).foregroundStyle(.black)
-                .frame(maxWidth: .infinity).padding(.vertical, 14)
-                .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(.white))
-        }
-        .buttonStyle(.plain)
-        .accessibilityIdentifier("guide.done")
         }
         .padding(18)
     }

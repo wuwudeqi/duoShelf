@@ -20,7 +20,32 @@ final class StoreKitEntitlementManager: EntitlementService {
     private let logger = Logger(subsystem: "app.duoshelf", category: "StoreKit")
 
     var formattedPrice: String {
-        product?.displayPrice ?? "¥18"
+        product?.displayPrice ?? Self.fallbackPrice(for: .current)
+    }
+
+    /// Locale-aware regional fallback price shown before StoreKit products finish loading.
+    static func fallbackPrice(for locale: Locale = .current) -> String {
+        if let regionID = locale.region?.identifier.uppercased() {
+            switch regionID {
+            case "CN": return "¥18"
+            case "TW": return "NT$90"
+            case "JP": return "¥480"
+            case "KR": return "₩4,400"
+            default: return "$2.99"
+            }
+        }
+        let langCode = locale.language.languageCode?.identifier.lowercased()
+        let scriptCode = locale.language.script?.identifier
+        switch langCode {
+        case "zh":
+            return scriptCode == "Hant" ? "NT$90" : "¥18"
+        case "ja":
+            return "¥480"
+        case "ko":
+            return "₩4,400"
+        default:
+            return "$2.99"
+        }
     }
 
     init() {

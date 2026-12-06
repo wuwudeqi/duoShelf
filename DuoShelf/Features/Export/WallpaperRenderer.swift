@@ -38,16 +38,18 @@ enum WallpaperRenderer {
         return snapshot(view, pixelSize: target)
     }
 
-    /// Renders an inside (home screen) wallpaper for `screen` at exact pixel size.
+    /// Renders an inside (home screen) wallpaper for `screen` at exact pixel size
+    /// (or at `pixelSize` when provided, e.g. for mockup showcase video frames).
     /// When `includeDecorItems` is false, produces a clean base image for V1.1 widgets.
     static func renderInside(
         project: DuoProject,
         screen: ScreenSpec,
         isFoldable: Bool,
         assetURL: @escaping (String) -> URL,
-        includeDecorItems: Bool = true
+        includeDecorItems: Bool = true,
+        pixelSize: CGSize? = nil
     ) -> UIImage? {
-        let target = CGSize(width: screen.pixelWidth, height: screen.pixelHeight)
+        let target = pixelSize ?? CGSize(width: screen.pixelWidth, height: screen.pixelHeight)
         let view = ExportInsideCanvas(
             project: project,
             grid: screen.homeGrid,
@@ -59,26 +61,39 @@ enum WallpaperRenderer {
         return snapshot(view, pixelSize: target)
     }
 
-    /// Saves a clean (decor-free) inside wallpaper into App Group storage so
-    /// V1.1 pseudo-transparent widgets can crop from it immediately.
+    /// Saves clean (decor-free) inside base wallpapers into App Group storage so
+    /// V1.1 pseudo-transparent widgets can crop from either inner or Duo outer Home Screen.
     static func cacheCleanInsideBase(
         project: DuoProject,
         device: DeviceProfile,
         assetURL: @escaping (String) -> URL,
-        appGroupID: String?
+        appGroupID: String?,
+        includeOuterHome: Bool = false
     ) {
-        guard let image = renderInside(
+        let dir = StorageLocation.projectsDirectory(appGroupID: appGroupID)
+            .appending(path: project.id.uuidString, directoryHint: .isDirectory)
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+
+        if let image = renderInside(
             project: project,
             screen: device.insideScreen,
             isFoldable: device.isFoldable,
             assetURL: assetURL,
             includeDecorItems: false
-        ), let data = image.jpegData(compressionQuality: 0.9) else { return }
+        ), let data = image.jpegData(compressionQuality: 0.9) {
+            try? data.write(to: dir.appending(path: "clean_inside_base.jpg"), options: .atomic)
+        }
 
-        let dir = StorageLocation.projectsDirectory(appGroupID: appGroupID)
-            .appending(path: project.id.uuidString, directoryHint: .isDirectory)
-        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        try? data.write(to: dir.appending(path: "clean_inside_base.jpg"), options: .atomic)
+        if device.isFoldable && includeOuterHome,
+           let outerImage = renderInside(
+               project: project,
+               screen: device.coverScreen,
+               isFoldable: false,
+               assetURL: assetURL,
+               includeDecorItems: false
+           ), let outerData = outerImage.jpegData(compressionQuality: 0.9) {
+            try? outerData.write(to: dir.appending(path: "clean_outer_home_base.jpg"), options: .atomic)
+        }
     }
 
     private static func snapshot<V: View>(_ view: V, pixelSize: CGSize) -> UIImage? {

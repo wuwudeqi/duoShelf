@@ -11,6 +11,38 @@ enum MaterialKind: Float {
     case cyber = 4
 }
 
+/// Distinct light-sweep animation character per cabinet skin (PRD §2.3).
+enum LiveSweepStyle: Sendable {
+    /// Sharp refractive multi-band specular sweep + micro-glint (`gold24k`, `acrylic`).
+    case refractiveSpecular
+    /// Soft warm angled morning-light glide (`matteBlack`, `walnut`).
+    case morningLightGlide
+    /// Dual-tone cyan/magenta neon scanline pulse (`cyberGradient`).
+    case cyberNeonPulse
+    /// Soft champagne-silk diagonal sheen across pebbled leather (`creamWhite`).
+    case champagneSilk
+}
+
+/// Zero-jump Live Photo sweep curve utilities.
+/// Strictly returns `0` at both ends (`index == 0`, `index == frameCount - 1`,
+/// `sweep <= 0`, `sweep >= 1`) so Lock Screen wake playback has zero jump.
+enum CoverSweepCurve {
+    /// Smoothstepped sweep travel progress for frame `index` out of `frameCount`.
+    static func progress(forFrame index: Int, frameCount: Int) -> Double {
+        guard frameCount > 2, index > 0, index < frameCount - 1 else { return 0 }
+        let linear = Double(index) / Double(frameCount - 1)
+        return linear * linear * (3 - 2 * linear)
+    }
+
+    /// Hann-window intensity envelope (`sin²(π·t)`): zero value and zero slope
+    /// at both `sweep <= 0` and `sweep >= 1`, peaking smoothly at `sweep == 0.5`.
+    static func envelope(at sweep: Double) -> Double {
+        guard sweep > 0, sweep < 1 else { return 0 }
+        let sine = sin(sweep * .pi)
+        return sine * sine
+    }
+}
+
 /// Physical shelf finish used by `PerspectiveShelfPlank` so shelves blend
 /// seamlessly into each skin's CGI 3D cabinet interior.
 enum ShelfMaterialStyle: Sendable {
@@ -62,6 +94,15 @@ struct Cabinet3DTheme {
 }
 
 extension SkinID {
+    var liveSweepStyle: LiveSweepStyle {
+        switch self {
+        case .gold24k, .acrylic: .refractiveSpecular
+        case .matteBlack, .walnut: .morningLightGlide
+        case .cyberGradient: .cyberNeonPulse
+        case .creamWhite: .champagneSilk
+        }
+    }
+
     var doorMaterial: MaterialSpec {
         switch self {
         case .creamWhite: MaterialSpec(kind: .matte, base: Color(hex: 0xF5EFE2), accent: Color(hex: 0xFFFBF2))

@@ -6,6 +6,26 @@
         "locale" : "en_US",
         "policyText" : "",
         "policyURL" : ""
+      },
+      {
+        "locale" : "zh_CN",
+        "policyText" : "",
+        "policyURL" : ""
+      },
+      {
+        "locale" : "zh_TW",
+        "policyText" : "",
+        "policyURL" : ""
+      },
+      {
+        "locale" : "ja_JP",
+        "policyText" : "",
+        "policyURL" : ""
+      },
+      {
+        "locale" : "ko_KR",
+        "policyText" : "",
+        "policyURL" : ""
       }
     ]
   },
@@ -28,6 +48,21 @@
           "description" : "永久解锁全部 6 套材质皮肤、实况流光壁纸、Pro 专属贴纸及未来持续上新的全部主题包。",
           "displayName" : "DuoShelf Pro 永久买断",
           "locale" : "zh_CN"
+        },
+        {
+          "description" : "永久解鎖全部 6 套材質皮膚、Live 實況流光桌布、Pro 專屬貼紙及未來持續上新的全部主題包。",
+          "displayName" : "DuoShelf Pro 永久買斷",
+          "locale" : "zh_TW"
+        },
+        {
+          "description" : "全6種類のキャビネットスキン、光が流れるLive壁紙、Proステッカー、今後の全テーマパックを永久にアンロック。",
+          "displayName" : "DuoShelf Pro（買い切り）",
+          "locale" : "ja_JP"
+        },
+        {
+          "description" : "6종 캐비닛 스킨 전체, 빛이 흐르는 Live 배경화면, Pro 스티커 및 향후 모든 테마 팩을 평생 잠금 해제합니다.",
+          "displayName" : "DuoShelf Pro (평생 소장)",
+          "locale" : "ko_KR"
         }
       ],
       "productID" : "app.duoshelf.pro.lifetime",

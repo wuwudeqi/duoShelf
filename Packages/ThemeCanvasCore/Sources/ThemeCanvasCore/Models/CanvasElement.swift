@@ -138,22 +138,47 @@ public struct DoodleStroke: Identifiable, Codable, Hashable, Sendable {
     }
 }
 
+/// One checkable task row attached to a sticky note (V1.1 interactive widgets).
+public struct NoteTodoItem: Identifiable, Codable, Hashable, Sendable {
+    public var id: UUID
+    public var text: String
+    public var isCompleted: Bool
+
+    public init(id: UUID = UUID(), text: String, isCompleted: Bool = false) {
+        self.id = id
+        self.text = text
+        self.isCompleted = isCompleted
+    }
+}
+
 public struct NoteContent: Codable, Hashable, Sendable {
     public var paper: PaperStyle
     public var fastener: NoteFastener
     public var text: String
     public var strokes: [DoodleStroke]
+    public var todos: [NoteTodoItem]
 
     public init(
         paper: PaperStyle = .stickyNote,
         fastener: NoteFastener = .tape,
         text: String = "",
-        strokes: [DoodleStroke] = []
+        strokes: [DoodleStroke] = [],
+        todos: [NoteTodoItem] = []
     ) {
         self.paper = paper
         self.fastener = fastener
         self.text = text
         self.strokes = strokes
+        self.todos = todos
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        paper = try container.decodeIfPresent(PaperStyle.self, forKey: .paper) ?? .stickyNote
+        fastener = try container.decodeIfPresent(NoteFastener.self, forKey: .fastener) ?? .tape
+        text = try container.decodeIfPresent(String.self, forKey: .text) ?? ""
+        strokes = try container.decodeIfPresent([DoodleStroke].self, forKey: .strokes) ?? []
+        todos = try container.decodeIfPresent([NoteTodoItem].self, forKey: .todos) ?? []
     }
 }
 

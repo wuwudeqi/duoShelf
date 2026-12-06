@@ -1,0 +1,5068 @@
+{
+  "defaultSkinID": "creamWhite",
+  "featuredStickerIDs": [
+    "couple.heart",
+    "couple.cherries",
+    "pets.cat",
+    "pets.corgi",
+    "desk.coffee",
+    "desk.keycap",
+    "desk.vinyl",
+    "retro.crown"
+  ],
+  "id": "shelf",
+  "isPro": false,
+  "localizedNames": {
+    "en": "Shelf Studio",
+    "ja": "シェルフスタジオ",
+    "ko": "선반 스튜디오",
+    "zh-Hans": "桌搭展示柜",
+    "zh-Hant": "桌搭展示櫃"
+  },
+  "localizedTaglines": {
+    "en": "Flagship dual-layer cabinet with 6 high-contrast skins and 24 curated presets.",
+    "ja": "6種の高コントラスト素材と24種の厳選プリセットを備えた定番シェルフ。",
+    "ko": "6가지 고대비 스킨과 24개의 엄선된 프리셋이 담긴 플래그십 진열장.",
+    "zh-Hans": "首发旗舰双层展示柜，内置 6 套高反差材质皮肤与 24 套精选成品预设。",
+    "zh-Hant": "首發旗艦雙層展示櫃，內建 6 套高反差材質皮膚與 24 套精選成品預設。"
+  },
+  "name": "Shelf Studio",
+  "presets": [
+    {
+      "baseSkin": "creamWhite",
+      "cover": [
+        {
+          "baseWidth": 0.34,
+          "content": {
+            "calendar": {
+              "_0": {
+                "style": "vintageCream"
+              }
+            }
+          },
+          "id": "A8F6005A-FDF4-595E-B381-D3DFCD221106",
+          "transform": {
+            "center": {
+              "x": 0.28,
+              "y": 0.42
+            },
+            "rotation": -0.04,
+            "scale": 0.94
+          }
+        },
+        {
+          "baseWidth": 0.32,
+          "content": {
+            "cdDisc": {
+              "_0": {
+                "label": "MORNING MIX",
+                "style": "holographic"
+              }
+            }
+          },
+          "id": "ADF99CE9-7FB3-5757-9897-048374CF5EE9",
+          "transform": {
+            "center": {
+              "x": 0.72,
+              "y": 0.44
+            },
+            "rotation": 0.05,
+            "scale": 0.9
+          }
+        },
+        {
+          "baseWidth": 0.38,
+          "content": {
+            "note": {
+              "_0": {
+                "fastener": "magnet",
+                "paper": "stickyNote",
+                "strokes": [],
+                "text": "1. Iced oat latte\n2. Morning sketch\n3. Walk at golden hour",
+                "todos": [
+                  {
+                    "id": "3D526ED2-708E-5963-87A1-B1C6D68C6444",
+                    "isCompleted": true,
+                    "text": "Brew oat latte"
+                  },
+                  {
+                    "id": "E8BF3FD9-E0C9-53A3-A905-73DA68CE2B44",
+                    "isCompleted": false,
+                    "text": "Sketch 15 min"
+                  },
+                  {
+                    "id": "3BBCA47A-9CDA-5E03-874E-81B40FE69975",
+                    "isCompleted": false,
+                    "text": "Golden hour walk"
+                  }
+                ]
+              }
+            }
+          },
+          "id": "9F03E9CA-7200-5512-8FA6-6DE7A0A318DE",
+          "transform": {
+            "center": {
+              "x": 0.32,
+              "y": 0.69
+            },
+            "rotation": -0.05,
+            "scale": 0.96
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "couple.heart"
+              }
+            }
+          },
+          "id": "AD9EFCF7-D161-5037-91BE-7C1646725E19",
+          "transform": {
+            "center": {
+              "x": 0.74,
+              "y": 0.65
+            },
+            "rotation": 0.11,
+            "scale": 0.9
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "desk.coffee"
+              }
+            }
+          },
+          "id": "25FEF672-295E-520D-B4BA-B46C2C3CEDDA",
+          "transform": {
+            "center": {
+              "x": 0.71,
+              "y": 0.81
+            },
+            "rotation": -0.08,
+            "scale": 0.86
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "pets.paw"
+              }
+            }
+          },
+          "id": "A992E6D7-405B-5C83-BA98-71841E5CC6A6",
+          "transform": {
+            "center": {
+              "x": 0.5,
+              "y": 0.84
+            },
+            "rotation": 0.14,
+            "scale": 0.68
+          }
+        }
+      ],
+      "id": "shelf.creamWhite.morningJournal",
+      "inside": {
+        "decorItems": [
+          {
+            "baseWidth": 0.38,
+            "content": {
+              "note": {
+                "_0": {
+                  "fastener": "tape",
+                  "paper": "receipt",
+                  "strokes": [],
+                  "text": "MORNING LIST\n• Matcha latte\n• Sketchbook\n• Sunset walk",
+                  "todos": [
+                    {
+                      "id": "54C65E14-3537-5298-A189-A5239326B857",
+                      "isCompleted": true,
+                      "text": "Matcha latte"
+                    },
+                    {
+                      "id": "E60A1C6C-1F85-5342-92A0-A9C0368F6861",
+                      "isCompleted": false,
+                      "text": "Sketchbook"
+                    }
+                  ]
+                }
+              }
+            },
+            "id": "00B82C0C-6034-5BB8-AC18-618A1F81579B",
+            "transform": {
+              "center": {
+                "x": 0.25,
+                "y": 0.37
+              },
+              "rotation": -0.04,
+              "scale": 0.78
+            }
+          },
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "desk.succulent"
+                }
+              }
+            },
+            "id": "30EEB15A-EDA8-5374-A262-B77E0614810A",
+            "transform": {
+              "center": {
+                "x": 0.35,
+                "y": 0.7
+              },
+              "rotation": 0.06,
+              "scale": 0.76
+            }
+          },
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "couple.cherries"
+                }
+              }
+            },
+            "id": "4B99F536-BDDB-537C-9BF6-88D69BE029ED",
+            "transform": {
+              "center": {
+                "x": 0.19,
+                "y": 0.72
+              },
+              "rotation": -0.1,
+              "scale": 0.66
+            }
+          },
+          {
+            "baseWidth": 0.42,
+            "content": {
+              "photo": {
+                "_0": {
+                  "aspectRatio": 0.92,
+                  "assetName": "sample.polaroid",
+                  "frame": "polaroid"
+                }
+              }
+            },
+            "id": "B57070F6-4833-5517-9767-1721FB426A1B",
+            "transform": {
+              "center": {
+                "x": 0.74,
+                "y": 0.65
+              },
+              "rotation": 0.05,
+              "scale": 0.8
+            }
+          },
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "desk.coffee"
+                }
+              }
+            },
+            "id": "6D03BADA-B79D-55B2-9A08-2DD6BEC97004",
+            "transform": {
+              "center": {
+                "x": 0.65,
+                "y": 0.33
+              },
+              "rotation": -0.06,
+              "scale": 0.74
+            }
+          },
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "pets.cat"
+                }
+              }
+            },
+            "id": "9509BE11-4B14-5A5F-9CF3-3DA12B4AD712",
+            "transform": {
+              "center": {
+                "x": 0.82,
+                "y": 0.36
+              },
+              "rotation": 0.07,
+              "scale": 0.76
+            }
+          }
+        ],
+        "homeDimming": 0.08,
+        "iconGridMode": "standard",
+        "shelfDensity": "appGrid",
+        "shelfYOffset": 0.0
+      },
+      "isDefault": true,
+      "localizedNames": {
+        "en": "Morning Journal",
+        "ja": "モーニング手帳",
+        "ko": "모닝 저널",
+        "zh-Hans": "奶油晨间手账",
+        "zh-Hant": "奶油晨間手帳"
+      },
+      "localizedSubtitles": {
+        "en": "Warm leather journal, matcha receipt & daily flip calendar",
+        "ja": "クリーム手帳とマッチラテの朝支度",
+        "ko": "크림 저널과 말차 영수증 메모",
+        "zh-Hans": "奶油手账门面，配小票便签与复古翻页日历",
+        "zh-Hant": "奶油手帳門面，配小票便籤與復古翻頁日曆"
+      },
+      "name": "Morning Journal",
+      "packID": "shelf",
+      "skinID": "creamWhite",
+      "subtitle": "Warm leather journal, matcha receipt & daily flip calendar",
+      "tags": [
+        "starter",
+        "journal",
+        "minimal",
+        "free"
+      ]
+    },
+    {
+      "baseSkin": "creamWhite",
+      "cover": [
+        {
+          "baseWidth": 0.42,
+          "content": {
+            "photo": {
+              "_0": {
+                "aspectRatio": 0.92,
+                "assetName": "sample.polaroid",
+                "frame": "polaroid"
+              }
+            }
+          },
+          "id": "97701E9B-90B5-50DB-BC23-4E86DCAC2CDC",
+          "transform": {
+            "center": {
+              "x": 0.34,
+              "y": 0.48
+            },
+            "rotation": -0.06,
+            "scale": 0.98
+          }
+        },
+        {
+          "baseWidth": 0.38,
+          "content": {
+            "note": {
+              "_0": {
+                "fastener": "tape",
+                "paper": "kraft",
+                "strokes": [],
+                "text": "See you Friday!\nWindow seat at 7pm",
+                "todos": [
+                  {
+                    "id": "3A8818DD-95D7-5F0F-ABB9-11C98D13A994",
+                    "isCompleted": false,
+                    "text": "Pick up flowers"
+                  },
+                  {
+                    "id": "0F69F63F-6DAE-5411-9D03-E7842EBDB106",
+                    "isCompleted": true,
+                    "text": "Book corner table"
+                  }
+                ]
+              }
+            }
+          },
+          "id": "7EAFA1AA-3633-5AD7-8B44-B92EECFFCC15",
+          "transform": {
+            "center": {
+              "x": 0.7,
+              "y": 0.56
+            },
+            "rotation": 0.05,
+            "scale": 0.9
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "couple.letter"
+              }
+            }
+          },
+          "id": "8F444D8F-E7FA-5ACD-8F86-6D928466863C",
+          "transform": {
+            "center": {
+              "x": 0.26,
+              "y": 0.76
+            },
+            "rotation": -0.09,
+            "scale": 0.9
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "couple.cherries"
+              }
+            }
+          },
+          "id": "1D020CD5-F924-5F28-AC15-EA178C26D3CD",
+          "transform": {
+            "center": {
+              "x": 0.56,
+              "y": 0.79
+            },
+            "rotation": 0.08,
+            "scale": 0.84
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "couple.bear"
+              }
+            }
+          },
+          "id": "0DA9CC56-60C6-551C-8BA6-E96A3EDF415D",
+          "transform": {
+            "center": {
+              "x": 0.78,
+              "y": 0.38
+            },
+            "rotation": 0.07,
+            "scale": 0.82
+          }
+        }
+      ],
+      "id": "shelf.creamWhite.couplePostcard",
+      "inside": {
+        "decorItems": [
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "couple.heart"
+                }
+              }
+            },
+            "id": "316FC1B3-92C0-53AD-B8CD-2266CA84B6B3",
+            "transform": {
+              "center": {
+                "x": 0.22,
+                "y": 0.36
+              },
+              "rotation": -0.06,
+              "scale": 0.74
+            }
+          },
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "couple.ticket"
+                }
+              }
+            },
+            "id": "CA56D2B2-FA6A-515F-BE6C-7251B6CEC276",
+            "transform": {
+              "center": {
+                "x": 0.76,
+                "y": 0.38
+              },
+              "rotation": 0.05,
+              "scale": 0.78
+            }
+          },
+          {
+            "baseWidth": 0.38,
+            "content": {
+              "note": {
+                "_0": {
+                  "fastener": "magnet",
+                  "paper": "stickyNote",
+                  "strokes": [],
+                  "text": "DATE IDEAS\n• Film walk\n• Gelato",
+                  "todos": [
+                    {
+                      "id": "1AA9A705-85B3-58B1-91C6-366FF4C4318E",
+                      "isCompleted": false,
+                      "text": "Film walk"
+                    },
+                    {
+                      "id": "E4E584CF-D846-5603-855B-0C22BCDF4449",
+                      "isCompleted": false,
+                      "text": "Pistachio gelato"
+                    }
+                  ]
+                }
+              }
+            },
+            "id": "63B8C447-0ABD-5C61-96E2-295C597D0A5B",
+            "transform": {
+              "center": {
+                "x": 0.72,
+                "y": 0.68
+              },
+              "rotation": 0.04,
+              "scale": 0.74
+            }
+          }
+        ],
+        "homeDimming": 0.1,
+        "iconGridMode": "standard",
+        "shelfDensity": "showcase",
+        "shelfYOffset": 0.0
+      },
+      "isDefault": false,
+      "localizedNames": {
+        "en": "Couple Postcard",
+        "ja": "カップルポストカード",
+        "ko": "커플 엽서",
+        "zh-Hans": "情侣纪念明信片",
+        "zh-Hant": "情侶紀念明信片"
+      },
+      "localizedSubtitles": {
+        "en": "Polaroid memory, love letter & cherry magnet charms",
+        "ja": "ポラロイドと手紙のふたりの記念棚",
+        "ko": "폴라로이드와 러브레터 메모",
+        "zh-Hans": "拍立得纪念照、情书便签与樱桃磁贴",
+        "zh-Hant": "拍立得紀念照、情書便籤與櫻桃磁貼"
+      },
+      "name": "Couple Postcard",
+      "packID": "shelf",
+      "skinID": "creamWhite",
+      "subtitle": "Polaroid memory, love letter & cherry magnet charms",
+      "tags": [
+        "couple",
+        "polaroid",
+        "free"
+      ]
+    },
+    {
+      "baseSkin": "creamWhite",
+      "cover": [
+        {
+          "baseWidth": 0.34,
+          "content": {
+            "calendar": {
+              "_0": {
+                "style": "classicWhite"
+              }
+            }
+          },
+          "id": "601266F9-F73D-5F05-AF4C-9C06B6BEF296",
+          "transform": {
+            "center": {
+              "x": 0.72,
+              "y": 0.42
+            },
+            "rotation": 0.04,
+            "scale": 0.92
+          }
+        },
+        {
+          "baseWidth": 0.42,
+          "content": {
+            "photo": {
+              "_0": {
+                "aspectRatio": 0.92,
+                "assetName": "sample.polaroid",
+                "frame": "tornPaper"
+              }
+            }
+          },
+          "id": "BCE023E5-DA7D-5B40-9C07-351C90F544C2",
+          "transform": {
+            "center": {
+              "x": 0.32,
+              "y": 0.5
+            },
+            "rotation": -0.05,
+            "scale": 0.92
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "pets.cat"
+              }
+            }
+          },
+          "id": "26A24865-8F61-58AE-9871-A874C592578E",
+          "transform": {
+            "center": {
+              "x": 0.68,
+              "y": 0.69
+            },
+            "rotation": 0.06,
+            "scale": 0.96
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "pets.yarn"
+              }
+            }
+          },
+          "id": "3A684A17-5996-50C6-977E-931D8436D412",
+          "transform": {
+            "center": {
+              "x": 0.26,
+              "y": 0.78
+            },
+            "rotation": -0.08,
+            "scale": 0.86
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "pets.fish"
+              }
+            }
+          },
+          "id": "797F6DCB-7585-5FE7-AE04-833CE8E2537A",
+          "transform": {
+            "center": {
+              "x": 0.48,
+              "y": 0.81
+            },
+            "rotation": 0.12,
+            "scale": 0.76
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "desk.coffee"
+              }
+            }
+          },
+          "id": "99771FD9-984B-5EDA-92EF-CDFCD3C860AB",
+          "transform": {
+            "center": {
+              "x": 0.82,
+              "y": 0.8
+            },
+            "rotation": -0.05,
+            "scale": 0.78
+          }
+        }
+      ],
+      "id": "shelf.creamWhite.catCafeCorner",
+      "inside": {
+        "decorItems": [
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "pets.kitten"
+                }
+              }
+            },
+            "id": "10DB93C5-D3C6-5363-A5FD-29C523B61172",
+            "transform": {
+              "center": {
+                "x": 0.24,
+                "y": 0.38
+              },
+              "rotation": -0.04,
+              "scale": 0.78
+            }
+          },
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "pets.bowl"
+                }
+              }
+            },
+            "id": "063D7E8E-EC9D-5E6A-8961-A3019A9F34BA",
+            "transform": {
+              "center": {
+                "x": 0.78,
+                "y": 0.68
+              },
+              "rotation": 0.05,
+              "scale": 0.74
+            }
+          },
+          {
+            "baseWidth": 0.38,
+            "content": {
+              "note": {
+                "_0": {
+                  "fastener": "tape",
+                  "paper": "grid",
+                  "strokes": [],
+                  "text": "MOCHI CARE\n• Brush coat\n• Tuna treat",
+                  "todos": [
+                    {
+                      "id": "DC35B020-79BD-50B7-A477-9D61B85F0501",
+                      "isCompleted": true,
+                      "text": "Morning treats"
+                    },
+                    {
+                      "id": "1BE251E4-0270-5191-85E5-F3712B3B9386",
+                      "isCompleted": false,
+                      "text": "Refill fountain"
+                    }
+                  ]
+                }
+              }
+            },
+            "id": "D60D7FAB-337D-594A-9871-1FA0580658CB",
+            "transform": {
+              "center": {
+                "x": 0.28,
+                "y": 0.68
+              },
+              "rotation": -0.03,
+              "scale": 0.74
+            }
+          }
+        ],
+        "homeDimming": 0.08,
+        "iconGridMode": "standard",
+        "shelfDensity": "appGrid",
+        "shelfYOffset": 0.0
+      },
+      "isDefault": false,
+      "localizedNames": {
+        "en": "Cat Cafe Corner",
+        "ja": "ねこカフェコーナー",
+        "ko": "고양이 카페 코너",
+        "zh-Hans": "萌宠咖啡角",
+        "zh-Hant": "萌寵咖啡角"
+      },
+      "localizedSubtitles": {
+        "en": "Sleepy kittens, yarn ball & warm cream shelf",
+        "ja": "子猫と毛糸玉のほっこりカフェ棚",
+        "ko": "고양이와 털실이 있는 크림 선반",
+        "zh-Hans": "慵懒小猫、毛线球与暖白展示隔板",
+        "zh-Hant": "慵懶小貓、毛線球與暖白展示隔板"
+      },
+      "name": "Cat Cafe Corner",
+      "packID": "shelf",
+      "skinID": "creamWhite",
+      "subtitle": "Sleepy kittens, yarn ball & warm cream shelf",
+      "tags": [
+        "pets",
+        "cozy",
+        "free"
+      ]
+    },
+    {
+      "baseSkin": "creamWhite",
+      "cover": [
+        {
+          "baseWidth": 0.38,
+          "content": {
+            "note": {
+              "_0": {
+                "fastener": "tape",
+                "paper": "receipt",
+                "strokes": [],
+                "text": "SUNDAY BAKERY\n1x Cardamom bun\n1x Flat white\nTOTAL: GOOD DAY",
+                "todos": [
+                  {
+                    "id": "87CFB31A-CC7E-5C15-A3EC-369C3DC58B20",
+                    "isCompleted": true,
+                    "text": "Sourdough loaf"
+                  },
+                  {
+                    "id": "AD17CAD6-7F12-5D3D-A293-2AF1ED774C83",
+                    "isCompleted": false,
+                    "text": "Cardamom bun"
+                  }
+                ]
+              }
+            }
+          },
+          "id": "6D82053B-1FAE-5AC5-98B0-661A30B02E31",
+          "transform": {
+            "center": {
+              "x": 0.34,
+              "y": 0.52
+            },
+            "rotation": -0.04,
+            "scale": 0.98
+          }
+        },
+        {
+          "baseWidth": 0.32,
+          "content": {
+            "cdDisc": {
+              "_0": {
+                "label": "SUNDAY FM",
+                "style": "sunsetChrome"
+              }
+            }
+          },
+          "id": "705292D0-CD0C-5AF9-A385-A720D0CBAAD7",
+          "transform": {
+            "center": {
+              "x": 0.73,
+              "y": 0.46
+            },
+            "rotation": 0.06,
+            "scale": 0.88
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "retro.smiley"
+              }
+            }
+          },
+          "id": "6B625FFA-BD76-52B0-9BE6-A8085A7A5CC3",
+          "transform": {
+            "center": {
+              "x": 0.72,
+              "y": 0.7
+            },
+            "rotation": 0.09,
+            "scale": 0.88
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "couple.cloud"
+              }
+            }
+          },
+          "id": "86405ADF-E9AE-5971-8B96-EFE0EF9303B5",
+          "transform": {
+            "center": {
+              "x": 0.3,
+              "y": 0.8
+            },
+            "rotation": -0.07,
+            "scale": 0.82
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "retro.rainbow"
+              }
+            }
+          },
+          "id": "BDF8A10B-F7C8-5BDA-BD33-41BB53A0FCE3",
+          "transform": {
+            "center": {
+              "x": 0.55,
+              "y": 0.82
+            },
+            "rotation": 0.04,
+            "scale": 0.8
+          }
+        }
+      ],
+      "id": "shelf.creamWhite.sundayBakery",
+      "inside": {
+        "decorItems": [
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "desk.succulent"
+                }
+              }
+            },
+            "id": "161FA466-27F3-52C9-B194-433A74DA0BC3",
+            "transform": {
+              "center": {
+                "x": 0.76,
+                "y": 0.37
+              },
+              "rotation": 0.04,
+              "scale": 0.76
+            }
+          },
+          {
+            "baseWidth": 0.42,
+            "content": {
+              "photo": {
+                "_0": {
+                  "aspectRatio": 0.92,
+                  "assetName": "sample.polaroid",
+                  "frame": "film"
+                }
+              }
+            },
+            "id": "D64279C1-E52C-5379-910A-4EEF022AC326",
+            "transform": {
+              "center": {
+                "x": 0.26,
+                "y": 0.66
+              },
+              "rotation": -0.05,
+              "scale": 0.78
+            }
+          }
+        ],
+        "homeDimming": 0.09,
+        "iconGridMode": "standard",
+        "shelfDensity": "appGrid",
+        "shelfYOffset": 0.0
+      },
+      "isDefault": false,
+      "localizedNames": {
+        "en": "Sunday Bakery",
+        "ja": "サンデーベーカリー",
+        "ko": "선데이 베이커리",
+        "zh-Hans": "周日烘焙小票",
+        "zh-Hant": "週日烘焙小票"
+      },
+      "localizedSubtitles": {
+        "en": "Grid paper recipes, receipt checklist & soft morning calm",
+        "ja": "方眼メモとレシートの休日の朝",
+        "ko": "모눈 메모와 영수증 체크리스트",
+        "zh-Hans": "网格纸清单、烘焙小票与松弛感桌搭",
+        "zh-Hant": "網格紙清單、烘焙小票與鬆弛感桌搭"
+      },
+      "name": "Sunday Bakery",
+      "packID": "shelf",
+      "skinID": "creamWhite",
+      "subtitle": "Grid paper recipes, receipt checklist & soft morning calm",
+      "tags": [
+        "minimal",
+        "receipt",
+        "free"
+      ]
+    },
+    {
+      "baseSkin": "walnut",
+      "cover": [
+        {
+          "baseWidth": 0.34,
+          "content": {
+            "calendar": {
+              "_0": {
+                "style": "vintageCream"
+              }
+            }
+          },
+          "id": "42FD4DDC-235A-5C46-A79E-89454F3ED8DE",
+          "transform": {
+            "center": {
+              "x": 0.3,
+              "y": 0.43
+            },
+            "rotation": -0.03,
+            "scale": 0.96
+          }
+        },
+        {
+          "baseWidth": 0.38,
+          "content": {
+            "note": {
+              "_0": {
+                "fastener": "tape",
+                "paper": "kraft",
+                "strokes": [],
+                "text": "READING NOTES\n• Chapter 4\n• Pour-over roast\n• Desk reset",
+                "todos": [
+                  {
+                    "id": "D693FD19-9814-5054-97F3-E3C7308F03C0",
+                    "isCompleted": false,
+                    "text": "Finish Chapter 4"
+                  },
+                  {
+                    "id": "A170997B-C1C5-5974-A754-F9D361531595",
+                    "isCompleted": true,
+                    "text": "Clean desk lamp"
+                  }
+                ]
+              }
+            }
+          },
+          "id": "CCCAA904-2712-5AA7-9306-49AEEFB98659",
+          "transform": {
+            "center": {
+              "x": 0.68,
+              "y": 0.52
+            },
+            "rotation": 0.04,
+            "scale": 0.94
+          }
+        },
+        {
+          "baseWidth": 0.42,
+          "content": {
+            "photo": {
+              "_0": {
+                "aspectRatio": 0.92,
+                "assetName": "sample.polaroid",
+                "frame": "film"
+              }
+            }
+          },
+          "id": "2DB1BF6A-4622-5726-B2F0-582EBF90A865",
+          "transform": {
+            "center": {
+              "x": 0.32,
+              "y": 0.72
+            },
+            "rotation": -0.05,
+            "scale": 0.88
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "desk.lamp"
+              }
+            }
+          },
+          "id": "BA1088C2-822C-5AAA-A193-E5264237EF0A",
+          "transform": {
+            "center": {
+              "x": 0.74,
+              "y": 0.78
+            },
+            "rotation": 0.06,
+            "scale": 0.88
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "desk.coffee"
+              }
+            }
+          },
+          "id": "8DB830A9-4D90-5508-8E08-8C5AB681885E",
+          "transform": {
+            "center": {
+              "x": 0.54,
+              "y": 0.83
+            },
+            "rotation": -0.07,
+            "scale": 0.76
+          }
+        }
+      ],
+      "id": "shelf.walnut.midCenturyStudy",
+      "inside": {
+        "decorItems": [
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "desk.succulent"
+                }
+              }
+            },
+            "id": "AD1D3C28-CB98-574E-80A2-75A9F6B99859",
+            "transform": {
+              "center": {
+                "x": 0.24,
+                "y": 0.37
+              },
+              "rotation": -0.04,
+              "scale": 0.76
+            }
+          },
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "desk.headphones"
+                }
+              }
+            },
+            "id": "EC55530C-7C1D-512A-8FDB-DD98425E8E7D",
+            "transform": {
+              "center": {
+                "x": 0.77,
+                "y": 0.37
+              },
+              "rotation": 0.06,
+              "scale": 0.78
+            }
+          },
+          {
+            "baseWidth": 0.38,
+            "content": {
+              "note": {
+                "_0": {
+                  "fastener": "magnet",
+                  "paper": "kraft",
+                  "strokes": [],
+                  "text": "FOCUS BLOCK\n90 min deep work",
+                  "todos": [
+                    {
+                      "id": "C328446F-3EE7-5F96-800D-AFD454E25B5C",
+                      "isCompleted": true,
+                      "text": "Ship core spec"
+                    },
+                    {
+                      "id": "8D6E9FC4-7225-5A24-A2B0-3B40183B7928",
+                      "isCompleted": false,
+                      "text": "Review notes"
+                    }
+                  ]
+                }
+              }
+            },
+            "id": "E99B86BD-7311-5A5D-9469-FF86CA7D203C",
+            "transform": {
+              "center": {
+                "x": 0.74,
+                "y": 0.68
+              },
+              "rotation": 0.03,
+              "scale": 0.76
+            }
+          }
+        ],
+        "homeDimming": 0.12,
+        "iconGridMode": "standard",
+        "shelfDensity": "appGrid",
+        "shelfYOffset": 0.0
+      },
+      "isDefault": true,
+      "localizedNames": {
+        "en": "Mid-Century Study",
+        "ja": "ミッドセンチュリー書斎",
+        "ko": "미드센추리 서재",
+        "zh-Hans": "胡桃木书房",
+        "zh-Hant": "胡桃木書房"
+      },
+      "localizedSubtitles": {
+        "en": "Oiled walnut shelves, vintage flip date & kraft study notes",
+        "ja": "ウォールナット棚とクラフトメモの書斎",
+        "ko": "월넛 서재와 크라프트 메모",
+        "zh-Hans": "温润胡桃木柜门，搭牛皮纸便签与护眼台灯",
+        "zh-Hant": "溫潤胡桃木櫃門，搭牛皮紙便籤與護眼檯燈"
+      },
+      "name": "Mid-Century Study",
+      "packID": "shelf",
+      "skinID": "walnut",
+      "subtitle": "Oiled walnut shelves, vintage flip date & kraft study notes",
+      "tags": [
+        "starter",
+        "wood",
+        "study",
+        "free"
+      ]
+    },
+    {
+      "baseSkin": "walnut",
+      "cover": [
+        {
+          "baseWidth": 0.32,
+          "content": {
+            "cdDisc": {
+              "_0": {
+                "label": "BLUE NOTE 74",
+                "style": "sunsetChrome"
+              }
+            }
+          },
+          "id": "9E44C1D9-F266-572A-A551-FA9F80B83729",
+          "transform": {
+            "center": {
+              "x": 0.34,
+              "y": 0.47
+            },
+            "rotation": -0.05,
+            "scale": 1.02
+          }
+        },
+        {
+          "baseWidth": 0.38,
+          "content": {
+            "note": {
+              "_0": {
+                "fastener": "tape",
+                "paper": "receipt",
+                "strokes": [],
+                "text": "TONIGHT SPIN\nSide A: Autumn\nSide B: Midnight",
+                "todos": [
+                  {
+                    "id": "37C0F32F-E22D-5C1E-834F-94BC513BD331",
+                    "isCompleted": true,
+                    "text": "Warm up amp"
+                  },
+                  {
+                    "id": "522E266F-D7F4-5480-9030-5FBB92B6F38C",
+                    "isCompleted": false,
+                    "text": "Brew decaf"
+                  }
+                ]
+              }
+            }
+          },
+          "id": "9C23A380-702E-5222-AFAA-27B1346C04F0",
+          "transform": {
+            "center": {
+              "x": 0.7,
+              "y": 0.54
+            },
+            "rotation": 0.05,
+            "scale": 0.9
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "desk.headphones"
+              }
+            }
+          },
+          "id": "3183471C-EDEB-568A-B238-97C79A2F9B37",
+          "transform": {
+            "center": {
+              "x": 0.28,
+              "y": 0.75
+            },
+            "rotation": -0.08,
+            "scale": 0.9
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "retro.music"
+              }
+            }
+          },
+          "id": "8857C055-BAED-516A-B6A0-0FEC8D873772",
+          "transform": {
+            "center": {
+              "x": 0.54,
+              "y": 0.79
+            },
+            "rotation": 0.1,
+            "scale": 0.82
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "retro.tape"
+              }
+            }
+          },
+          "id": "EE8A7DA5-8EB5-5623-A072-789580EBCA1A",
+          "transform": {
+            "center": {
+              "x": 0.78,
+              "y": 0.8
+            },
+            "rotation": -0.06,
+            "scale": 0.84
+          }
+        }
+      ],
+      "id": "shelf.walnut.jazzListeningRoom",
+      "inside": {
+        "decorItems": [
+          {
+            "baseWidth": 0.42,
+            "content": {
+              "photo": {
+                "_0": {
+                  "aspectRatio": 0.92,
+                  "assetName": "sample.polaroid",
+                  "frame": "polaroid"
+                }
+              }
+            },
+            "id": "03BA6ED3-A945-51A8-B671-497140F5656C",
+            "transform": {
+              "center": {
+                "x": 0.25,
+                "y": 0.66
+              },
+              "rotation": -0.04,
+              "scale": 0.78
+            }
+          },
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "desk.coffee"
+                }
+              }
+            },
+            "id": "57BD7BF4-3CCF-517E-AD0C-62FC2EDE317F",
+            "transform": {
+              "center": {
+                "x": 0.76,
+                "y": 0.36
+              },
+              "rotation": 0.05,
+              "scale": 0.76
+            }
+          }
+        ],
+        "homeDimming": 0.14,
+        "iconGridMode": "standard",
+        "shelfDensity": "showcase",
+        "shelfYOffset": 0.0
+      },
+      "isDefault": false,
+      "localizedNames": {
+        "en": "Jazz Listening Room",
+        "ja": "ジャズリスニング棚",
+        "ko": "재즈 리스닝 룸",
+        "zh-Hans": "爵士黑胶书柜",
+        "zh-Hant": "爵士黑膠書櫃"
+      },
+      "localizedSubtitles": {
+        "en": "Warm timber resonance, sunset chrome disc & analog tapes",
+        "ja": "木のぬくもりと夕暮れジャズの聴取室",
+        "ko": "따뜻한 월넛과 재즈 CD 컬렉션",
+        "zh-Hans": "木质声学氛围、落日镀铬 CD 与复古磁贴",
+        "zh-Hant": "木質聲學氛圍、落日鍍鉻 CD 與復古磁貼"
+      },
+      "name": "Jazz Listening Room",
+      "packID": "shelf",
+      "skinID": "walnut",
+      "subtitle": "Warm timber resonance, sunset chrome disc & analog tapes",
+      "tags": [
+        "music",
+        "analog",
+        "free"
+      ]
+    },
+    {
+      "baseSkin": "walnut",
+      "cover": [
+        {
+          "baseWidth": 0.42,
+          "content": {
+            "photo": {
+              "_0": {
+                "aspectRatio": 0.92,
+                "assetName": "sample.polaroid",
+                "frame": "polaroid"
+              }
+            }
+          },
+          "id": "007986AE-34D3-5225-84D3-54A278E664B6",
+          "transform": {
+            "center": {
+              "x": 0.66,
+              "y": 0.48
+            },
+            "rotation": 0.05,
+            "scale": 0.96
+          }
+        },
+        {
+          "baseWidth": 0.38,
+          "content": {
+            "note": {
+              "_0": {
+                "fastener": "magnet",
+                "paper": "stickyNote",
+                "strokes": [],
+                "text": "PARK WALK\n4:30 PM trail\nBring tennis ball",
+                "todos": [
+                  {
+                    "id": "FB0F4EAA-D0E3-5D38-AB46-8901DD9766C9",
+                    "isCompleted": true,
+                    "text": "Morning walk"
+                  },
+                  {
+                    "id": "01D9A232-371F-5BA7-AFF3-04984A261D4A",
+                    "isCompleted": false,
+                    "text": "Evening trail"
+                  }
+                ]
+              }
+            }
+          },
+          "id": "17D37922-EDF9-5415-AE53-9990DB17C110",
+          "transform": {
+            "center": {
+              "x": 0.3,
+              "y": 0.56
+            },
+            "rotation": -0.05,
+            "scale": 0.9
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "pets.bone"
+              }
+            }
+          },
+          "id": "28DE2D69-BAF9-5F74-ABE0-E94B4D12781B",
+          "transform": {
+            "center": {
+              "x": 0.28,
+              "y": 0.79
+            },
+            "rotation": -0.08,
+            "scale": 0.88
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "retro.mushroom"
+              }
+            }
+          },
+          "id": "D85AAEEF-6248-514D-A74C-B29FBEF26FF6",
+          "transform": {
+            "center": {
+              "x": 0.54,
+              "y": 0.78
+            },
+            "rotation": 0.07,
+            "scale": 0.86
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "pets.paw"
+              }
+            }
+          },
+          "id": "64F723C9-E872-5B67-809E-2208076B4B1C",
+          "transform": {
+            "center": {
+              "x": 0.78,
+              "y": 0.77
+            },
+            "rotation": 0.11,
+            "scale": 0.82
+          }
+        }
+      ],
+      "id": "shelf.walnut.forestCabinPets",
+      "inside": {
+        "decorItems": [
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "pets.cat"
+                }
+              }
+            },
+            "id": "965A7435-7221-5E35-9F85-C8DFFAB0A79A",
+            "transform": {
+              "center": {
+                "x": 0.23,
+                "y": 0.38
+              },
+              "rotation": -0.05,
+              "scale": 0.78
+            }
+          },
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "desk.succulent"
+                }
+              }
+            },
+            "id": "C926DE47-BA82-58B9-8A25-F480105F6B83",
+            "transform": {
+              "center": {
+                "x": 0.77,
+                "y": 0.68
+              },
+              "rotation": 0.04,
+              "scale": 0.74
+            }
+          }
+        ],
+        "homeDimming": 0.12,
+        "iconGridMode": "standard",
+        "shelfDensity": "appGrid",
+        "shelfYOffset": 0.0
+      },
+      "isDefault": false,
+      "localizedNames": {
+        "en": "Woodland Pet Shelf",
+        "ja": "森のペットシェルフ",
+        "ko": "우드랜드 펫 선반",
+        "zh-Hans": "木屋萌宠墙",
+        "zh-Hant": "木屋萌寵牆"
+      },
+      "localizedSubtitles": {
+        "en": "Cozy cabin grain with puppy treats, mushrooms & polaroids",
+        "ja": "木のキャビンと愛犬ポラロイドの棚",
+        "ko": "포근한 우드 선반과 반려동물 메모",
+        "zh-Hans": "复古木纹搭配小狗骨头、蘑菇挂件与拍立得",
+        "zh-Hant": "復古木紋搭配小狗骨頭、蘑菇掛件與拍立得"
+      },
+      "name": "Woodland Pet Shelf",
+      "packID": "shelf",
+      "skinID": "walnut",
+      "subtitle": "Cozy cabin grain with puppy treats, mushrooms & polaroids",
+      "tags": [
+        "pets",
+        "wood",
+        "free"
+      ]
+    },
+    {
+      "baseSkin": "walnut",
+      "cover": [
+        {
+          "baseWidth": 0.34,
+          "content": {
+            "calendar": {
+              "_0": {
+                "style": "vintageCream"
+              }
+            }
+          },
+          "id": "BADC4D18-63AF-5D31-8099-1ADAE9BF2411",
+          "transform": {
+            "center": {
+              "x": 0.7,
+              "y": 0.42
+            },
+            "rotation": 0.04,
+            "scale": 0.92
+          }
+        },
+        {
+          "baseWidth": 0.42,
+          "content": {
+            "photo": {
+              "_0": {
+                "aspectRatio": 0.92,
+                "assetName": "sample.polaroid",
+                "frame": "tornPaper"
+              }
+            }
+          },
+          "id": "D2A384A3-D21C-54DD-88CD-FDECC0B59083",
+          "transform": {
+            "center": {
+              "x": 0.31,
+              "y": 0.49
+            },
+            "rotation": -0.04,
+            "scale": 0.94
+          }
+        },
+        {
+          "baseWidth": 0.38,
+          "content": {
+            "note": {
+              "_0": {
+                "fastener": "tape",
+                "paper": "grid",
+                "strokes": [],
+                "text": "WATERING LOG\nMon: Monstera\nThu: Succulents",
+                "todos": [
+                  {
+                    "id": "08201025-1664-5499-86E3-0AB9DFC0E297",
+                    "isCompleted": true,
+                    "text": "Mist ferns"
+                  },
+                  {
+                    "id": "69AE2145-E489-5D93-A85E-250AC77BDCF2",
+                    "isCompleted": false,
+                    "text": "Rotate succulent"
+                  }
+                ]
+              }
+            }
+          },
+          "id": "D220FAE2-8B6F-5578-86F0-B1AB13CAE326",
+          "transform": {
+            "center": {
+              "x": 0.66,
+              "y": 0.71
+            },
+            "rotation": 0.03,
+            "scale": 0.92
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "desk.succulent"
+              }
+            }
+          },
+          "id": "15622A79-ABDE-5366-876D-668C4BB58299",
+          "transform": {
+            "center": {
+              "x": 0.28,
+              "y": 0.78
+            },
+            "rotation": -0.06,
+            "scale": 0.92
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "couple.letter"
+              }
+            }
+          },
+          "id": "33F49EB6-C308-5373-BD79-19C20A6D1638",
+          "transform": {
+            "center": {
+              "x": 0.46,
+              "y": 0.84
+            },
+            "rotation": 0.09,
+            "scale": 0.74
+          }
+        }
+      ],
+      "id": "shelf.walnut.botanicalArchive",
+      "inside": {
+        "decorItems": [
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "desk.succulent"
+                }
+              }
+            },
+            "id": "408BB144-2162-5F74-A377-B052427F180D",
+            "transform": {
+              "center": {
+                "x": 0.77,
+                "y": 0.36
+              },
+              "rotation": 0.05,
+              "scale": 0.78
+            }
+          },
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "desk.lamp"
+                }
+              }
+            },
+            "id": "2D25B949-FEE7-5859-A86A-2C8747C8B4E3",
+            "transform": {
+              "center": {
+                "x": 0.23,
+                "y": 0.67
+              },
+              "rotation": -0.05,
+              "scale": 0.76
+            }
+          }
+        ],
+        "homeDimming": 0.12,
+        "iconGridMode": "standard",
+        "shelfDensity": "appGrid",
+        "shelfYOffset": 0.0
+      },
+      "isDefault": false,
+      "localizedNames": {
+        "en": "Botanical Archive",
+        "ja": "ボタニカルアーカイブ",
+        "ko": "보태니컬 아카이브",
+        "zh-Hans": "植物标本手记",
+        "zh-Hant": "植物標本手記"
+      },
+      "localizedSubtitles": {
+        "en": "Torn-paper prints, grid logbook & brass-lit walnut boards",
+        "ja": "ちぎり紙写真と方眼ノートの標本棚",
+        "ko": "찢어진 종이 사진과 식물 노트",
+        "zh-Hans": "撕边纸照片、网格手记与暖光木隔板",
+        "zh-Hant": "撕邊紙照片、網格手記與暖光木隔板"
+      },
+      "name": "Botanical Archive",
+      "packID": "shelf",
+      "skinID": "walnut",
+      "subtitle": "Torn-paper prints, grid logbook & brass-lit walnut boards",
+      "tags": [
+        "botanical",
+        "editorial",
+        "free"
+      ]
+    },
+    {
+      "baseSkin": "matteBlack",
+      "cover": [
+        {
+          "baseWidth": 0.34,
+          "content": {
+            "calendar": {
+              "_0": {
+                "style": "obsidianDark"
+              }
+            }
+          },
+          "id": "50F9F5E7-DF3D-5EA8-8B02-E22F8656B539",
+          "transform": {
+            "center": {
+              "x": 0.3,
+              "y": 0.42
+            },
+            "rotation": -0.03,
+            "scale": 0.96
+          }
+        },
+        {
+          "baseWidth": 0.32,
+          "content": {
+            "cdDisc": {
+              "_0": {
+                "label": "NIGHT SHIFT",
+                "style": "holographic"
+              }
+            }
+          },
+          "id": "7256B02A-DD8A-59BF-AEA1-A64A5235A3AF",
+          "transform": {
+            "center": {
+              "x": 0.72,
+              "y": 0.44
+            },
+            "rotation": 0.04,
+            "scale": 0.9
+          }
+        },
+        {
+          "baseWidth": 0.38,
+          "content": {
+            "note": {
+              "_0": {
+                "fastener": "magnet",
+                "paper": "receipt",
+                "strokes": [],
+                "text": "SHIP CHECKLIST\n• Zero warnings\n• 60fps sweep\n• Dark mode QA",
+                "todos": [
+                  {
+                    "id": "85D6E314-2E16-594A-8DE8-4FDA8DAA24D4",
+                    "isCompleted": true,
+                    "text": "Clean desk setup"
+                  },
+                  {
+                    "id": "9006AE9A-0F61-59D7-A5C7-4EEC22F65553",
+                    "isCompleted": false,
+                    "text": "Charge headphones"
+                  },
+                  {
+                    "id": "FEAE2A4A-566B-5B54-8B28-73DB29DEB2D5",
+                    "isCompleted": false,
+                    "text": "Backup photos"
+                  }
+                ]
+              }
+            }
+          },
+          "id": "25AE2BFB-8096-527E-8468-2690ABD1219B",
+          "transform": {
+            "center": {
+              "x": 0.33,
+              "y": 0.7
+            },
+            "rotation": -0.04,
+            "scale": 0.94
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "desk.keycap"
+              }
+            }
+          },
+          "id": "6C583B82-FC90-5B9B-9D10-962089FBB7B3",
+          "transform": {
+            "center": {
+              "x": 0.73,
+              "y": 0.67
+            },
+            "rotation": 0.07,
+            "scale": 0.92
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "desk.headphones"
+              }
+            }
+          },
+          "id": "1B1FFB09-BD8B-59F3-9C09-C5B97A5EBB5E",
+          "transform": {
+            "center": {
+              "x": 0.71,
+              "y": 0.82
+            },
+            "rotation": -0.06,
+            "scale": 0.86
+          }
+        }
+      ],
+      "id": "shelf.matteBlack.stealthDesk",
+      "inside": {
+        "decorItems": [
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "desk.camera"
+                }
+              }
+            },
+            "id": "D499385C-9FD9-5F2D-80A0-91665CC696E8",
+            "transform": {
+              "center": {
+                "x": 0.76,
+                "y": 0.37
+              },
+              "rotation": 0.04,
+              "scale": 0.78
+            }
+          },
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "desk.coffee"
+                }
+              }
+            },
+            "id": "2E142700-4E30-58BD-9207-AE0D8870D65B",
+            "transform": {
+              "center": {
+                "x": 0.24,
+                "y": 0.68
+              },
+              "rotation": -0.05,
+              "scale": 0.74
+            }
+          },
+          {
+            "baseWidth": 0.38,
+            "content": {
+              "note": {
+                "_0": {
+                  "fastener": "magnet",
+                  "paper": "grid",
+                  "strokes": [],
+                  "text": "STUDIO LOG\nISO 400 · f/2.0",
+                  "todos": [
+                    {
+                      "id": "87844DF3-B058-5C11-B7AB-BCA96B75E201",
+                      "isCompleted": false,
+                      "text": "Export RAWs"
+                    }
+                  ]
+                }
+              }
+            },
+            "id": "8680030D-04CB-5498-981D-7A76041F21A2",
+            "transform": {
+              "center": {
+                "x": 0.74,
+                "y": 0.68
+              },
+              "rotation": 0.02,
+              "scale": 0.74
+            }
+          }
+        ],
+        "homeDimming": 0.16,
+        "iconGridMode": "standard",
+        "shelfDensity": "appGrid",
+        "shelfYOffset": 0.0
+      },
+      "isDefault": true,
+      "localizedNames": {
+        "en": "Stealth Minimal Desk",
+        "ja": "ステルスミニマル",
+        "ko": "스텔스 미니멀 데스크",
+        "zh-Hans": "纯黑极简桌搭",
+        "zh-Hant": "純黑極簡桌搭"
+      },
+      "localizedSubtitles": {
+        "en": "Obsidian flip calendar, mechanical keycap & warm amber LED",
+        "ja": "オブシディアン暦とメカニカルデスク",
+        "ko": "옵시디언 달력과 미니멀 데스크",
+        "zh-Hans": "曜石黑日历、机械键帽与暖琥珀顶光灯带",
+        "zh-Hant": "曜石黑日曆、機械鍵帽與暖琥珀頂光燈帶"
+      },
+      "name": "Stealth Minimal Desk",
+      "packID": "shelf",
+      "skinID": "matteBlack",
+      "subtitle": "Obsidian flip calendar, mechanical keycap & warm amber LED",
+      "tags": [
+        "starter",
+        "dark",
+        "minimal",
+        "desk"
+      ]
+    },
+    {
+      "baseSkin": "matteBlack",
+      "cover": [
+        {
+          "baseWidth": 0.42,
+          "content": {
+            "photo": {
+              "_0": {
+                "aspectRatio": 0.92,
+                "assetName": "sample.polaroid",
+                "frame": "film"
+              }
+            }
+          },
+          "id": "FB83F423-88C6-5C47-8010-DC916642E47E",
+          "transform": {
+            "center": {
+              "x": 0.34,
+              "y": 0.49
+            },
+            "rotation": -0.05,
+            "scale": 0.98
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "desk.camera"
+              }
+            }
+          },
+          "id": "05EB9C9E-69CB-5449-BE6A-ECC9D4D626EA",
+          "transform": {
+            "center": {
+              "x": 0.74,
+              "y": 0.46
+            },
+            "rotation": 0.07,
+            "scale": 0.98
+          }
+        },
+        {
+          "baseWidth": 0.38,
+          "content": {
+            "note": {
+              "_0": {
+                "fastener": "tape",
+                "paper": "grid",
+                "strokes": [],
+                "text": "ROLL #18\nTri-X 400\nTokyo alley walk",
+                "todos": [
+                  {
+                    "id": "DC658280-09B1-581C-AE32-4B902CD02354",
+                    "isCompleted": false,
+                    "text": "Scan negatives"
+                  },
+                  {
+                    "id": "146319D7-8B01-5EE7-9681-416FE82690DE",
+                    "isCompleted": false,
+                    "text": "Print 5x7 contact"
+                  }
+                ]
+              }
+            }
+          },
+          "id": "E7542CB7-CC78-56FF-81D4-EF9DFF35B9F5",
+          "transform": {
+            "center": {
+              "x": 0.68,
+              "y": 0.71
+            },
+            "rotation": 0.04,
+            "scale": 0.92
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "desk.coffee"
+              }
+            }
+          },
+          "id": "CF8193CE-9F4F-5614-8B82-FFC9CDA32DE0",
+          "transform": {
+            "center": {
+              "x": 0.28,
+              "y": 0.79
+            },
+            "rotation": -0.06,
+            "scale": 0.82
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "retro.star"
+              }
+            }
+          },
+          "id": "6A5EA6B6-9F61-58CC-A2BE-589EFE187EAD",
+          "transform": {
+            "center": {
+              "x": 0.46,
+              "y": 0.84
+            },
+            "rotation": 0.12,
+            "scale": 0.7
+          }
+        }
+      ],
+      "id": "shelf.matteBlack.leicaDarkroom",
+      "inside": {
+        "decorItems": [
+          {
+            "baseWidth": 0.42,
+            "content": {
+              "photo": {
+                "_0": {
+                  "aspectRatio": 0.92,
+                  "assetName": "sample.polaroid",
+                  "frame": "plain"
+                }
+              }
+            },
+            "id": "12E84B50-7A9E-5081-8D80-1797321B1C55",
+            "transform": {
+              "center": {
+                "x": 0.25,
+                "y": 0.38
+              },
+              "rotation": -0.03,
+              "scale": 0.76
+            }
+          },
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "desk.lamp"
+                }
+              }
+            },
+            "id": "77A07B2B-E466-502C-BF92-5928BAD4546D",
+            "transform": {
+              "center": {
+                "x": 0.77,
+                "y": 0.68
+              },
+              "rotation": 0.05,
+              "scale": 0.78
+            }
+          }
+        ],
+        "homeDimming": 0.18,
+        "iconGridMode": "standard",
+        "shelfDensity": "showcase",
+        "shelfYOffset": 0.0
+      },
+      "isDefault": false,
+      "localizedNames": {
+        "en": "Monochrome Darkroom",
+        "ja": "モノクロ暗室",
+        "ko": "모노크롬 암실",
+        "zh-Hans": "黑白暗房胶片",
+        "zh-Hant": "黑白暗房膠片"
+      },
+      "localizedSubtitles": {
+        "en": "35mm film strips, analog camera & crisp anodized shelves",
+        "ja": "フィルム写真とカメラのモノクロ棚",
+        "ko": "필름 카메라와 모노크롬 선반",
+        "zh-Hans": "复古相机、胶片边框与哑光黑阳极隔板",
+        "zh-Hant": "復古相機、膠片邊框與霧面黑陽極隔板"
+      },
+      "name": "Monochrome Darkroom",
+      "packID": "shelf",
+      "skinID": "matteBlack",
+      "subtitle": "35mm film strips, analog camera & crisp anodized shelves",
+      "tags": [
+        "photography",
+        "film",
+        "dark"
+      ]
+    },
+    {
+      "baseSkin": "matteBlack",
+      "cover": [
+        {
+          "baseWidth": 0.32,
+          "content": {
+            "cdDisc": {
+              "_0": {
+                "label": "SIDE B · 02:00",
+                "style": "cyberNeon"
+              }
+            }
+          },
+          "id": "80A49E2F-EE67-5C95-A6E7-8483565558D7",
+          "transform": {
+            "center": {
+              "x": 0.68,
+              "y": 0.45
+            },
+            "rotation": 0.05,
+            "scale": 0.98
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "desk.vinyl"
+              }
+            }
+          },
+          "id": "5E89A068-5E30-5079-BE28-E32F28162ED5",
+          "transform": {
+            "center": {
+              "x": 0.3,
+              "y": 0.48
+            },
+            "rotation": -0.07,
+            "scale": 1.02
+          }
+        },
+        {
+          "baseWidth": 0.38,
+          "content": {
+            "note": {
+              "_0": {
+                "fastener": "tape",
+                "paper": "receipt",
+                "strokes": [],
+                "text": "TRACKLIST\n01. Rain on glass\n02. Neon tram\n03. Slow fade",
+                "todos": [
+                  {
+                    "id": "AEB71B98-3173-5EA6-95E7-6FB0DFCA182C",
+                    "isCompleted": true,
+                    "text": "Queue late mix"
+                  }
+                ]
+              }
+            }
+          },
+          "id": "4A907C4A-FE49-57EB-8574-23566B377FCA",
+          "transform": {
+            "center": {
+              "x": 0.34,
+              "y": 0.74
+            },
+            "rotation": -0.04,
+            "scale": 0.92
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "retro.cassette"
+              }
+            }
+          },
+          "id": "C17F39D7-73B0-5CB2-9EA7-B2A75D0C3B6E",
+          "transform": {
+            "center": {
+              "x": 0.74,
+              "y": 0.72
+            },
+            "rotation": 0.08,
+            "scale": 0.92
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "retro.music"
+              }
+            }
+          },
+          "id": "C23A193E-8FFD-5D8D-A401-9F37F047D247",
+          "transform": {
+            "center": {
+              "x": 0.62,
+              "y": 0.84
+            },
+            "rotation": -0.09,
+            "scale": 0.74
+          }
+        }
+      ],
+      "id": "shelf.matteBlack.midnightVinyl",
+      "inside": {
+        "decorItems": [
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "desk.vinyl"
+                }
+              }
+            },
+            "id": "9A4BA73D-7CB9-5203-B486-BE046621A0E6",
+            "transform": {
+              "center": {
+                "x": 0.24,
+                "y": 0.38
+              },
+              "rotation": -0.06,
+              "scale": 0.78
+            }
+          },
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "desk.headphones"
+                }
+              }
+            },
+            "id": "9FEBE296-7B99-5024-AC99-4CA55524C078",
+            "transform": {
+              "center": {
+                "x": 0.76,
+                "y": 0.67
+              },
+              "rotation": 0.05,
+              "scale": 0.78
+            }
+          }
+        ],
+        "homeDimming": 0.18,
+        "iconGridMode": "standard",
+        "shelfDensity": "appGrid",
+        "shelfYOffset": 0.0
+      },
+      "isDefault": false,
+      "localizedNames": {
+        "en": "Midnight Vinyl Vault",
+        "ja": "ミッドナイトバイナル",
+        "ko": "미드나잇 바이닐",
+        "zh-Hans": "午夜黑胶密室",
+        "zh-Hant": "午夜黑膠密室"
+      },
+      "localizedSubtitles": {
+        "en": "Collector vinyl, cassette deck & obsidian club lighting",
+        "ja": "深夜のレコードとカセット棚",
+        "ko": "심야 바이닐과 카세트 컬렉션",
+        "zh-Hans": "黑胶唱片、复古磁带与深夜监听氛围",
+        "zh-Hant": "黑膠唱片、復古磁帶與深夜監聽氛圍"
+      },
+      "name": "Midnight Vinyl Vault",
+      "packID": "shelf",
+      "skinID": "matteBlack",
+      "subtitle": "Collector vinyl, cassette deck & obsidian club lighting",
+      "tags": [
+        "vinyl",
+        "music",
+        "dark"
+      ]
+    },
+    {
+      "baseSkin": "matteBlack",
+      "cover": [
+        {
+          "baseWidth": 0.34,
+          "content": {
+            "calendar": {
+              "_0": {
+                "style": "obsidianDark"
+              }
+            }
+          },
+          "id": "A552231A-FE54-549E-BE5E-4617E9C8FAFE",
+          "transform": {
+            "center": {
+              "x": 0.7,
+              "y": 0.42
+            },
+            "rotation": 0.04,
+            "scale": 0.92
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "desk.gamepad"
+              }
+            }
+          },
+          "id": "C1D9ECF8-7429-547B-8C1E-6C6C56846288",
+          "transform": {
+            "center": {
+              "x": 0.3,
+              "y": 0.47
+            },
+            "rotation": -0.08,
+            "scale": 1.0
+          }
+        },
+        {
+          "baseWidth": 0.38,
+          "content": {
+            "note": {
+              "_0": {
+                "fastener": "magnet",
+                "paper": "stickyNote",
+                "strokes": [],
+                "text": "CO-OP NIGHT\n9:00 PM squad\nBoss run #3",
+                "todos": [
+                  {
+                    "id": "0D4283AA-589F-5BC7-BD14-5481189088CE",
+                    "isCompleted": true,
+                    "text": "Update firmware"
+                  },
+                  {
+                    "id": "E09CF398-353E-56B2-B8D9-44F5D94FEFE0",
+                    "isCompleted": false,
+                    "text": "Squad voice chat"
+                  }
+                ]
+              }
+            }
+          },
+          "id": "A41B15A9-8A04-5D49-BE36-481E3D527A4D",
+          "transform": {
+            "center": {
+              "x": 0.34,
+              "y": 0.72
+            },
+            "rotation": -0.04,
+            "scale": 0.92
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "desk.floppy"
+              }
+            }
+          },
+          "id": "1D1B12B1-244F-5AF9-944E-4FFCB7007B12",
+          "transform": {
+            "center": {
+              "x": 0.75,
+              "y": 0.67
+            },
+            "rotation": 0.09,
+            "scale": 0.88
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "retro.bolt"
+              }
+            }
+          },
+          "id": "15AFA748-3745-5A49-86CD-F73E7F8043A8",
+          "transform": {
+            "center": {
+              "x": 0.7,
+              "y": 0.83
+            },
+            "rotation": -0.07,
+            "scale": 0.8
+          }
+        }
+      ],
+      "id": "shelf.matteBlack.proGamerRig",
+      "inside": {
+        "decorItems": [
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "desk.keycap"
+                }
+              }
+            },
+            "id": "66EAB58F-5DFD-56A2-B8D7-0556ED8B71FF",
+            "transform": {
+              "center": {
+                "x": 0.24,
+                "y": 0.38
+              },
+              "rotation": -0.05,
+              "scale": 0.76
+            }
+          },
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "desk.gamepad"
+                }
+              }
+            },
+            "id": "B4B107D4-2210-5A4A-BA68-3E49B932B73F",
+            "transform": {
+              "center": {
+                "x": 0.76,
+                "y": 0.67
+              },
+              "rotation": 0.06,
+              "scale": 0.78
+            }
+          }
+        ],
+        "homeDimming": 0.15,
+        "iconGridMode": "standard",
+        "shelfDensity": "appGrid",
+        "shelfYOffset": 0.0
+      },
+      "isDefault": false,
+      "localizedNames": {
+        "en": "Obsidian Game Rig",
+        "ja": "オブシディアンゲーム棚",
+        "ko": "옵시디언 게이밍 선반",
+        "zh-Hans": "黑武士电竞柜",
+        "zh-Hant": "黑武士電競櫃"
+      },
+      "localizedSubtitles": {
+        "en": "Controller, floppy disk & obsidian dark flip calendar",
+        "ja": "ゲームパッドとフロッピーの黒棚",
+        "ko": "게임패드와 다크 데스크 셋업",
+        "zh-Hans": "手柄、软盘挂件与暗黑极简陈列格",
+        "zh-Hant": "手把、軟碟掛件與暗黑極簡陳列格"
+      },
+      "name": "Obsidian Game Rig",
+      "packID": "shelf",
+      "skinID": "matteBlack",
+      "subtitle": "Controller, floppy disk & obsidian dark flip calendar",
+      "tags": [
+        "gaming",
+        "tech",
+        "dark"
+      ]
+    },
+    {
+      "baseSkin": "gold24k",
+      "cover": [
+        {
+          "baseWidth": 0.34,
+          "content": {
+            "calendar": {
+              "_0": {
+                "style": "obsidianDark"
+              }
+            }
+          },
+          "id": "5E9D3EE8-0DBE-59A8-9227-A94C66386B3D",
+          "transform": {
+            "center": {
+              "x": 0.3,
+              "y": 0.42
+            },
+            "rotation": -0.03,
+            "scale": 0.94
+          }
+        },
+        {
+          "baseWidth": 0.32,
+          "content": {
+            "cdDisc": {
+              "_0": {
+                "label": "GOLD EDITION",
+                "style": "sunsetChrome"
+              }
+            }
+          },
+          "id": "F24DFAD0-6FB4-57DD-A94B-713BAF0465C4",
+          "transform": {
+            "center": {
+              "x": 0.72,
+              "y": 0.44
+            },
+            "rotation": 0.05,
+            "scale": 0.92
+          }
+        },
+        {
+          "baseWidth": 0.38,
+          "content": {
+            "note": {
+              "_0": {
+                "fastener": "magnet",
+                "paper": "kraft",
+                "strokes": [],
+                "text": "GOLDEN GOALS\n• Dream big\n• Stay sharp\n• Celebrate wins",
+                "todos": [
+                  {
+                    "id": "284CF7DB-4AB9-53BD-BDEA-74DB4C46F63C",
+                    "isCompleted": true,
+                    "text": "Ship milestone"
+                  },
+                  {
+                    "id": "432F00FB-943E-5D93-BB23-3D188BDF7F09",
+                    "isCompleted": false,
+                    "text": "Toast tonight"
+                  }
+                ]
+              }
+            }
+          },
+          "id": "7001B2CB-79C0-515D-8C9D-F315B7E2B59F",
+          "transform": {
+            "center": {
+              "x": 0.33,
+              "y": 0.7
+            },
+            "rotation": -0.04,
+            "scale": 0.94
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "retro.crown"
+              }
+            }
+          },
+          "id": "6C4A2BD4-5E36-57CA-802D-60BF2B3AA284",
+          "transform": {
+            "center": {
+              "x": 0.74,
+              "y": 0.66
+            },
+            "rotation": 0.08,
+            "scale": 0.94
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "couple.lock"
+              }
+            }
+          },
+          "id": "3B65199D-9DC3-5D47-A602-E15A72CCFAA9",
+          "transform": {
+            "center": {
+              "x": 0.7,
+              "y": 0.82
+            },
+            "rotation": -0.06,
+            "scale": 0.84
+          }
+        }
+      ],
+      "id": "shelf.gold24k.atelierVault",
+      "inside": {
+        "decorItems": [
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "retro.crown"
+                }
+              }
+            },
+            "id": "F3239841-43D2-58E2-B295-8137D707206D",
+            "transform": {
+              "center": {
+                "x": 0.24,
+                "y": 0.37
+              },
+              "rotation": -0.05,
+              "scale": 0.78
+            }
+          },
+          {
+            "baseWidth": 0.42,
+            "content": {
+              "photo": {
+                "_0": {
+                  "aspectRatio": 0.92,
+                  "assetName": "sample.polaroid",
+                  "frame": "polaroid"
+                }
+              }
+            },
+            "id": "F4294F1C-D520-529F-B117-8BEC557FC2E8",
+            "transform": {
+              "center": {
+                "x": 0.75,
+                "y": 0.66
+              },
+              "rotation": 0.04,
+              "scale": 0.78
+            }
+          },
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "couple.gift"
+                }
+              }
+            },
+            "id": "6C1E188A-B2E3-5F50-B535-4A09CA35216C",
+            "transform": {
+              "center": {
+                "x": 0.76,
+                "y": 0.37
+              },
+              "rotation": 0.06,
+              "scale": 0.76
+            }
+          }
+        ],
+        "homeDimming": 0.14,
+        "iconGridMode": "standard",
+        "shelfDensity": "appGrid",
+        "shelfYOffset": 0.0
+      },
+      "isDefault": true,
+      "localizedNames": {
+        "en": "24K Atelier Vault",
+        "ja": "24K アトリエ金庫",
+        "ko": "24K 아틀리에 볼트",
+        "zh-Hans": "24K 鎏金藏宝阁",
+        "zh-Hant": "24K 鎏金藏寶閣"
+      },
+      "localizedSubtitles": {
+        "en": "Brushed bullion sheen, royal crown & velvet-shadowed shelves",
+        "ja": "ヘアライン金とクラウンの豪華陳列棚",
+        "ko": "브러시드 골드와 왕관 컬렉션",
+        "zh-Hans": "拉丝鎏金柜门、皇冠徽章与深绒展陈隔板",
+        "zh-Hant": "拉絲鎏金櫃門、皇冠徽章與深絨展陳隔板"
+      },
+      "name": "24K Atelier Vault",
+      "packID": "shelf",
+      "skinID": "gold24k",
+      "subtitle": "Brushed bullion sheen, royal crown & velvet-shadowed shelves",
+      "tags": [
+        "starter",
+        "luxury",
+        "gold"
+      ]
+    },
+    {
+      "baseSkin": "gold24k",
+      "cover": [
+        {
+          "baseWidth": 0.42,
+          "content": {
+            "photo": {
+              "_0": {
+                "aspectRatio": 0.92,
+                "assetName": "sample.polaroid",
+                "frame": "polaroid"
+              }
+            }
+          },
+          "id": "5C91770B-869F-5EE2-966F-7D74483AE4B1",
+          "transform": {
+            "center": {
+              "x": 0.34,
+              "y": 0.49
+            },
+            "rotation": -0.05,
+            "scale": 0.98
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "couple.rings"
+              }
+            }
+          },
+          "id": "38EB0C9E-C3E9-5EF2-95D3-7A79DE5EF44E",
+          "transform": {
+            "center": {
+              "x": 0.73,
+              "y": 0.45
+            },
+            "rotation": 0.07,
+            "scale": 0.96
+          }
+        },
+        {
+          "baseWidth": 0.38,
+          "content": {
+            "note": {
+              "_0": {
+                "fastener": "magnet",
+                "paper": "stickyNote",
+                "strokes": [],
+                "text": "OUR DAY\n365 days & counting\nForever yours",
+                "todos": [
+                  {
+                    "id": "2934DD16-E229-536B-803A-8DF1A0F02C69",
+                    "isCompleted": true,
+                    "text": "Dinner reservation"
+                  },
+                  {
+                    "id": "AFFB8525-98C9-525F-8487-EE13B66C9660",
+                    "isCompleted": false,
+                    "text": "Wrap gift box"
+                  }
+                ]
+              }
+            }
+          },
+          "id": "3484CF13-8932-57F0-8AA6-BEB662FCDB57",
+          "transform": {
+            "center": {
+              "x": 0.69,
+              "y": 0.7
+            },
+            "rotation": 0.04,
+            "scale": 0.9
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "couple.gift"
+              }
+            }
+          },
+          "id": "B980249C-2308-59C3-8DC8-7BF6CE5823EF",
+          "transform": {
+            "center": {
+              "x": 0.28,
+              "y": 0.79
+            },
+            "rotation": -0.07,
+            "scale": 0.88
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "couple.heart"
+              }
+            }
+          },
+          "id": "AE79E8C5-5BD2-52ED-870F-216D819B65E5",
+          "transform": {
+            "center": {
+              "x": 0.48,
+              "y": 0.83
+            },
+            "rotation": 0.09,
+            "scale": 0.76
+          }
+        }
+      ],
+      "id": "shelf.gold24k.anniversaryKeepsake",
+      "inside": {
+        "decorItems": [
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "couple.lock"
+                }
+              }
+            },
+            "id": "2A06E73C-F5B2-5071-8B15-783F8DA5C192",
+            "transform": {
+              "center": {
+                "x": 0.24,
+                "y": 0.37
+              },
+              "rotation": -0.04,
+              "scale": 0.76
+            }
+          },
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "couple.rings"
+                }
+              }
+            },
+            "id": "69EA12C8-7D96-515B-8201-2599E8D62BD6",
+            "transform": {
+              "center": {
+                "x": 0.77,
+                "y": 0.67
+              },
+              "rotation": 0.05,
+              "scale": 0.78
+            }
+          }
+        ],
+        "homeDimming": 0.14,
+        "iconGridMode": "standard",
+        "shelfDensity": "showcase",
+        "shelfYOffset": 0.0
+      },
+      "isDefault": false,
+      "localizedNames": {
+        "en": "Golden Anniversary",
+        "ja": "ゴールド記念日",
+        "ko": "골든 애니버서리",
+        "zh-Hans": "鎏金周年纪念",
+        "zh-Hant": "鎏金週年紀念"
+      },
+      "localizedSubtitles": {
+        "en": "Promise rings, love lock & warm champagne keepsake frame",
+        "ja": "ペアリングと南京錠の記念金棚",
+        "ko": "커플링과 기념 폴라로이드",
+        "zh-Hans": "对戒、同心锁与鎏金香槟纪念框",
+        "zh-Hant": "對戒、同心鎖與鎏金香檳紀念框"
+      },
+      "name": "Golden Anniversary",
+      "packID": "shelf",
+      "skinID": "gold24k",
+      "subtitle": "Promise rings, love lock & warm champagne keepsake frame",
+      "tags": [
+        "couple",
+        "luxury",
+        "gold"
+      ]
+    },
+    {
+      "baseSkin": "gold24k",
+      "cover": [
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "desk.vinyl"
+              }
+            }
+          },
+          "id": "6B7810F3-1E76-51CB-9A9E-448D491344E5",
+          "transform": {
+            "center": {
+              "x": 0.32,
+              "y": 0.47
+            },
+            "rotation": -0.06,
+            "scale": 1.02
+          }
+        },
+        {
+          "baseWidth": 0.34,
+          "content": {
+            "calendar": {
+              "_0": {
+                "style": "vintageCream"
+              }
+            }
+          },
+          "id": "8BE877C3-EDAD-5F68-BDC1-529B25E43CD0",
+          "transform": {
+            "center": {
+              "x": 0.72,
+              "y": 0.43
+            },
+            "rotation": 0.04,
+            "scale": 0.92
+          }
+        },
+        {
+          "baseWidth": 0.38,
+          "content": {
+            "note": {
+              "_0": {
+                "fastener": "tape",
+                "paper": "receipt",
+                "strokes": [],
+                "text": "GOLD PRESSING\n#001 / 500\nChampagne Suite",
+                "todos": [
+                  {
+                    "id": "4D61E99A-A4CD-5846-8A75-29C0D104E7C0",
+                    "isCompleted": false,
+                    "text": "Spin Side A"
+                  }
+                ]
+              }
+            }
+          },
+          "id": "4DD28874-EFA1-554E-BBC4-37B5C8A5CF9F",
+          "transform": {
+            "center": {
+              "x": 0.35,
+              "y": 0.73
+            },
+            "rotation": -0.03,
+            "scale": 0.92
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "retro.star"
+              }
+            }
+          },
+          "id": "968A1405-E2C4-56A1-833C-119406A51D4F",
+          "transform": {
+            "center": {
+              "x": 0.76,
+              "y": 0.69
+            },
+            "rotation": 0.1,
+            "scale": 0.86
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "desk.coffee"
+              }
+            }
+          },
+          "id": "F9F5EDB2-862F-5416-BDCF-9C8CE6444F56",
+          "transform": {
+            "center": {
+              "x": 0.68,
+              "y": 0.83
+            },
+            "rotation": -0.05,
+            "scale": 0.8
+          }
+        }
+      ],
+      "id": "shelf.gold24k.champagneLounge",
+      "inside": {
+        "decorItems": [
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "desk.vinyl"
+                }
+              }
+            },
+            "id": "D9D4A203-0D52-5B06-A946-538AB3B4799B",
+            "transform": {
+              "center": {
+                "x": 0.76,
+                "y": 0.37
+              },
+              "rotation": 0.05,
+              "scale": 0.78
+            }
+          },
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "retro.star"
+                }
+              }
+            },
+            "id": "F4200E76-8734-5E3E-88AB-702C94685602",
+            "transform": {
+              "center": {
+                "x": 0.24,
+                "y": 0.68
+              },
+              "rotation": -0.06,
+              "scale": 0.74
+            }
+          }
+        ],
+        "homeDimming": 0.14,
+        "iconGridMode": "standard",
+        "shelfDensity": "appGrid",
+        "shelfYOffset": 0.0
+      },
+      "isDefault": false,
+      "localizedNames": {
+        "en": "Champagne Vinyl Bar",
+        "ja": "シャンパンレコード",
+        "ko": "샴페인 바이닐 바",
+        "zh-Hans": "香槟金黑胶廊",
+        "zh-Hant": "香檳金黑膠廊"
+      },
+      "localizedSubtitles": {
+        "en": "Gold-pressed vinyl, vintage calendar & warm lounge acoustics",
+        "ja": "ゴールド盤とヴィンテージ暦のラウンジ",
+        "ko": "골드 바이닐과 라운지 무드",
+        "zh-Hans": "典藏黑胶、复古翻历与暖光展示架",
+        "zh-Hant": "典藏黑膠、復古翻曆與暖光展示架"
+      },
+      "name": "Champagne Vinyl Bar",
+      "packID": "shelf",
+      "skinID": "gold24k",
+      "subtitle": "Gold-pressed vinyl, vintage calendar & warm lounge acoustics",
+      "tags": [
+        "music",
+        "gold",
+        "vintage"
+      ]
+    },
+    {
+      "baseSkin": "gold24k",
+      "cover": [
+        {
+          "baseWidth": 0.42,
+          "content": {
+            "photo": {
+              "_0": {
+                "aspectRatio": 0.92,
+                "assetName": "sample.polaroid",
+                "frame": "polaroid"
+              }
+            }
+          },
+          "id": "872E3D8E-2C67-526D-AD37-02B0DBD2D529",
+          "transform": {
+            "center": {
+              "x": 0.66,
+              "y": 0.48
+            },
+            "rotation": 0.05,
+            "scale": 0.96
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "pets.corgi"
+              }
+            }
+          },
+          "id": "8A4663F2-B8EA-5BAC-836C-13989CF51B87",
+          "transform": {
+            "center": {
+              "x": 0.3,
+              "y": 0.48
+            },
+            "rotation": -0.06,
+            "scale": 1.0
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "retro.crown"
+              }
+            }
+          },
+          "id": "9F53026B-E065-59E6-ACF7-C4E5D5A1EBCC",
+          "transform": {
+            "center": {
+              "x": 0.3,
+              "y": 0.36
+            },
+            "rotation": -0.08,
+            "scale": 0.7
+          }
+        },
+        {
+          "baseWidth": 0.38,
+          "content": {
+            "note": {
+              "_0": {
+                "fastener": "magnet",
+                "paper": "stickyNote",
+                "strokes": [],
+                "text": "VIP PUPPY\n1. Royal belly rub\n2. Biscuit tax",
+                "todos": [
+                  {
+                    "id": "BA95E3BD-9891-5B9E-987B-BB630A463200",
+                    "isCompleted": true,
+                    "text": "Biscuit tax paid"
+                  },
+                  {
+                    "id": "7187F1F1-ECEF-5F14-A88A-7813CDD0391A",
+                    "isCompleted": false,
+                    "text": "Crown polish"
+                  }
+                ]
+              }
+            }
+          },
+          "id": "CE7629FB-9716-5834-9C69-E15DEC346020",
+          "transform": {
+            "center": {
+              "x": 0.34,
+              "y": 0.74
+            },
+            "rotation": -0.04,
+            "scale": 0.9
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "pets.bone"
+              }
+            }
+          },
+          "id": "1FDD41A4-1627-5E40-8294-873FF0FB07D9",
+          "transform": {
+            "center": {
+              "x": 0.74,
+              "y": 0.78
+            },
+            "rotation": 0.08,
+            "scale": 0.86
+          }
+        }
+      ],
+      "id": "shelf.gold24k.royalCorgiClub",
+      "inside": {
+        "decorItems": [
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "pets.corgi"
+                }
+              }
+            },
+            "id": "0A6446BE-06D5-5214-BEAE-F03468FE50C7",
+            "transform": {
+              "center": {
+                "x": 0.24,
+                "y": 0.37
+              },
+              "rotation": -0.04,
+              "scale": 0.8
+            }
+          },
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "pets.hamster"
+                }
+              }
+            },
+            "id": "B18A621F-C641-52D7-AFEE-48E2097B0580",
+            "transform": {
+              "center": {
+                "x": 0.77,
+                "y": 0.67
+              },
+              "rotation": 0.06,
+              "scale": 0.76
+            }
+          }
+        ],
+        "homeDimming": 0.13,
+        "iconGridMode": "standard",
+        "shelfDensity": "appGrid",
+        "shelfYOffset": 0.0
+      },
+      "isDefault": false,
+      "localizedNames": {
+        "en": "Royal Corgi Club",
+        "ja": "ロイヤルコーギー",
+        "ko": "로열 코기 클럽",
+        "zh-Hans": "皇家柯基展柜",
+        "zh-Hant": "皇家柯基展櫃"
+      },
+      "localizedSubtitles": {
+        "en": "Crowned corgi mascot, polaroid portrait & brushed gold glare",
+        "ja": "王冠コーギーとゴールド棚の主役",
+        "ko": "왕관 코기와 골드 쇼케이스",
+        "zh-Hans": "皇家柯基萌宠、皇冠挂件与 24K 纯金光泽",
+        "zh-Hant": "皇家柯基萌寵、皇冠掛件與 24K 純金光澤"
+      },
+      "name": "Royal Corgi Club",
+      "packID": "shelf",
+      "skinID": "gold24k",
+      "subtitle": "Crowned corgi mascot, polaroid portrait & brushed gold glare",
+      "tags": [
+        "pets",
+        "gold",
+        "playful"
+      ]
+    },
+    {
+      "baseSkin": "acrylic",
+      "cover": [
+        {
+          "baseWidth": 0.34,
+          "content": {
+            "calendar": {
+              "_0": {
+                "style": "classicWhite"
+              }
+            }
+          },
+          "id": "15CC5ECF-6C28-5B40-9D11-23F92CF77B9C",
+          "transform": {
+            "center": {
+              "x": 0.28,
+              "y": 0.42
+            },
+            "rotation": -0.04,
+            "scale": 0.94
+          }
+        },
+        {
+          "baseWidth": 0.32,
+          "content": {
+            "cdDisc": {
+              "_0": {
+                "label": "DUO MIX",
+                "style": "holographic"
+              }
+            }
+          },
+          "id": "61B9C72D-5744-54E0-880F-6DC1D078B8C7",
+          "transform": {
+            "center": {
+              "x": 0.72,
+              "y": 0.44
+            },
+            "rotation": 0.05,
+            "scale": 0.94
+          }
+        },
+        {
+          "baseWidth": 0.38,
+          "content": {
+            "note": {
+              "_0": {
+                "fastener": "magnet",
+                "paper": "stickyNote",
+                "strokes": [],
+                "text": "1. Iced matchas\n2. Play music\n3. Stay frosty",
+                "todos": [
+                  {
+                    "id": "1C101B23-3AFA-561E-B6B9-F48C1D515C72",
+                    "isCompleted": true,
+                    "text": "Charge AirPods"
+                  },
+                  {
+                    "id": "160D021A-EC5F-52EC-8FD3-A592AF0C5E83",
+                    "isCompleted": false,
+                    "text": "Curate playlist"
+                  }
+                ]
+              }
+            }
+          },
+          "id": "D75E0971-2CDE-5E60-A1AE-4AC67A2B363E",
+          "transform": {
+            "center": {
+              "x": 0.33,
+              "y": 0.69
+            },
+            "rotation": -0.05,
+            "scale": 0.96
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "couple.heart"
+              }
+            }
+          },
+          "id": "AC8422F0-F8CD-5E3D-8B11-8FD6444E5E7F",
+          "transform": {
+            "center": {
+              "x": 0.73,
+              "y": 0.66
+            },
+            "rotation": 0.1,
+            "scale": 0.9
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "desk.coffee"
+              }
+            }
+          },
+          "id": "A85AB75E-BA04-5480-BA5A-D838A3043E98",
+          "transform": {
+            "center": {
+              "x": 0.71,
+              "y": 0.81
+            },
+            "rotation": -0.07,
+            "scale": 0.86
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "pets.paw"
+              }
+            }
+          },
+          "id": "791C7283-BB75-5678-A73E-20B34920180A",
+          "transform": {
+            "center": {
+              "x": 0.51,
+              "y": 0.84
+            },
+            "rotation": 0.14,
+            "scale": 0.68
+          }
+        }
+      ],
+      "id": "shelf.acrylic.iceCrystalMix",
+      "inside": {
+        "decorItems": [
+          {
+            "baseWidth": 0.38,
+            "content": {
+              "note": {
+                "_0": {
+                  "fastener": "tape",
+                  "paper": "receipt",
+                  "strokes": [],
+                  "text": "CLEAR STUDIO\n• Glass vase\n• Polaroid pack",
+                  "todos": [
+                    {
+                      "id": "7CBB8249-C80F-5D66-B772-3B18E984DFF2",
+                      "isCompleted": false,
+                      "text": "Restock film"
+                    }
+                  ]
+                }
+              }
+            },
+            "id": "1868329A-2CBF-5E1A-8766-6554A4E80847",
+            "transform": {
+              "center": {
+                "x": 0.25,
+                "y": 0.37
+              },
+              "rotation": -0.04,
+              "scale": 0.76
+            }
+          },
+          {
+            "baseWidth": 0.42,
+            "content": {
+              "photo": {
+                "_0": {
+                  "aspectRatio": 0.92,
+                  "assetName": "sample.polaroid",
+                  "frame": "polaroid"
+                }
+              }
+            },
+            "id": "520C05C5-1E9B-5345-B3A7-12E54CEC6B33",
+            "transform": {
+              "center": {
+                "x": 0.74,
+                "y": 0.65
+              },
+              "rotation": 0.05,
+              "scale": 0.8
+            }
+          },
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "desk.succulent"
+                }
+              }
+            },
+            "id": "E0BC14D5-FD4E-5B8D-8F13-690804C50F30",
+            "transform": {
+              "center": {
+                "x": 0.35,
+                "y": 0.7
+              },
+              "rotation": 0.06,
+              "scale": 0.74
+            }
+          },
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "pets.cat"
+                }
+              }
+            },
+            "id": "0356807A-41B8-57B9-91EB-EEE162B755B7",
+            "transform": {
+              "center": {
+                "x": 0.8,
+                "y": 0.36
+              },
+              "rotation": 0.06,
+              "scale": 0.76
+            }
+          }
+        ],
+        "homeDimming": 0.1,
+        "iconGridMode": "standard",
+        "shelfDensity": "appGrid",
+        "shelfYOffset": 0.0
+      },
+      "isDefault": true,
+      "localizedNames": {
+        "en": "Ice Crystal Mix",
+        "ja": "アイスクリスタル",
+        "ko": "아이스 크리스탈 믹스",
+        "zh-Hans": "冰透亚克力混音",
+        "zh-Hant": "冰透壓克力混音"
+      },
+      "localizedSubtitles": {
+        "en": "Frosted glass shelves, holographic CD & bright studio air",
+        "ja": "フロストガラスとホログラムCDの棚",
+        "ko": "프로스트 아크릴과 홀로그램 CD",
+        "zh-Hans": "冰透毛玻璃门、全息光盘与清透顶光",
+        "zh-Hant": "冰透毛玻璃門、全息光碟與清透頂光"
+      },
+      "name": "Ice Crystal Mix",
+      "packID": "shelf",
+      "skinID": "acrylic",
+      "subtitle": "Frosted glass shelves, holographic CD & bright studio air",
+      "tags": [
+        "starter",
+        "glass",
+        "y2k"
+      ]
+    },
+    {
+      "baseSkin": "acrylic",
+      "cover": [
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "pets.hamster"
+              }
+            }
+          },
+          "id": "E466F45D-0388-5835-BC5E-78451F785AAE",
+          "transform": {
+            "center": {
+              "x": 0.32,
+              "y": 0.48
+            },
+            "rotation": -0.05,
+            "scale": 1.0
+          }
+        },
+        {
+          "baseWidth": 0.42,
+          "content": {
+            "photo": {
+              "_0": {
+                "aspectRatio": 0.92,
+                "assetName": "sample.polaroid",
+                "frame": "polaroid"
+              }
+            }
+          },
+          "id": "85737F93-E94B-587E-B5A8-32C4EA8E35C1",
+          "transform": {
+            "center": {
+              "x": 0.68,
+              "y": 0.49
+            },
+            "rotation": 0.05,
+            "scale": 0.92
+          }
+        },
+        {
+          "baseWidth": 0.38,
+          "content": {
+            "note": {
+              "_0": {
+                "fastener": "tape",
+                "paper": "grid",
+                "strokes": [],
+                "text": "SNACK STASH\n• Sunflower seeds\n• Apple slice",
+                "todos": [
+                  {
+                    "id": "1905ABDE-AD55-5AAA-8360-CAD762F302C1",
+                    "isCompleted": true,
+                    "text": "Fresh seeds"
+                  },
+                  {
+                    "id": "2D9E0FA2-63CE-574E-A7F7-91560DE9BA57",
+                    "isCompleted": false,
+                    "text": "Clean wheel"
+                  }
+                ]
+              }
+            }
+          },
+          "id": "F60079A1-AB31-5589-BA2A-B09FEB087E2F",
+          "transform": {
+            "center": {
+              "x": 0.34,
+              "y": 0.73
+            },
+            "rotation": -0.04,
+            "scale": 0.9
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "couple.cloud"
+              }
+            }
+          },
+          "id": "CCBFD604-6F28-5C27-91FE-034312549143",
+          "transform": {
+            "center": {
+              "x": 0.73,
+              "y": 0.73
+            },
+            "rotation": 0.07,
+            "scale": 0.9
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "retro.rainbow"
+              }
+            }
+          },
+          "id": "60C30B47-21B9-578C-B614-B2A9BDAF1DF8",
+          "transform": {
+            "center": {
+              "x": 0.56,
+              "y": 0.83
+            },
+            "rotation": -0.06,
+            "scale": 0.82
+          }
+        }
+      ],
+      "id": "shelf.acrylic.cloudHamster",
+      "inside": {
+        "decorItems": [
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "pets.hamster"
+                }
+              }
+            },
+            "id": "6F3FC63F-F226-595D-A20A-4765BF19CE97",
+            "transform": {
+              "center": {
+                "x": 0.76,
+                "y": 0.37
+              },
+              "rotation": 0.05,
+              "scale": 0.78
+            }
+          },
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "couple.cloud"
+                }
+              }
+            },
+            "id": "C89C209A-A34D-511B-B1D6-DC38EE5FFD5D",
+            "transform": {
+              "center": {
+                "x": 0.24,
+                "y": 0.68
+              },
+              "rotation": -0.05,
+              "scale": 0.76
+            }
+          }
+        ],
+        "homeDimming": 0.08,
+        "iconGridMode": "standard",
+        "shelfDensity": "showcase",
+        "shelfYOffset": 0.0
+      },
+      "isDefault": false,
+      "localizedNames": {
+        "en": "Cloud Hamster Box",
+        "ja": "雲ハムスターボックス",
+        "ko": "클라우드 햄스터 박스",
+        "zh-Hans": "云朵仓鼠盲盒",
+        "zh-Hant": "雲朵倉鼠盲盒"
+      },
+      "localizedSubtitles": {
+        "en": "Translucent figurine box with hamster, clouds & pastel charms",
+        "ja": "透明フィギュア棚とハムスターの雲箱",
+        "ko": "투명 피규어 박스와 햄스터",
+        "zh-Hans": "透明亚克力手办盒，搭仓鼠、云朵与彩虹贴纸",
+        "zh-Hant": "透明壓克力公仔盒，搭倉鼠、雲朵與彩虹貼紙"
+      },
+      "name": "Cloud Hamster Box",
+      "packID": "shelf",
+      "skinID": "acrylic",
+      "subtitle": "Translucent figurine box with hamster, clouds & pastel charms",
+      "tags": [
+        "pets",
+        "pastel",
+        "kawaii"
+      ]
+    },
+    {
+      "baseSkin": "acrylic",
+      "cover": [
+        {
+          "baseWidth": 0.32,
+          "content": {
+            "cdDisc": {
+              "_0": {
+                "label": "Y2K.ISO",
+                "style": "holographic"
+              }
+            }
+          },
+          "id": "5D48D562-ACE9-5E64-985B-DE23CD701E6A",
+          "transform": {
+            "center": {
+              "x": 0.33,
+              "y": 0.46
+            },
+            "rotation": -0.06,
+            "scale": 0.98
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "desk.camera"
+              }
+            }
+          },
+          "id": "5FE1C146-5E48-5572-B495-E0687C9F217B",
+          "transform": {
+            "center": {
+              "x": 0.72,
+              "y": 0.47
+            },
+            "rotation": 0.07,
+            "scale": 0.94
+          }
+        },
+        {
+          "baseWidth": 0.38,
+          "content": {
+            "note": {
+              "_0": {
+                "fastener": "tape",
+                "paper": "receipt",
+                "strokes": [],
+                "text": "CLEAR EDITION\nFW v2.6.0\nSTATUS: CRISP",
+                "todos": [
+                  {
+                    "id": "CED9B2D0-E5B4-596A-8412-5ABB6D6E9D9E",
+                    "isCompleted": false,
+                    "text": "Transfer digicam"
+                  }
+                ]
+              }
+            }
+          },
+          "id": "0CCD9ECA-D9E1-5358-B98F-82A8F54EE94B",
+          "transform": {
+            "center": {
+              "x": 0.68,
+              "y": 0.72
+            },
+            "rotation": 0.04,
+            "scale": 0.9
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "desk.floppy"
+              }
+            }
+          },
+          "id": "F3AC5F72-A373-5150-832F-945A2DCB24B4",
+          "transform": {
+            "center": {
+              "x": 0.28,
+              "y": 0.74
+            },
+            "rotation": -0.08,
+            "scale": 0.92
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "desk.keycap"
+              }
+            }
+          },
+          "id": "13A2537E-2A11-5908-A185-D3968D66CE48",
+          "transform": {
+            "center": {
+              "x": 0.46,
+              "y": 0.83
+            },
+            "rotation": 0.09,
+            "scale": 0.78
+          }
+        }
+      ],
+      "id": "shelf.acrylic.y2kClearTech",
+      "inside": {
+        "decorItems": [
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "desk.floppy"
+                }
+              }
+            },
+            "id": "3917821B-59D2-53F3-8431-629D620B1F1A",
+            "transform": {
+              "center": {
+                "x": 0.24,
+                "y": 0.38
+              },
+              "rotation": -0.04,
+              "scale": 0.76
+            }
+          },
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "desk.headphones"
+                }
+              }
+            },
+            "id": "CCEC47A2-5EDB-517A-B08F-4ACB9BF4A1D1",
+            "transform": {
+              "center": {
+                "x": 0.77,
+                "y": 0.67
+              },
+              "rotation": 0.05,
+              "scale": 0.78
+            }
+          }
+        ],
+        "homeDimming": 0.1,
+        "iconGridMode": "standard",
+        "shelfDensity": "appGrid",
+        "shelfYOffset": 0.0
+      },
+      "isDefault": false,
+      "localizedNames": {
+        "en": "Y2K Clear Tech",
+        "ja": "Y2K クリアテック",
+        "ko": "Y2K 클리어 테크",
+        "zh-Hans": "千禧透明数码",
+        "zh-Hant": "千禧透明數碼"
+      },
+      "localizedSubtitles": {
+        "en": "Translucent gadgets, floppy disk & silver holographic shimmer",
+        "ja": "スケルトンガジェットと透明フロッピー",
+        "ko": "투명 가젯과 Y2K 홀로그램",
+        "zh-Hans": "透明探索版数码风、软盘与冷银全息反光",
+        "zh-Hant": "透明探索版數碼風、軟碟與冷銀全息反光"
+      },
+      "name": "Y2K Clear Tech",
+      "packID": "shelf",
+      "skinID": "acrylic",
+      "subtitle": "Translucent gadgets, floppy disk & silver holographic shimmer",
+      "tags": [
+        "y2k",
+        "tech",
+        "glass"
+      ]
+    },
+    {
+      "baseSkin": "acrylic",
+      "cover": [
+        {
+          "baseWidth": 0.42,
+          "content": {
+            "photo": {
+              "_0": {
+                "aspectRatio": 0.92,
+                "assetName": "sample.polaroid",
+                "frame": "plain"
+              }
+            }
+          },
+          "id": "2347F84E-A55E-5A3A-A7E8-00725C6D838E",
+          "transform": {
+            "center": {
+              "x": 0.35,
+              "y": 0.5
+            },
+            "rotation": -0.03,
+            "scale": 0.98
+          }
+        },
+        {
+          "baseWidth": 0.34,
+          "content": {
+            "calendar": {
+              "_0": {
+                "style": "classicWhite"
+              }
+            }
+          },
+          "id": "35A47ED0-B49F-5F6F-81EF-E83013D94A84",
+          "transform": {
+            "center": {
+              "x": 0.73,
+              "y": 0.43
+            },
+            "rotation": 0.03,
+            "scale": 0.9
+          }
+        },
+        {
+          "baseWidth": 0.38,
+          "content": {
+            "note": {
+              "_0": {
+                "fastener": "magnet",
+                "paper": "grid",
+                "strokes": [],
+                "text": "EXHIBITION\nLight & Glass\nRoom 04",
+                "todos": [
+                  {
+                    "id": "E4437BB1-03ED-561B-A027-EDFE3E515C70",
+                    "isCompleted": false,
+                    "text": "Print gallery card"
+                  }
+                ]
+              }
+            }
+          },
+          "id": "6DBE76AB-E42F-59E0-B58F-245985E7AA9C",
+          "transform": {
+            "center": {
+              "x": 0.7,
+              "y": 0.71
+            },
+            "rotation": 0.03,
+            "scale": 0.9
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "couple.ticket"
+              }
+            }
+          },
+          "id": "B5C426F8-EA0F-5251-A16D-BA5D70DF9F77",
+          "transform": {
+            "center": {
+              "x": 0.29,
+              "y": 0.8
+            },
+            "rotation": -0.07,
+            "scale": 0.86
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "retro.star"
+              }
+            }
+          },
+          "id": "54EFD4D0-CEA5-556B-ACB4-5A2F4EDBA432",
+          "transform": {
+            "center": {
+              "x": 0.5,
+              "y": 0.83
+            },
+            "rotation": 0.1,
+            "scale": 0.72
+          }
+        }
+      ],
+      "id": "shelf.acrylic.glacierGallery",
+      "inside": {
+        "decorItems": [
+          {
+            "baseWidth": 0.42,
+            "content": {
+              "photo": {
+                "_0": {
+                  "aspectRatio": 0.92,
+                  "assetName": "sample.polaroid",
+                  "frame": "film"
+                }
+              }
+            },
+            "id": "14EB8A04-6200-5C73-89FA-71D16B63721C",
+            "transform": {
+              "center": {
+                "x": 0.75,
+                "y": 0.66
+              },
+              "rotation": 0.04,
+              "scale": 0.78
+            }
+          },
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "desk.camera"
+                }
+              }
+            },
+            "id": "C09F407B-6B28-5672-907A-6F07F6BB600F",
+            "transform": {
+              "center": {
+                "x": 0.24,
+                "y": 0.37
+              },
+              "rotation": -0.05,
+              "scale": 0.76
+            }
+          }
+        ],
+        "homeDimming": 0.09,
+        "iconGridMode": "standard",
+        "shelfDensity": "appGrid",
+        "shelfYOffset": 0.0
+      },
+      "isDefault": false,
+      "localizedNames": {
+        "en": "Glacier Photo Case",
+        "ja": "グレイシャー画廊",
+        "ko": "글레이셔 포토 케이스",
+        "zh-Hans": "冰川透明画框",
+        "zh-Hant": "冰川透明畫框"
+      },
+      "localizedSubtitles": {
+        "en": "Crisp museum acrylic case framing film shots & daily notes",
+        "ja": "澄んだアクリルケースとフィルム写真",
+        "ko": "투명 아크릴 프레임과 필름 포토",
+        "zh-Hans": "博物馆级冰透亚克力盒，聚焦胶片摄影与极简日历",
+        "zh-Hant": "博物館級冰透壓克力盒，聚焦膠片攝影與極簡日曆"
+      },
+      "name": "Glacier Photo Case",
+      "packID": "shelf",
+      "skinID": "acrylic",
+      "subtitle": "Crisp museum acrylic case framing film shots & daily notes",
+      "tags": [
+        "minimal",
+        "photo",
+        "glass"
+      ]
+    },
+    {
+      "baseSkin": "cyberGradient",
+      "cover": [
+        {
+          "baseWidth": 0.32,
+          "content": {
+            "cdDisc": {
+              "_0": {
+                "label": "CYBER 2077",
+                "style": "cyberNeon"
+              }
+            }
+          },
+          "id": "5DACA44C-8C42-5AA0-B8F0-BEFC524E9A7D",
+          "transform": {
+            "center": {
+              "x": 0.72,
+              "y": 0.44
+            },
+            "rotation": 0.06,
+            "scale": 0.96
+          }
+        },
+        {
+          "baseWidth": 0.34,
+          "content": {
+            "calendar": {
+              "_0": {
+                "style": "obsidianDark"
+              }
+            }
+          },
+          "id": "3C1B9D26-4226-52D0-8989-6B6ABF7620E0",
+          "transform": {
+            "center": {
+              "x": 0.28,
+              "y": 0.42
+            },
+            "rotation": -0.04,
+            "scale": 0.92
+          }
+        },
+        {
+          "baseWidth": 0.38,
+          "content": {
+            "note": {
+              "_0": {
+                "fastener": "tape",
+                "paper": "receipt",
+                "strokes": [],
+                "text": "HIGH SCORE\nP1: 99,400\nINSERT COIN",
+                "todos": [
+                  {
+                    "id": "FF08D936-8A50-59FB-8B81-0E38EC788EAE",
+                    "isCompleted": false,
+                    "text": "Beat stage 8"
+                  },
+                  {
+                    "id": "F031AEDE-BFE0-52DB-8A19-DE3E0F61346D",
+                    "isCompleted": true,
+                    "text": "Unlock neon skin"
+                  }
+                ]
+              }
+            }
+          },
+          "id": "591B1695-D999-5856-A3F0-7D491CAE42B4",
+          "transform": {
+            "center": {
+              "x": 0.33,
+              "y": 0.7
+            },
+            "rotation": -0.05,
+            "scale": 0.94
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "desk.gamepad"
+              }
+            }
+          },
+          "id": "0E474316-26CE-5FE3-91E3-088926D80459",
+          "transform": {
+            "center": {
+              "x": 0.74,
+              "y": 0.67
+            },
+            "rotation": 0.08,
+            "scale": 0.94
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "retro.bolt"
+              }
+            }
+          },
+          "id": "C5E139F9-F165-535A-9FF8-2F21DDA050ED",
+          "transform": {
+            "center": {
+              "x": 0.7,
+              "y": 0.83
+            },
+            "rotation": -0.09,
+            "scale": 0.86
+          }
+        }
+      ],
+      "id": "shelf.cyberGradient.neonArcade",
+      "inside": {
+        "decorItems": [
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "retro.bolt"
+                }
+              }
+            },
+            "id": "AC94176F-9FCE-5B9B-ABF0-BED92CA220C2",
+            "transform": {
+              "center": {
+                "x": 0.24,
+                "y": 0.37
+              },
+              "rotation": -0.06,
+              "scale": 0.76
+            }
+          },
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "desk.gamepad"
+                }
+              }
+            },
+            "id": "5904F79B-C8EC-56BB-B484-8083570C5DFB",
+            "transform": {
+              "center": {
+                "x": 0.76,
+                "y": 0.68
+              },
+              "rotation": 0.05,
+              "scale": 0.78
+            }
+          },
+          {
+            "baseWidth": 0.38,
+            "content": {
+              "note": {
+                "_0": {
+                  "fastener": "magnet",
+                  "paper": "grid",
+                  "strokes": [],
+                  "text": "SYNTH PATCH\nBPM 128 · ARP ON",
+                  "todos": [
+                    {
+                      "id": "62ACF4A2-7A8C-5F2C-9DD6-5553A28D0773",
+                      "isCompleted": false,
+                      "text": "Bounce bass stem"
+                    }
+                  ]
+                }
+              }
+            },
+            "id": "4359A002-0961-5E57-8002-2345E50407D8",
+            "transform": {
+              "center": {
+                "x": 0.26,
+                "y": 0.68
+              },
+              "rotation": -0.03,
+              "scale": 0.74
+            }
+          }
+        ],
+        "homeDimming": 0.16,
+        "iconGridMode": "standard",
+        "shelfDensity": "appGrid",
+        "shelfYOffset": 0.0
+      },
+      "isDefault": true,
+      "localizedNames": {
+        "en": "Neon Arcade Cabinet",
+        "ja": "ネオンアーケード",
+        "ko": "네온 아케이드",
+        "zh-Hans": "赛博霓虹街机",
+        "zh-Hant": "賽博霓虹街機"
+      },
+      "localizedSubtitles": {
+        "en": "Cyan-magenta neon glow, cyber CD & arcade gamepad",
+        "ja": "シアン＆マゼンタのネオン棚とゲーム機",
+        "ko": "네온 사이버 CD와 게임패드",
+        "zh-Hans": "青粉霓虹流光、赛博光盘与街机手柄",
+        "zh-Hant": "青粉霓虹流光、賽博光碟與街機手把"
+      },
+      "name": "Neon Arcade Cabinet",
+      "packID": "shelf",
+      "skinID": "cyberGradient",
+      "subtitle": "Cyan-magenta neon glow, cyber CD & arcade gamepad",
+      "tags": [
+        "starter",
+        "cyber",
+        "neon",
+        "gaming"
+      ]
+    },
+    {
+      "baseSkin": "cyberGradient",
+      "cover": [
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "retro.cassette"
+              }
+            }
+          },
+          "id": "97F57A27-DA58-5C63-9673-615B42996168",
+          "transform": {
+            "center": {
+              "x": 0.32,
+              "y": 0.48
+            },
+            "rotation": -0.06,
+            "scale": 1.02
+          }
+        },
+        {
+          "baseWidth": 0.32,
+          "content": {
+            "cdDisc": {
+              "_0": {
+                "label": "OUTRUN FM",
+                "style": "cyberNeon"
+              }
+            }
+          },
+          "id": "84796EAC-4B63-51EC-960E-443F87500534",
+          "transform": {
+            "center": {
+              "x": 0.71,
+              "y": 0.46
+            },
+            "rotation": 0.05,
+            "scale": 0.94
+          }
+        },
+        {
+          "baseWidth": 0.38,
+          "content": {
+            "note": {
+              "_0": {
+                "fastener": "magnet",
+                "paper": "stickyNote",
+                "strokes": [],
+                "text": "NIGHT DRIVE\n• Neon highway\n• Analog synth\n• Zero traffic",
+                "todos": [
+                  {
+                    "id": "E9829284-91AB-5C44-A29D-298CA7C8A970",
+                    "isCompleted": true,
+                    "text": "Load tape B"
+                  },
+                  {
+                    "id": "6C419DC0-FA9A-5DF9-BBD9-9638B1FCCFCD",
+                    "isCompleted": false,
+                    "text": "Set EQ boost"
+                  }
+                ]
+              }
+            }
+          },
+          "id": "B5D37F4A-400E-500B-8E3F-73D39345566B",
+          "transform": {
+            "center": {
+              "x": 0.34,
+              "y": 0.73
+            },
+            "rotation": -0.04,
+            "scale": 0.92
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "desk.headphones"
+              }
+            }
+          },
+          "id": "98555EB4-7515-5017-B711-94F43A2F8170",
+          "transform": {
+            "center": {
+              "x": 0.74,
+              "y": 0.71
+            },
+            "rotation": 0.07,
+            "scale": 0.9
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "retro.music"
+              }
+            }
+          },
+          "id": "BCD57CD5-EAF9-5E51-A24F-4667B1446446",
+          "transform": {
+            "center": {
+              "x": 0.6,
+              "y": 0.84
+            },
+            "rotation": -0.08,
+            "scale": 0.78
+          }
+        }
+      ],
+      "id": "shelf.cyberGradient.synthwaveCassette",
+      "inside": {
+        "decorItems": [
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "retro.cassette"
+                }
+              }
+            },
+            "id": "BB7D61CB-C04F-5892-9C30-DF71C96B3965",
+            "transform": {
+              "center": {
+                "x": 0.76,
+                "y": 0.37
+              },
+              "rotation": 0.06,
+              "scale": 0.8
+            }
+          },
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "retro.music"
+                }
+              }
+            },
+            "id": "A0AF3934-E350-58C3-B67A-62C4876AC9E6",
+            "transform": {
+              "center": {
+                "x": 0.24,
+                "y": 0.67
+              },
+              "rotation": -0.05,
+              "scale": 0.76
+            }
+          }
+        ],
+        "homeDimming": 0.18,
+        "iconGridMode": "standard",
+        "shelfDensity": "showcase",
+        "shelfYOffset": 0.0
+      },
+      "isDefault": false,
+      "localizedNames": {
+        "en": "Synthwave Cassette",
+        "ja": "シンセウェーブ",
+        "ko": "신스웨이브 카세트",
+        "zh-Hans": "合成器磁带机",
+        "zh-Hant": "合成器磁帶機"
+      },
+      "localizedSubtitles": {
+        "en": "Chrome cassettes, neon headphones & night-drive playlist",
+        "ja": "カセットテープと夜ドライブの棚",
+        "ko": "카세트와 밤 드라이브 플레이리스트",
+        "zh-Hans": "霓虹磁带、监听耳机与夜驶歌单",
+        "zh-Hant": "霓虹磁帶、監聽耳機與夜駛歌單"
+      },
+      "name": "Synthwave Cassette",
+      "packID": "shelf",
+      "skinID": "cyberGradient",
+      "subtitle": "Chrome cassettes, neon headphones & night-drive playlist",
+      "tags": [
+        "music",
+        "synthwave",
+        "cyber"
+      ]
+    },
+    {
+      "baseSkin": "cyberGradient",
+      "cover": [
+        {
+          "baseWidth": 0.42,
+          "content": {
+            "photo": {
+              "_0": {
+                "aspectRatio": 0.92,
+                "assetName": "sample.polaroid",
+                "frame": "polaroid"
+              }
+            }
+          },
+          "id": "F2175B0B-E00F-5606-B2F5-9D786B96E9EC",
+          "transform": {
+            "center": {
+              "x": 0.34,
+              "y": 0.49
+            },
+            "rotation": -0.06,
+            "scale": 0.98
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "retro.crown"
+              }
+            }
+          },
+          "id": "2C5C6FEB-FA8F-5CF9-966C-711C6D98A20A",
+          "transform": {
+            "center": {
+              "x": 0.72,
+              "y": 0.44
+            },
+            "rotation": 0.08,
+            "scale": 0.94
+          }
+        },
+        {
+          "baseWidth": 0.38,
+          "content": {
+            "note": {
+              "_0": {
+                "fastener": "tape",
+                "paper": "grid",
+                "strokes": [],
+                "text": "TOUR DATES\nTokyo · Seoul\nEncore at 8pm",
+                "todos": [
+                  {
+                    "id": "73A79926-2AB3-50C3-9A56-78E7BF2E2AE6",
+                    "isCompleted": true,
+                    "text": "Pack lightstick"
+                  },
+                  {
+                    "id": "80DCFCE6-4613-59C4-B92E-4BD77929C2E2",
+                    "isCompleted": false,
+                    "text": "Charge camera"
+                  }
+                ]
+              }
+            }
+          },
+          "id": "34A19761-5DEF-5C5E-A020-0754346F2D98",
+          "transform": {
+            "center": {
+              "x": 0.69,
+              "y": 0.7
+            },
+            "rotation": 0.04,
+            "scale": 0.9
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "retro.star"
+              }
+            }
+          },
+          "id": "1736237A-A2DE-5D0C-B3A4-C024040B6A9C",
+          "transform": {
+            "center": {
+              "x": 0.27,
+              "y": 0.79
+            },
+            "rotation": -0.07,
+            "scale": 0.88
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "couple.heart"
+              }
+            }
+          },
+          "id": "B2AA94B6-B678-5B04-8A24-02684395A462",
+          "transform": {
+            "center": {
+              "x": 0.47,
+              "y": 0.83
+            },
+            "rotation": 0.11,
+            "scale": 0.78
+          }
+        }
+      ],
+      "id": "shelf.cyberGradient.holoIdolLocker",
+      "inside": {
+        "decorItems": [
+          {
+            "baseWidth": 0.42,
+            "content": {
+              "photo": {
+                "_0": {
+                  "aspectRatio": 0.92,
+                  "assetName": "sample.polaroid",
+                  "frame": "polaroid"
+                }
+              }
+            },
+            "id": "BF66C3BD-F475-5A58-9A85-C862BFA6364E",
+            "transform": {
+              "center": {
+                "x": 0.25,
+                "y": 0.66
+              },
+              "rotation": -0.04,
+              "scale": 0.78
+            }
+          },
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "retro.star"
+                }
+              }
+            },
+            "id": "3F98C3D9-DA3A-58E7-AEE7-656BA5CCC203",
+            "transform": {
+              "center": {
+                "x": 0.77,
+                "y": 0.37
+              },
+              "rotation": 0.05,
+              "scale": 0.76
+            }
+          }
+        ],
+        "homeDimming": 0.16,
+        "iconGridMode": "standard",
+        "shelfDensity": "appGrid",
+        "shelfYOffset": 0.0
+      },
+      "isDefault": false,
+      "localizedNames": {
+        "en": "Holo Pop Locker",
+        "ja": "ホロポップロッカー",
+        "ko": "홀로 팝 락커",
+        "zh-Hans": "全息星光痛柜",
+        "zh-Hant": "全息星光痛櫃"
+      },
+      "localizedSubtitles": {
+        "en": "Polaroid photocard, crown badge & holographic sparkle",
+        "ja": "チェキと王冠バッジの推しロッカー",
+        "ko": "포토카드와 홀로그램 락커",
+        "zh-Hans": "拍立得小卡、星光皇冠与全息电光渐变",
+        "zh-Hant": "拍立得小卡、星光皇冠與全息電光漸層"
+      },
+      "name": "Holo Pop Locker",
+      "packID": "shelf",
+      "skinID": "cyberGradient",
+      "subtitle": "Polaroid photocard, crown badge & holographic sparkle",
+      "tags": [
+        "photocard",
+        "idol",
+        "neon"
+      ]
+    },
+    {
+      "baseSkin": "cyberGradient",
+      "cover": [
+        {
+          "baseWidth": 0.34,
+          "content": {
+            "calendar": {
+              "_0": {
+                "style": "obsidianDark"
+              }
+            }
+          },
+          "id": "B443BB33-9B9C-5AE4-8F43-A6543A48229C",
+          "transform": {
+            "center": {
+              "x": 0.71,
+              "y": 0.42
+            },
+            "rotation": 0.04,
+            "scale": 0.92
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "desk.keycap"
+              }
+            }
+          },
+          "id": "10E34BF3-74A3-550C-9BCE-254754D8D5C4",
+          "transform": {
+            "center": {
+              "x": 0.29,
+              "y": 0.46
+            },
+            "rotation": -0.07,
+            "scale": 0.98
+          }
+        },
+        {
+          "baseWidth": 0.38,
+          "content": {
+            "note": {
+              "_0": {
+                "fastener": "tape",
+                "paper": "receipt",
+                "strokes": [],
+                "text": "BUILD 27.2\nTests: 100% PASS\nLint: 0 issues",
+                "todos": [
+                  {
+                    "id": "522FD4C7-2B94-584B-8E8E-FEDF7EEE09C0",
+                    "isCompleted": true,
+                    "text": "Swift 6 strict"
+                  },
+                  {
+                    "id": "E5A5549B-8F4F-5D35-BC65-C2AC2E575921",
+                    "isCompleted": false,
+                    "text": "Ship release"
+                  }
+                ]
+              }
+            }
+          },
+          "id": "4A7AEE19-2AB0-568B-BAD7-088AF828AB73",
+          "transform": {
+            "center": {
+              "x": 0.34,
+              "y": 0.72
+            },
+            "rotation": -0.04,
+            "scale": 0.94
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "desk.floppy"
+              }
+            }
+          },
+          "id": "730A504B-AFC9-552B-9A79-929FFE943051",
+          "transform": {
+            "center": {
+              "x": 0.74,
+              "y": 0.68
+            },
+            "rotation": 0.07,
+            "scale": 0.9
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "desk.coffee"
+              }
+            }
+          },
+          "id": "81CB430C-1F9E-59A1-AA0C-F105B4EBB1D7",
+          "transform": {
+            "center": {
+              "x": 0.66,
+              "y": 0.83
+            },
+            "rotation": -0.06,
+            "scale": 0.82
+          }
+        }
+      ],
+      "id": "shelf.cyberGradient.cyberDevTerminal",
+      "inside": {
+        "decorItems": [
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "desk.keycap"
+                }
+              }
+            },
+            "id": "E3B90A35-F579-57AB-9B6F-9B1B868AA67C",
+            "transform": {
+              "center": {
+                "x": 0.76,
+                "y": 0.37
+              },
+              "rotation": 0.05,
+              "scale": 0.78
+            }
+          },
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "desk.floppy"
+                }
+              }
+            },
+            "id": "C51F29EC-6288-5989-B5D5-EE5D2E7A6E19",
+            "transform": {
+              "center": {
+                "x": 0.24,
+                "y": 0.68
+              },
+              "rotation": -0.04,
+              "scale": 0.76
+            }
+          }
+        ],
+        "homeDimming": 0.16,
+        "iconGridMode": "standard",
+        "shelfDensity": "appGrid",
+        "shelfYOffset": 0.0
+      },
+      "isDefault": false,
+      "localizedNames": {
+        "en": "Cyber Terminal",
+        "ja": "サイバー端末",
+        "ko": "사이버 터미널",
+        "zh-Hans": "赛博极客终端",
+        "zh-Hant": "賽博極客終端"
+      },
+      "localizedSubtitles": {
+        "en": "Floppy artifacts, custom keycaps & late-night sprint log",
+        "ja": "フロッピーとキーキャップの開発棚",
+        "ko": "플로피와 키캡 개발자 셋업",
+        "zh-Hans": "复古软盘、客制键帽与深夜代码日志",
+        "zh-Hant": "復古軟碟、客製鍵帽與深夜程式碼日誌"
+      },
+      "name": "Cyber Terminal",
+      "packID": "shelf",
+      "skinID": "cyberGradient",
+      "subtitle": "Floppy artifacts, custom keycaps & late-night sprint log",
+      "tags": [
+        "dev",
+        "tech",
+        "cyber"
+      ]
+    }
+  ],
+  "releaseTier": "V1.0",
+  "schemaVersion": 1,
+  "skins": [
+    {
+      "baseSkinID": "creamWhite",
+      "coverAssetName": "backdrop_creamWhite_cover",
+      "id": "creamWhite",
+      "insideAssetName": "backdrop_creamWhite_inside",
+      "isPro": false,
+      "localizedNames": {
+        "en": "Cream White",
+        "ja": "クリームホワイト",
+        "ko": "크림 화이트",
+        "zh-Hans": "奶油复古白",
+        "zh-Hant": "奶油復古白"
+      },
+      "name": "Cream White",
+      "palette": {
+        "doorAccentHex": "#FFFBF2",
+        "doorBaseHex": "#F5EFE2",
+        "doorOpacity": 1.0,
+        "interiorAccentHex": "#FFF7E6",
+        "interiorBaseHex": "#F5EEE1",
+        "ledGlowHex": "#FFE8BC",
+        "materialKind": "matte",
+        "shelfHex": "#E7DAC4"
+      }
+    },
+    {
+      "baseSkinID": "walnut",
+      "coverAssetName": "backdrop_walnut_cover",
+      "id": "walnut",
+      "insideAssetName": "backdrop_walnut_inside",
+      "isPro": false,
+      "localizedNames": {
+        "en": "Warm Walnut",
+        "ja": "ウォルナット",
+        "ko": "월넛 우드",
+        "zh-Hans": "胡桃木纹",
+        "zh-Hant": "胡桃木紋"
+      },
+      "name": "Warm Walnut",
+      "palette": {
+        "doorAccentHex": "#3E2615",
+        "doorBaseHex": "#7A5236",
+        "doorOpacity": 1.0,
+        "interiorAccentHex": "#FFEBC8",
+        "interiorBaseHex": "#E8D8C0",
+        "ledGlowHex": "#FFD48A",
+        "materialKind": "wood",
+        "shelfHex": "#7D5132"
+      }
+    },
+    {
+      "baseSkinID": "matteBlack",
+      "coverAssetName": "backdrop_matteBlack_cover",
+      "id": "matteBlack",
+      "insideAssetName": "backdrop_matteBlack_inside",
+      "isPro": true,
+      "localizedNames": {
+        "en": "Matte Black",
+        "ja": "マットブラック",
+        "ko": "매트 블랙",
+        "zh-Hans": "磨砂黑漆",
+        "zh-Hant": "霧面黑漆"
+      },
+      "name": "Matte Black",
+      "palette": {
+        "doorAccentHex": "#42444A",
+        "doorBaseHex": "#202124",
+        "doorOpacity": 1.0,
+        "interiorAccentHex": "#5C4B36",
+        "interiorBaseHex": "#222327",
+        "ledGlowHex": "#FFCE85",
+        "materialKind": "matte",
+        "shelfHex": "#3C3E44"
+      }
+    },
+    {
+      "baseSkinID": "gold24k",
+      "coverAssetName": null,
+      "id": "gold24k",
+      "insideAssetName": "backdrop_gold24k_inside",
+      "isPro": true,
+      "localizedNames": {
+        "en": "24K Gold",
+        "ja": "24K ゴールド",
+        "ko": "24K 골드",
+        "zh-Hans": "24K 纯金",
+        "zh-Hant": "24K 純金"
+      },
+      "name": "24K Gold",
+      "palette": {
+        "doorAccentHex": "#FFF2C6",
+        "doorBaseHex": "#C89D42",
+        "doorOpacity": 1.0,
+        "interiorAccentHex": "#523B24",
+        "interiorBaseHex": "#261B13",
+        "ledGlowHex": "#FFDA7A",
+        "materialKind": "brushedMetal",
+        "shelfHex": "#CCA149"
+      }
+    },
+    {
+      "baseSkinID": "acrylic",
+      "coverAssetName": "backdrop_acrylic_cover",
+      "id": "acrylic",
+      "insideAssetName": "backdrop_acrylic_inside",
+      "isPro": true,
+      "localizedNames": {
+        "en": "Frosted Acrylic",
+        "ja": "フロストアクリル",
+        "ko": "프로스트 아크릴",
+        "zh-Hans": "透明亚克力",
+        "zh-Hant": "透明壓克力"
+      },
+      "name": "Frosted Acrylic",
+      "palette": {
+        "doorAccentHex": "#FFFFFF",
+        "doorBaseHex": "#DCEEF9",
+        "doorOpacity": 0.72,
+        "interiorAccentHex": "#FFFFFF",
+        "interiorBaseHex": "#D2E8F7",
+        "ledGlowHex": "#A8E0FF",
+        "materialKind": "acrylic",
+        "shelfHex": "#EAF6FF"
+      }
+    },
+    {
+      "baseSkinID": "cyberGradient",
+      "coverAssetName": "backdrop_cyberGradient_cover",
+      "id": "cyberGradient",
+      "insideAssetName": "backdrop_cyberGradient_inside",
+      "isPro": true,
+      "localizedNames": {
+        "en": "Cyber Gradient",
+        "ja": "サイバーグラデ",
+        "ko": "사이버 그라데이션",
+        "zh-Hans": "赛博渐变",
+        "zh-Hant": "賽博漸層"
+      },
+      "name": "Cyber Gradient",
+      "palette": {
+        "doorAccentHex": "#FF3CAC",
+        "doorBaseHex": "#4A1F86",
+        "doorOpacity": 1.0,
+        "interiorAccentHex": "#2BD2FF",
+        "interiorBaseHex": "#150D33",
+        "ledGlowHex": "#2BD2FF",
+        "materialKind": "cyber",
+        "shelfHex": "#2A1B57"
+      }
+    }
+  ],
+  "stickerTags": [
+    "couple",
+    "pets",
+    "desk",
+    "retro",
+    "shelf",
+    "cabinet"
+  ],
+  "supportedFrames": [
+    "polaroid",
+    "film",
+    "tornPaper",
+    "plain"
+  ],
+  "tagline": "Flagship dual-layer cabinet with 6 high-contrast skins and 24 curated presets.",
+  "version": "1.0.0"
+}

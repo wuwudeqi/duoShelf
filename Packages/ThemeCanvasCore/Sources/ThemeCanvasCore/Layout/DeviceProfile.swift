@@ -1,3 +1,4 @@
+import CoreGraphics
 import Foundation
 
 /// Where the iOS home screen places icon rows, normalized to screen height.
@@ -136,4 +137,52 @@ extension DeviceProfile {
     }()
 
     public static let all: [DeviceProfile] = [.iPhone15ProMax, .iPhoneDuo, .iPhoneStandard, .iPhoneMax]
+
+    /// Detects the best matching `DeviceProfile` from physical screen pixel dimensions
+    /// in either portrait or landscape orientation.
+    public static func detect(screenSizeInPixels size: CGSize) -> DeviceProfile {
+        guard size.width.isFinite, size.height.isFinite, size.width > 0, size.height > 0 else {
+            return .iPhone15ProMax
+        }
+
+        let shortSide = Double(min(size.width, size.height))
+        let longSide = Double(max(size.width, size.height))
+
+        // 1. Exact (or within 4px rounding tolerance) match on any known screen.
+        for profile in all {
+            for screen in [profile.coverScreen, profile.insideScreen] {
+                let sShort = Double(min(screen.pixelWidth, screen.pixelHeight))
+                let sLong = Double(max(screen.pixelWidth, screen.pixelHeight))
+                if abs(shortSide - sShort) <= 4, abs(longSide - sLong) <= 4 {
+                    return profile
+                }
+            }
+        }
+
+        // 2. Foldables have a markedly wider short/long ratio (~0.68-0.71) than slab phones (~0.46).
+        let shortToLong = shortSide / longSide
+        if shortToLong >= 0.58 {
+            return .iPhoneDuo
+        }
+
+        // 3. Nearest slab profile by physical pixel distance.
+        let slabProfiles = all.filter { !$0.isFoldable }
+        return slabProfiles.min { lhs, rhs in
+            pixelDistance(shortSide: shortSide, longSide: longSide, to: lhs.coverScreen)
+                < pixelDistance(shortSide: shortSide, longSide: longSide, to: rhs.coverScreen)
+        } ?? .iPhone15ProMax
+    }
+
+    /// True when `screenSizeInPixels` represents an unfolded iPhone Duo inner canvas.
+    public static func isUnfoldedDuo(screenSizeInPixels size: CGSize) -> Bool {
+        guard detect(screenSizeInPixels: size) == .iPhoneDuo else { return false }
+        let longSide = Double(max(size.width, size.height))
+        return longSide >= 2_400
+    }
+
+    private static func pixelDistance(shortSide: Double, longSide: Double, to screen: ScreenSpec) -> Double {
+        let sShort = Double(min(screen.pixelWidth, screen.pixelHeight))
+        let sLong = Double(max(screen.pixelWidth, screen.pixelHeight))
+        return hypot(shortSide - sShort, longSide - sLong)
+    }
 }

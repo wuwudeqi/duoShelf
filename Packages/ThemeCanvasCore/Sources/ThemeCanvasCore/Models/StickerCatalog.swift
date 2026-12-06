@@ -1,7 +1,7 @@
 import Foundation
 import SwiftUI
 
-public enum StickerCollection: String, CaseIterable, Sendable {
+public enum StickerCollection: String, Codable, CaseIterable, Sendable {
     case couple
     case pets
     case desk

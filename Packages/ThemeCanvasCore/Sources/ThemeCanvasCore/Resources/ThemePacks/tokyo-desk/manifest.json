@@ -1,0 +1,723 @@
+{
+  "defaultSkinID": "shimokitazawaCrate",
+  "featuredStickerIDs": [
+    "desk.vinyl",
+    "retro.cassette",
+    "desk.camera",
+    "desk.headphones",
+    "desk.coffee",
+    "desk.lamp",
+    "retro.tape",
+    "retro.music"
+  ],
+  "id": "tokyo-desk",
+  "isPro": true,
+  "localizedNames": {
+    "en": "Tokyo Desk & Vinyl",
+    "ja": "東京デスク＆レコード",
+    "ko": "도쿄 데스크 & 바이닐",
+    "zh-Hans": "东京文具与黑胶",
+    "zh-Hant": "東京文具與黑膠"
+  },
+  "localizedTaglines": {
+    "en": "V1.2 theme pack: Shimokitazawa vinyl crates, Ginza stationery & Shibuya lo-fi nights.",
+    "ja": "V1.2テーマパック：下北沢レコード箱、銀座文具、渋谷ローファイ。",
+    "ko": "V1.2 테마팩: 시모키타자와 바이닐, 긴자 문구, 시부야 로파이.",
+    "zh-Hans": "V1.2 扩展主题包：下北泽黑胶木箱、银座文具手账与涩谷深夜 Lo-Fi。",
+    "zh-Hant": "V1.2 擴充主題包：下北澤黑膠木箱、銀座文具手帳與澀谷深夜 Lo-Fi。"
+  },
+  "name": "Tokyo Desk & Vinyl",
+  "presets": [
+    {
+      "baseSkin": "walnut",
+      "cover": [
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "desk.vinyl"
+              }
+            }
+          },
+          "id": "E8D4B26E-9099-5441-AA3D-A0DDA1D28FA5",
+          "transform": {
+            "center": {
+              "x": 0.31,
+              "y": 0.47
+            },
+            "rotation": -0.06,
+            "scale": 1.04
+          }
+        },
+        {
+          "baseWidth": 0.32,
+          "content": {
+            "cdDisc": {
+              "_0": {
+                "label": "CITY POP '82",
+                "style": "sunsetChrome"
+              }
+            }
+          },
+          "id": "52AD8CE9-2DF1-510C-AF2D-E018C694CA49",
+          "transform": {
+            "center": {
+              "x": 0.72,
+              "y": 0.45
+            },
+            "rotation": 0.05,
+            "scale": 0.94
+          }
+        },
+        {
+          "baseWidth": 0.38,
+          "content": {
+            "note": {
+              "_0": {
+                "fastener": "tape",
+                "paper": "receipt",
+                "strokes": [],
+                "text": "DISK UNION\n• Tatsuro LP\n• Blank TDK 90",
+                "todos": [
+                  {
+                    "id": "BB059DFD-2583-509C-81D2-E4C4B219D755",
+                    "isCompleted": true,
+                    "text": "Clean stylus"
+                  },
+                  {
+                    "id": "03F10B53-2067-56AE-9E85-4271453ED82B",
+                    "isCompleted": false,
+                    "text": "Dig 7-inch bin"
+                  }
+                ]
+              }
+            }
+          },
+          "id": "1E1D50F0-E690-5E13-8CFE-616B4D2C7329",
+          "transform": {
+            "center": {
+              "x": 0.34,
+              "y": 0.73
+            },
+            "rotation": -0.04,
+            "scale": 0.94
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "retro.cassette"
+              }
+            }
+          },
+          "id": "E1C21FB6-B57B-52B5-A1D9-B2170DF21917",
+          "transform": {
+            "center": {
+              "x": 0.74,
+              "y": 0.69
+            },
+            "rotation": 0.08,
+            "scale": 0.92
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "desk.coffee"
+              }
+            }
+          },
+          "id": "F878C314-119A-5BCD-8150-6C8129E6B8EB",
+          "transform": {
+            "center": {
+              "x": 0.66,
+              "y": 0.83
+            },
+            "rotation": -0.06,
+            "scale": 0.8
+          }
+        }
+      ],
+      "id": "tokyo-desk.shimokitazawaCrate.shimokitazawaVinyl",
+      "inside": {
+        "decorItems": [
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "desk.vinyl"
+                }
+              }
+            },
+            "id": "F4D78ABD-0FA5-5B62-B30D-C890CD2550BE",
+            "transform": {
+              "center": {
+                "x": 0.24,
+                "y": 0.37
+              },
+              "rotation": -0.05,
+              "scale": 0.8
+            }
+          },
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "desk.headphones"
+                }
+              }
+            },
+            "id": "942A7D1F-4DD3-589A-BDDB-ED1F47A48528",
+            "transform": {
+              "center": {
+                "x": 0.77,
+                "y": 0.37
+              },
+              "rotation": 0.06,
+              "scale": 0.78
+            }
+          },
+          {
+            "baseWidth": 0.38,
+            "content": {
+              "note": {
+                "_0": {
+                  "fastener": "tape",
+                  "paper": "kraft",
+                  "strokes": [],
+                  "text": "CRATE NOTES\n33 RPM · Warm tube",
+                  "todos": [
+                    {
+                      "id": "59AD364F-E45E-5934-8B8C-8EFCA1EB4386",
+                      "isCompleted": false,
+                      "text": "Archive sleeve"
+                    }
+                  ]
+                }
+              }
+            },
+            "id": "FE87400A-7E28-5D70-9481-83B88E38D9DF",
+            "transform": {
+              "center": {
+                "x": 0.74,
+                "y": 0.68
+              },
+              "rotation": 0.03,
+              "scale": 0.74
+            }
+          }
+        ],
+        "homeDimming": 0.13,
+        "iconGridMode": "standard",
+        "shelfDensity": "appGrid",
+        "shelfYOffset": 0.0
+      },
+      "isDefault": true,
+      "localizedNames": {
+        "en": "Shimokitazawa Crate",
+        "ja": "下北沢バイナル棚",
+        "ko": "시모키타자와 레코드",
+        "zh-Hans": "下北泽淘碟箱",
+        "zh-Hant": "下北澤淘碟箱"
+      },
+      "localizedSubtitles": {
+        "en": "Rare 70s city-pop pressings, cassette dubs & warm crate wood",
+        "ja": "70年代シティポップ盤と木製レコード箱",
+        "ko": "시티팝 바이닐과 따뜻한 나무 크레이트",
+        "zh-Hans": "70 年代 City-Pop 黑胶、翻录磁带与温润唱片箱",
+        "zh-Hant": "70 年代 City-Pop 黑膠、翻錄磁帶與溫潤唱片箱"
+      },
+      "name": "Shimokitazawa Crate",
+      "packID": "tokyo-desk",
+      "skinID": "shimokitazawaCrate",
+      "subtitle": "Rare 70s city-pop pressings, cassette dubs & warm crate wood",
+      "tags": [
+        "vinyl",
+        "tokyo",
+        "analog",
+        "music"
+      ]
+    },
+    {
+      "baseSkin": "creamWhite",
+      "cover": [
+        {
+          "baseWidth": 0.34,
+          "content": {
+            "calendar": {
+              "_0": {
+                "style": "vintageCream"
+              }
+            }
+          },
+          "id": "D785BF9E-FF23-5FC4-86FE-8182735A0581",
+          "transform": {
+            "center": {
+              "x": 0.29,
+              "y": 0.42
+            },
+            "rotation": -0.03,
+            "scale": 0.94
+          }
+        },
+        {
+          "baseWidth": 0.42,
+          "content": {
+            "photo": {
+              "_0": {
+                "aspectRatio": 0.92,
+                "assetName": "sample.polaroid",
+                "frame": "film"
+              }
+            }
+          },
+          "id": "17CDD6DF-F0D5-5985-8D1B-A8C8999555E9",
+          "transform": {
+            "center": {
+              "x": 0.7,
+              "y": 0.49
+            },
+            "rotation": 0.04,
+            "scale": 0.92
+          }
+        },
+        {
+          "baseWidth": 0.38,
+          "content": {
+            "note": {
+              "_0": {
+                "fastener": "tape",
+                "paper": "grid",
+                "strokes": [],
+                "text": "ITOYA HAUL\n• B6 cream notebook\n• Washi roll",
+                "todos": [
+                  {
+                    "id": "9B9B30A1-895E-564A-B7C2-86D0F085E4EA",
+                    "isCompleted": true,
+                    "text": "Refill blue-black ink"
+                  },
+                  {
+                    "id": "07514693-CDEE-5B2A-B528-00E6EA57C6AA",
+                    "isCompleted": false,
+                    "text": "Stamp travel journal"
+                  }
+                ]
+              }
+            }
+          },
+          "id": "2959F01C-D617-52F7-8014-11F0BFB94BD4",
+          "transform": {
+            "center": {
+              "x": 0.33,
+              "y": 0.71
+            },
+            "rotation": -0.04,
+            "scale": 0.94
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "desk.camera"
+              }
+            }
+          },
+          "id": "C17A2146-B4CB-50DD-AA5B-78DD8CE12B74",
+          "transform": {
+            "center": {
+              "x": 0.74,
+              "y": 0.75
+            },
+            "rotation": 0.07,
+            "scale": 0.9
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "retro.tape"
+              }
+            }
+          },
+          "id": "5C99BEF7-7860-5B27-8635-8878399B3296",
+          "transform": {
+            "center": {
+              "x": 0.52,
+              "y": 0.84
+            },
+            "rotation": -0.05,
+            "scale": 0.78
+          }
+        }
+      ],
+      "id": "tokyo-desk.ginzaStationery.ginzaStationery",
+      "inside": {
+        "decorItems": [
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "desk.lamp"
+                }
+              }
+            },
+            "id": "2269CDC2-6184-5F14-812C-A5A16B18F41F",
+            "transform": {
+              "center": {
+                "x": 0.24,
+                "y": 0.37
+              },
+              "rotation": -0.04,
+              "scale": 0.78
+            }
+          },
+          {
+            "baseWidth": 0.42,
+            "content": {
+              "photo": {
+                "_0": {
+                  "aspectRatio": 0.92,
+                  "assetName": "sample.polaroid",
+                  "frame": "tornPaper"
+                }
+              }
+            },
+            "id": "3077D8EF-93E0-5432-9F28-D59908229665",
+            "transform": {
+              "center": {
+                "x": 0.75,
+                "y": 0.66
+              },
+              "rotation": 0.04,
+              "scale": 0.78
+            }
+          }
+        ],
+        "homeDimming": 0.09,
+        "iconGridMode": "standard",
+        "shelfDensity": "appGrid",
+        "shelfYOffset": 0.0
+      },
+      "isDefault": false,
+      "localizedNames": {
+        "en": "Ginza Stationery Desk",
+        "ja": "銀座文具デスク",
+        "ko": "긴자 스테이셔너리",
+        "zh-Hans": "银座文具手账桌",
+        "zh-Hant": "銀座文具手帳桌"
+      },
+      "localizedSubtitles": {
+        "en": "Fountain-pen grid notes, film snapshots & brass desk lamp",
+        "ja": "万年筆の方眼ノートと銀座スナップ",
+        "ko": "만년필 모눈 노트와 필름 스냅",
+        "zh-Hans": "方格手账纸、胶片街拍与黄铜桌灯",
+        "zh-Hant": "方格手帳紙、膠片街拍與黃銅桌燈"
+      },
+      "name": "Ginza Stationery Desk",
+      "packID": "tokyo-desk",
+      "skinID": "ginzaStationery",
+      "subtitle": "Fountain-pen grid notes, film snapshots & brass desk lamp",
+      "tags": [
+        "stationery",
+        "tokyo",
+        "paper",
+        "minimal"
+      ]
+    },
+    {
+      "baseSkin": "matteBlack",
+      "cover": [
+        {
+          "baseWidth": 0.32,
+          "content": {
+            "cdDisc": {
+              "_0": {
+                "label": "SHIBUYA 01:30",
+                "style": "cyberNeon"
+              }
+            }
+          },
+          "id": "252C51DF-120B-574E-B6D0-E50FACDE9F3C",
+          "transform": {
+            "center": {
+              "x": 0.33,
+              "y": 0.46
+            },
+            "rotation": -0.05,
+            "scale": 0.96
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "desk.headphones"
+              }
+            }
+          },
+          "id": "3C225084-74D9-5881-ADDA-139CAAB69DBD",
+          "transform": {
+            "center": {
+              "x": 0.73,
+              "y": 0.46
+            },
+            "rotation": 0.07,
+            "scale": 0.96
+          }
+        },
+        {
+          "baseWidth": 0.38,
+          "content": {
+            "note": {
+              "_0": {
+                "fastener": "magnet",
+                "paper": "receipt",
+                "strokes": [],
+                "text": "BEAT TAPE 04\n88 BPM · Vinyl crackle",
+                "todos": [
+                  {
+                    "id": "6685074C-5B1F-5ECB-BE40-06FC01DC1D17",
+                    "isCompleted": true,
+                    "text": "Chop Rhodes loop"
+                  },
+                  {
+                    "id": "234EFA4A-58ED-5DC6-B010-5360F7134419",
+                    "isCompleted": false,
+                    "text": "Export StandBy mix"
+                  }
+                ]
+              }
+            }
+          },
+          "id": "57E371EF-82E5-543C-805A-E7A4D5049BFF",
+          "transform": {
+            "center": {
+              "x": 0.68,
+              "y": 0.71
+            },
+            "rotation": 0.04,
+            "scale": 0.92
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "retro.cassette"
+              }
+            }
+          },
+          "id": "265B47C4-AC51-502B-ABA1-4BAD42EBE039",
+          "transform": {
+            "center": {
+              "x": 0.29,
+              "y": 0.77
+            },
+            "rotation": -0.07,
+            "scale": 0.92
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "retro.music"
+              }
+            }
+          },
+          "id": "81DB6D04-5B94-5D76-AF7F-228F3FEEB288",
+          "transform": {
+            "center": {
+              "x": 0.48,
+              "y": 0.84
+            },
+            "rotation": 0.09,
+            "scale": 0.76
+          }
+        }
+      ],
+      "id": "tokyo-desk.shibuyaLoFi.shibuyaMidnight",
+      "inside": {
+        "decorItems": [
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "retro.cassette"
+                }
+              }
+            },
+            "id": "981BADE6-4115-5141-8A73-C60E2BE8CE1D",
+            "transform": {
+              "center": {
+                "x": 0.24,
+                "y": 0.38
+              },
+              "rotation": -0.05,
+              "scale": 0.78
+            }
+          },
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "desk.camera"
+                }
+              }
+            },
+            "id": "28CB8A1A-0E74-5AE2-84A4-FB45B08D4A25",
+            "transform": {
+              "center": {
+                "x": 0.77,
+                "y": 0.67
+              },
+              "rotation": 0.05,
+              "scale": 0.78
+            }
+          }
+        ],
+        "homeDimming": 0.17,
+        "iconGridMode": "standard",
+        "shelfDensity": "showcase",
+        "shelfYOffset": 0.0
+      },
+      "isDefault": false,
+      "localizedNames": {
+        "en": "Shibuya Lo-Fi Midnight",
+        "ja": "渋谷ミッドナイト",
+        "ko": "시부야 로파이 미드나잇",
+        "zh-Hans": "涩谷深夜监听桌",
+        "zh-Hant": "澀谷深夜監聽桌"
+      },
+      "localizedSubtitles": {
+        "en": "Late-night beats, glowing cassette & rain-soaked film shots",
+        "ja": "雨の渋谷と深夜ローファイ制作棚",
+        "ko": "비 오는 시부야와 로파이 작업실",
+        "zh-Hans": "深夜 Lo-Fi 节拍、霓虹磁带与雨夜胶片",
+        "zh-Hant": "深夜 Lo-Fi 節拍、霓虹磁帶與雨夜膠片"
+      },
+      "name": "Shibuya Lo-Fi Midnight",
+      "packID": "tokyo-desk",
+      "skinID": "shibuyaLoFi",
+      "subtitle": "Late-night beats, glowing cassette & rain-soaked film shots",
+      "tags": [
+        "lofi",
+        "tokyo",
+        "night",
+        "music"
+      ]
+    }
+  ],
+  "releaseTier": "V1.2",
+  "schemaVersion": 1,
+  "skins": [
+    {
+      "baseSkinID": "walnut",
+      "coverAssetName": "backdrop_walnut_cover",
+      "id": "shimokitazawaCrate",
+      "insideAssetName": "backdrop_walnut_inside",
+      "isPro": true,
+      "localizedNames": {
+        "en": "Shimokitazawa Crate",
+        "ja": "下北沢レコード箱",
+        "ko": "시모키타자와 바이닐",
+        "zh-Hans": "下北泽黑胶木箱",
+        "zh-Hant": "下北澤黑膠木箱"
+      },
+      "name": "Shimokitazawa Crate",
+      "palette": {
+        "doorAccentHex": "#D9A464",
+        "doorBaseHex": "#5E3E29",
+        "doorOpacity": 1.0,
+        "interiorAccentHex": "#FFE6BD",
+        "interiorBaseHex": "#2D1B10",
+        "ledGlowHex": "#FFC773",
+        "materialKind": "wood",
+        "shelfHex": "#6B452B"
+      }
+    },
+    {
+      "baseSkinID": "creamWhite",
+      "coverAssetName": "backdrop_creamWhite_cover",
+      "id": "ginzaStationery",
+      "insideAssetName": "backdrop_creamWhite_inside",
+      "isPro": true,
+      "localizedNames": {
+        "en": "Ginza Stationery",
+        "ja": "銀座ステーショナリー",
+        "ko": "긴자 문구 데스크",
+        "zh-Hans": "银座文具手账",
+        "zh-Hant": "銀座文具手帳"
+      },
+      "name": "Ginza Stationery",
+      "palette": {
+        "doorAccentHex": "#C44536",
+        "doorBaseHex": "#F4ECD8",
+        "doorOpacity": 1.0,
+        "interiorAccentHex": "#FFF9EB",
+        "interiorBaseHex": "#EFE5CE",
+        "ledGlowHex": "#FFE3B0",
+        "materialKind": "paper",
+        "shelfHex": "#DFD1B4"
+      }
+    },
+    {
+      "baseSkinID": "matteBlack",
+      "coverAssetName": "backdrop_matteBlack_cover",
+      "id": "shibuyaLoFi",
+      "insideAssetName": "backdrop_matteBlack_inside",
+      "isPro": true,
+      "localizedNames": {
+        "en": "Shibuya Lo-Fi Night",
+        "ja": "渋谷ローファイ夜",
+        "ko": "시부야 로파이 나잇",
+        "zh-Hans": "涩谷深夜 Lo-Fi",
+        "zh-Hant": "澀谷深夜 Lo-Fi"
+      },
+      "name": "Shibuya Lo-Fi Night",
+      "palette": {
+        "doorAccentHex": "#FF6B9D",
+        "doorBaseHex": "#1E2235",
+        "doorOpacity": 1.0,
+        "interiorAccentHex": "#7DD3FC",
+        "interiorBaseHex": "#141828",
+        "ledGlowHex": "#7DD3FC",
+        "materialKind": "lacquer",
+        "shelfHex": "#2C324B"
+      }
+    }
+  ],
+  "stickerTags": [
+    "vinyl",
+    "stationery",
+    "tokyo",
+    "lofi",
+    "cassette",
+    "analog"
+  ],
+  "supportedFrames": [
+    "polaroid",
+    "film",
+    "tornPaper",
+    "plain"
+  ],
+  "tagline": "V1.2 theme pack: Shimokitazawa vinyl crates, Ginza stationery & Shibuya lo-fi nights.",
+  "version": "1.2.0"
+}

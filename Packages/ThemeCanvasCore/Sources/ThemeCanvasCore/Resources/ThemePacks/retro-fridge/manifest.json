@@ -1,0 +1,734 @@
+{
+  "defaultSkinID": "mintEnamel",
+  "featuredStickerIDs": [
+    "couple.cherries",
+    "desk.coffee",
+    "pets.cat",
+    "retro.smiley",
+    "retro.rainbow",
+    "couple.letter",
+    "pets.fish",
+    "retro.star"
+  ],
+  "id": "retro-fridge",
+  "isPro": true,
+  "localizedNames": {
+    "en": "Retro Mint Fridge",
+    "ja": "レトロミント冷蔵庫",
+    "ko": "레트로 민트 냉장고",
+    "zh-Hans": "复古薄荷冰箱",
+    "zh-Hant": "復古薄荷冰箱"
+  },
+  "localizedTaglines": {
+    "en": "V1.1 theme pack: enamel fridge doors, magnetic pegboards & interactive todo notes.",
+    "ja": "V1.1テーマパック：琺瑯冷蔵庫ドアとマグネット有孔ボード。",
+    "ko": "V1.1 테마팩: 레트로 에나멜 냉장고 도어와 마그넷 페그보드.",
+    "zh-Hans": "V1.1 扩展主题包：复古薄荷珐琅冰箱门、磁吸洞洞板与交互待办便签。",
+    "zh-Hant": "V1.1 擴充主題包：復古薄荷琺瑯冰箱門、磁吸洞洞板與互動待辦便籤。"
+  },
+  "name": "Retro Mint Fridge",
+  "presets": [
+    {
+      "baseSkin": "creamWhite",
+      "cover": [
+        {
+          "baseWidth": 0.38,
+          "content": {
+            "note": {
+              "_0": {
+                "fastener": "magnet",
+                "paper": "stickyNote",
+                "strokes": [],
+                "text": "FRIDGE LIST\nKeep it fresh!",
+                "todos": [
+                  {
+                    "id": "01527519-D431-5714-9AE7-12E215BD4A4C",
+                    "isCompleted": true,
+                    "text": "Oat milk"
+                  },
+                  {
+                    "id": "BC78E527-6A05-589E-AEB8-B2BF0032810D",
+                    "isCompleted": false,
+                    "text": "Fresh strawberries"
+                  },
+                  {
+                    "id": "0369704C-6298-5D80-9E57-609EA6FB1DEA",
+                    "isCompleted": false,
+                    "text": "Sparkling water"
+                  }
+                ]
+              }
+            }
+          },
+          "id": "2ACC6FDE-7C6C-55F4-87D9-6F214EA2035C",
+          "transform": {
+            "center": {
+              "x": 0.33,
+              "y": 0.5
+            },
+            "rotation": -0.04,
+            "scale": 0.98
+          }
+        },
+        {
+          "baseWidth": 0.34,
+          "content": {
+            "calendar": {
+              "_0": {
+                "style": "classicWhite"
+              }
+            }
+          },
+          "id": "9B7DB49F-7379-5B3E-8FCD-3B51EA1F4AF5",
+          "transform": {
+            "center": {
+              "x": 0.72,
+              "y": 0.43
+            },
+            "rotation": 0.04,
+            "scale": 0.9
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "couple.cherries"
+              }
+            }
+          },
+          "id": "84C30E22-BF35-5F25-B0A3-29E3D5D3B974",
+          "transform": {
+            "center": {
+              "x": 0.74,
+              "y": 0.68
+            },
+            "rotation": 0.08,
+            "scale": 0.94
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "desk.coffee"
+              }
+            }
+          },
+          "id": "4C19C471-A51C-5DAA-BE5B-DC15FE85D3F4",
+          "transform": {
+            "center": {
+              "x": 0.3,
+              "y": 0.79
+            },
+            "rotation": -0.06,
+            "scale": 0.88
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "retro.smiley"
+              }
+            }
+          },
+          "id": "2537C4E5-C485-54F4-8AA3-66CEAD7D4CF3",
+          "transform": {
+            "center": {
+              "x": 0.56,
+              "y": 0.82
+            },
+            "rotation": 0.09,
+            "scale": 0.82
+          }
+        }
+      ],
+      "id": "retro-fridge.mintEnamel.mintFridgeDoor",
+      "inside": {
+        "decorItems": [
+          {
+            "baseWidth": 0.38,
+            "content": {
+              "note": {
+                "_0": {
+                  "fastener": "magnet",
+                  "paper": "receipt",
+                  "strokes": [],
+                  "text": "PANTRY CHECK\n• Matcha tin\n• Honey jar",
+                  "todos": [
+                    {
+                      "id": "0792ABA4-8A54-595A-A94F-1C782959F8C1",
+                      "isCompleted": true,
+                      "text": "Matcha tin"
+                    },
+                    {
+                      "id": "708B4FFB-020E-5EAC-BF8B-74666AE653A9",
+                      "isCompleted": false,
+                      "text": "Honey jar"
+                    }
+                  ]
+                }
+              }
+            },
+            "id": "36E1F021-363D-52F1-AB58-BF1ACE2CC134",
+            "transform": {
+              "center": {
+                "x": 0.26,
+                "y": 0.38
+              },
+              "rotation": -0.03,
+              "scale": 0.76
+            }
+          },
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "couple.cherries"
+                }
+              }
+            },
+            "id": "0E52831A-563E-55D8-8816-089BFDEDDB56",
+            "transform": {
+              "center": {
+                "x": 0.76,
+                "y": 0.37
+              },
+              "rotation": 0.05,
+              "scale": 0.76
+            }
+          },
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "pets.fish"
+                }
+              }
+            },
+            "id": "001E2C48-C4C6-5A59-B791-0D5B13D7CD1E",
+            "transform": {
+              "center": {
+                "x": 0.74,
+                "y": 0.68
+              },
+              "rotation": -0.04,
+              "scale": 0.74
+            }
+          }
+        ],
+        "homeDimming": 0.08,
+        "iconGridMode": "standard",
+        "shelfDensity": "appGrid",
+        "shelfYOffset": 0.0
+      },
+      "isDefault": true,
+      "localizedNames": {
+        "en": "Mint Fridge Door",
+        "ja": "ミント冷蔵庫ドア",
+        "ko": "민트 냉장고 도어",
+        "zh-Hans": "薄荷复古冰箱门",
+        "zh-Hant": "薄荷復古冰箱門"
+      },
+      "localizedSubtitles": {
+        "en": "Magnetic grocery list, cherry magnets & crisp glass shelves",
+        "ja": "マグネットメモとチェリー貼りのレトロ冷蔵庫",
+        "ko": "마그넷 장보기 메모와 체리 자석",
+        "zh-Hans": "磁吸购物清单、樱桃冰箱贴与清凉玻璃隔层",
+        "zh-Hant": "磁吸購物清單、櫻桃冰箱貼與清涼玻璃隔層"
+      },
+      "name": "Mint Fridge Door",
+      "packID": "retro-fridge",
+      "skinID": "mintEnamel",
+      "subtitle": "Magnetic grocery list, cherry magnets & crisp glass shelves",
+      "tags": [
+        "fridge",
+        "magnet",
+        "mint",
+        "todo"
+      ]
+    },
+    {
+      "baseSkin": "acrylic",
+      "cover": [
+        {
+          "baseWidth": 0.42,
+          "content": {
+            "photo": {
+              "_0": {
+                "aspectRatio": 0.92,
+                "assetName": "sample.polaroid",
+                "frame": "polaroid"
+              }
+            }
+          },
+          "id": "5153DF78-4AD3-5377-847A-198803B9F923",
+          "transform": {
+            "center": {
+              "x": 0.34,
+              "y": 0.48
+            },
+            "rotation": -0.05,
+            "scale": 0.96
+          }
+        },
+        {
+          "baseWidth": 0.38,
+          "content": {
+            "note": {
+              "_0": {
+                "fastener": "magnet",
+                "paper": "grid",
+                "strokes": [],
+                "text": "PEGBOARD TODAY",
+                "todos": [
+                  {
+                    "id": "E594F901-7C70-5B24-82BA-3DB7B352839A",
+                    "isCompleted": true,
+                    "text": "Water herbs"
+                  },
+                  {
+                    "id": "D5D29251-B919-5624-A6F6-717B37AAC4CB",
+                    "isCompleted": false,
+                    "text": "Pick up parcel"
+                  },
+                  {
+                    "id": "0884496E-F778-58E1-A61F-BACCCB12F889",
+                    "isCompleted": false,
+                    "text": "Call mom"
+                  }
+                ]
+              }
+            }
+          },
+          "id": "64CB1FF0-A5E4-590D-A2D9-82F1DC54B7A7",
+          "transform": {
+            "center": {
+              "x": 0.7,
+              "y": 0.56
+            },
+            "rotation": 0.04,
+            "scale": 0.92
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "retro.rainbow"
+              }
+            }
+          },
+          "id": "79C1429B-4E1A-5DB0-BF2F-6C18F30BFEA5",
+          "transform": {
+            "center": {
+              "x": 0.28,
+              "y": 0.78
+            },
+            "rotation": -0.07,
+            "scale": 0.9
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "pets.cat"
+              }
+            }
+          },
+          "id": "09C59BD3-A8C9-50EE-A8DA-27F176EC9465",
+          "transform": {
+            "center": {
+              "x": 0.55,
+              "y": 0.8
+            },
+            "rotation": 0.06,
+            "scale": 0.86
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "retro.star"
+              }
+            }
+          },
+          "id": "0E819711-2018-5D7E-91F6-B977D0776B2E",
+          "transform": {
+            "center": {
+              "x": 0.79,
+              "y": 0.8
+            },
+            "rotation": -0.09,
+            "scale": 0.78
+          }
+        }
+      ],
+      "id": "retro-fridge.butterPegboard.pegboardCafe",
+      "inside": {
+        "decorItems": [
+          {
+            "baseWidth": 0.42,
+            "content": {
+              "photo": {
+                "_0": {
+                  "aspectRatio": 0.92,
+                  "assetName": "sample.polaroid",
+                  "frame": "tornPaper"
+                }
+              }
+            },
+            "id": "788D69F2-F866-56FE-BFF7-DF92E7D16A81",
+            "transform": {
+              "center": {
+                "x": 0.74,
+                "y": 0.65
+              },
+              "rotation": 0.04,
+              "scale": 0.78
+            }
+          },
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "desk.succulent"
+                }
+              }
+            },
+            "id": "AE826DD7-FE8E-5D2D-8944-1A40BD1F1E7E",
+            "transform": {
+              "center": {
+                "x": 0.24,
+                "y": 0.37
+              },
+              "rotation": -0.04,
+              "scale": 0.76
+            }
+          }
+        ],
+        "homeDimming": 0.09,
+        "iconGridMode": "standard",
+        "shelfDensity": "showcase",
+        "shelfYOffset": 0.0
+      },
+      "isDefault": false,
+      "localizedNames": {
+        "en": "Magnetic Pegboard",
+        "ja": "マグネット有孔ボード",
+        "ko": "마그넷 페그보드",
+        "zh-Hans": "奶油磁吸洞洞板",
+        "zh-Hant": "奶油磁吸洞洞板"
+      },
+      "localizedSubtitles": {
+        "en": "Pinned polaroids, pastel rainbows & interactive daily todos",
+        "ja": "チェキと虹マグネットのペグボード",
+        "ko": "폴라로이드와 무지개 자석 보드",
+        "zh-Hans": "拍立得夹子、彩虹磁扣与桌面交互待办",
+        "zh-Hant": "拍立得夾子、彩虹磁扣與桌面互動待辦"
+      },
+      "name": "Magnetic Pegboard",
+      "packID": "retro-fridge",
+      "skinID": "butterPegboard",
+      "subtitle": "Pinned polaroids, pastel rainbows & interactive daily todos",
+      "tags": [
+        "pegboard",
+        "magnet",
+        "bright"
+      ]
+    },
+    {
+      "baseSkin": "walnut",
+      "cover": [
+        {
+          "baseWidth": 0.32,
+          "content": {
+            "cdDisc": {
+              "_0": {
+                "label": "DINER JUKE",
+                "style": "sunsetChrome"
+              }
+            }
+          },
+          "id": "ABB7F651-D192-5863-A454-087262841F09",
+          "transform": {
+            "center": {
+              "x": 0.32,
+              "y": 0.46
+            },
+            "rotation": -0.05,
+            "scale": 0.96
+          }
+        },
+        {
+          "baseWidth": 0.38,
+          "content": {
+            "note": {
+              "_0": {
+                "fastener": "magnet",
+                "paper": "receipt",
+                "strokes": [],
+                "text": "ORDER #42\n• Cherry pie\n• Vanilla shake",
+                "todos": [
+                  {
+                    "id": "1535D73E-BB3E-506A-A6B9-510F765FD20C",
+                    "isCompleted": true,
+                    "text": "Cherry pie"
+                  },
+                  {
+                    "id": "FABD72EE-02C9-52E1-B2AC-DA58587AB1C6",
+                    "isCompleted": false,
+                    "text": "Vanilla shake"
+                  }
+                ]
+              }
+            }
+          },
+          "id": "612B1E07-AA1C-54F9-90F3-E83B91AF7A78",
+          "transform": {
+            "center": {
+              "x": 0.7,
+              "y": 0.54
+            },
+            "rotation": 0.04,
+            "scale": 0.94
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "couple.cherries"
+              }
+            }
+          },
+          "id": "A3483FFD-C071-53DF-AB29-8759F2B7BDD9",
+          "transform": {
+            "center": {
+              "x": 0.28,
+              "y": 0.77
+            },
+            "rotation": -0.08,
+            "scale": 0.92
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "couple.letter"
+              }
+            }
+          },
+          "id": "92767A36-6C30-5333-AEFE-B76AEBE26D21",
+          "transform": {
+            "center": {
+              "x": 0.54,
+              "y": 0.81
+            },
+            "rotation": 0.07,
+            "scale": 0.82
+          }
+        },
+        {
+          "baseWidth": 0.18,
+          "content": {
+            "sticker": {
+              "_0": {
+                "stickerID": "retro.mushroom"
+              }
+            }
+          },
+          "id": "E2DB688B-BF2E-50F4-87B0-ADE5843192BD",
+          "transform": {
+            "center": {
+              "x": 0.78,
+              "y": 0.8
+            },
+            "rotation": -0.05,
+            "scale": 0.84
+          }
+        }
+      ],
+      "id": "retro-fridge.cherryEnamel.dinerKitchen",
+      "inside": {
+        "decorItems": [
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "desk.coffee"
+                }
+              }
+            },
+            "id": "6C330DE4-FF58-5517-9A42-77952C00C46A",
+            "transform": {
+              "center": {
+                "x": 0.25,
+                "y": 0.38
+              },
+              "rotation": -0.05,
+              "scale": 0.76
+            }
+          },
+          {
+            "baseWidth": 0.18,
+            "content": {
+              "sticker": {
+                "_0": {
+                  "stickerID": "retro.smiley"
+                }
+              }
+            },
+            "id": "3D171C98-3966-533A-968E-0C1124AFA43F",
+            "transform": {
+              "center": {
+                "x": 0.76,
+                "y": 0.67
+              },
+              "rotation": 0.05,
+              "scale": 0.78
+            }
+          }
+        ],
+        "homeDimming": 0.11,
+        "iconGridMode": "standard",
+        "shelfDensity": "appGrid",
+        "shelfYOffset": 0.0
+      },
+      "isDefault": false,
+      "localizedNames": {
+        "en": "Retro Diner Kitchen",
+        "ja": "レトロダイナー",
+        "ko": "레트로 다이너 키친",
+        "zh-Hans": "樱桃复古餐厨",
+        "zh-Hant": "櫻桃復古餐廚"
+      },
+      "localizedSubtitles": {
+        "en": "50s diner receipt, vintage calendar & jukebox CD spin",
+        "ja": "50年代ダイナー風のレシートと音楽棚",
+        "ko": "50년대 다이너 영수증과 주크박스",
+        "zh-Hans": "美式复古小票、点唱机光盘与樱桃磁贴",
+        "zh-Hant": "美式復古小票、點唱機光碟與櫻桃磁貼"
+      },
+      "name": "Retro Diner Kitchen",
+      "packID": "retro-fridge",
+      "skinID": "cherryEnamel",
+      "subtitle": "50s diner receipt, vintage calendar & jukebox CD spin",
+      "tags": [
+        "retro",
+        "diner",
+        "kitchen"
+      ]
+    }
+  ],
+  "releaseTier": "V1.1",
+  "schemaVersion": 1,
+  "skins": [
+    {
+      "baseSkinID": "creamWhite",
+      "coverAssetName": "backdrop_creamWhite_cover",
+      "id": "mintEnamel",
+      "insideAssetName": "backdrop_creamWhite_inside",
+      "isPro": true,
+      "localizedNames": {
+        "en": "Retro Mint Enamel",
+        "ja": "レトロミント琺瑯",
+        "ko": "레트로 민트 에나멜",
+        "zh-Hans": "复古薄荷珐琅",
+        "zh-Hant": "復古薄荷琺瑯"
+      },
+      "name": "Retro Mint Enamel",
+      "palette": {
+        "doorAccentHex": "#F3FAF7",
+        "doorBaseHex": "#CBE7DC",
+        "doorOpacity": 1.0,
+        "interiorAccentHex": "#FFFFFF",
+        "interiorBaseHex": "#EDF7F3",
+        "ledGlowHex": "#D9FFF0",
+        "materialKind": "enamel",
+        "shelfHex": "#BCE0D3"
+      }
+    },
+    {
+      "baseSkinID": "acrylic",
+      "coverAssetName": "backdrop_acrylic_cover",
+      "id": "butterPegboard",
+      "insideAssetName": "backdrop_acrylic_inside",
+      "isPro": true,
+      "localizedNames": {
+        "en": "Butter Pegboard",
+        "ja": "バターペグボード",
+        "ko": "버터 페그보드",
+        "zh-Hans": "奶油黄洞洞板",
+        "zh-Hant": "奶油黃洞洞板"
+      },
+      "name": "Butter Pegboard",
+      "palette": {
+        "doorAccentHex": "#FFFBEB",
+        "doorBaseHex": "#F5E4A4",
+        "doorOpacity": 1.0,
+        "interiorAccentHex": "#FFFDF4",
+        "interiorBaseHex": "#FAF2D2",
+        "ledGlowHex": "#FFE9A3",
+        "materialKind": "matte",
+        "shelfHex": "#EAD58D"
+      }
+    },
+    {
+      "baseSkinID": "walnut",
+      "coverAssetName": "backdrop_walnut_cover",
+      "id": "cherryEnamel",
+      "insideAssetName": "backdrop_walnut_inside",
+      "isPro": true,
+      "localizedNames": {
+        "en": "Cherry Cola Fridge",
+        "ja": "チェリー冷蔵庫",
+        "ko": "체리 레트로 냉장고",
+        "zh-Hans": "樱桃复古冰箱",
+        "zh-Hant": "櫻桃復古冰箱"
+      },
+      "name": "Cherry Cola Fridge",
+      "palette": {
+        "doorAccentHex": "#FFE4E1",
+        "doorBaseHex": "#C94B4B",
+        "doorOpacity": 1.0,
+        "interiorAccentHex": "#FFF4EC",
+        "interiorBaseHex": "#F7E9DF",
+        "ledGlowHex": "#FFD2A8",
+        "materialKind": "enamel",
+        "shelfHex": "#E3C9B8"
+      }
+    }
+  ],
+  "stickerTags": [
+    "fridge",
+    "magnet",
+    "kitchen",
+    "pegboard",
+    "retro",
+    "grocery"
+  ],
+  "supportedFrames": [
+    "polaroid",
+    "tornPaper",
+    "plain"
+  ],
+  "tagline": "V1.1 theme pack: enamel fridge doors, magnetic pegboards & interactive todo notes.",
+  "version": "1.1.0"
+}

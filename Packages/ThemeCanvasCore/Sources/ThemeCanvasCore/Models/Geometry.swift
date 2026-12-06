@@ -1,3 +1,4 @@
+import CoreGraphics
 import Foundation
 
 /// A point in normalized canvas space, where (0, 0) is the top-left corner
@@ -12,6 +13,56 @@ public struct NormPoint: Codable, Hashable, Sendable {
     }
 
     public static let center = NormPoint(x: 0.5, y: 0.5)
+}
+
+/// A rectangle in normalized canvas space (`0...1` along both axes, top-left origin).
+public struct NormRect: Codable, Hashable, Sendable {
+    public var x: Double
+    public var y: Double
+    public var width: Double
+    public var height: Double
+
+    public init(x: Double, y: Double, width: Double, height: Double) {
+        self.x = x
+        self.y = y
+        self.width = width
+        self.height = height
+    }
+
+    public var minX: Double { x }
+    public var minY: Double { y }
+    public var maxX: Double { x + width }
+    public var maxY: Double { y + height }
+    public var midX: Double { x + width / 2 }
+    public var midY: Double { y + height / 2 }
+
+    public var cgRect: CGRect {
+        CGRect(x: x, y: y, width: width, height: height)
+    }
+
+    /// Converts normalized coordinates into pixel/point space for a target canvas size.
+    public func rect(in size: CGSize) -> CGRect {
+        CGRect(
+            x: x * size.width,
+            y: y * size.height,
+            width: width * size.width,
+            height: height * size.height
+        )
+    }
+
+    /// Returns a rectangle clamped strictly inside `0...1` along both axes.
+    public func clamped() -> NormRect {
+        let clampedX = min(max(x, 0), 1)
+        let clampedY = min(max(y, 0), 1)
+        let maxW = max(0, 1 - clampedX)
+        let maxH = max(0, 1 - clampedY)
+        return NormRect(
+            x: clampedX,
+            y: clampedY,
+            width: min(max(width, 0), maxW),
+            height: min(max(height, 0), maxH)
+        )
+    }
 }
 
 /// Position, scale and rotation of a canvas element.

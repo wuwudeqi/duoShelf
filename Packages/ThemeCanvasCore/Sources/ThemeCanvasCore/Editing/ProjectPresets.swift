@@ -1,16 +1,71 @@
 import Foundation
 
-/// Ready-made starting points so a new user never faces an empty canvas.
+/// Ready-made starting points backed by bundled `ThemePack` manifests so a new
+/// user never faces an empty canvas.
 public enum ProjectPresets {
-    public static func starter(name: String = "My Shelf", skin: SkinID = .acrylic) -> DuoProject {
+    private static let cachedPacks: [ThemePackManifest] = {
+        (try? BundledThemePackProvider.shared.loadPacksSync()) ?? []
+    }()
+
+    /// All bundled ThemePacks decoded from `Bundle.module`.
+    public static var packs: [ThemePackManifest] {
+        cachedPacks
+    }
+
+    /// Every curated preset across all bundled ThemePacks (flagship + expansion packs).
+    public static var allPresets: [ThemePackPresetSpec] {
+        cachedPacks.flatMap(\.presets)
+    }
+
+    /// Curated presets for a specific skin.
+    ///
+    /// By default returns the flagship `shelf` pack presets (4 per skin). Pass
+    /// `includeAdditionalPacks: true` to include presets from expansion packs
+    /// that map onto the same underlying `SkinID`.
+    public static func presets(
+        for skin: SkinID,
+        includeAdditionalPacks: Bool = false
+    ) -> [ThemePackPresetSpec] {
+        if !includeAdditionalPacks,
+           let flagship = cachedPacks.first(where: { $0.id == BundledThemePackProvider.flagshipPackID }) {
+            return flagship.presets(for: skin)
+        }
+        return cachedPacks.flatMap { $0.presets(for: skin) }
+    }
+
+    /// Curated presets belonging to a specific ThemePack (e.g. `"shelf"`, `"retro-fridge"`, `"tokyo-desk"`).
+    public static func presets(inPack packID: String) -> [ThemePackPresetSpec] {
+        cachedPacks.first { $0.id == packID }?.presets ?? []
+    }
+
+    /// Looks up a single preset specification by its unique identifier.
+    public static func preset(id: String) -> ThemePackPresetSpec? {
+        allPresets.first { $0.id == id }
+    }
+
+    /// Instantiates a fresh `DuoProject` from a `ThemePackPresetSpec`.
+    public static func project(from preset: ThemePackPresetSpec, name: String? = nil) -> DuoProject {
+        preset.makeProject(name: name)
+    }
+
+    /// Default starter project for a skin (defaults to the free `.creamWhite` skin).
+    public static func starter(name: String = "My Shelf", skin: SkinID = .creamWhite) -> DuoProject {
+        let skinPresets = presets(for: skin)
+        if let chosen = skinPresets.first(where: \.isDefault) ?? skinPresets.first {
+            return chosen.makeProject(name: name, skin: skin)
+        }
+        return fallbackStarter(name: name, skin: skin)
+    }
+
+    private static func fallbackStarter(name: String, skin: SkinID) -> DuoProject {
         let cover: [CanvasElement] = [
             CanvasElement(
-                content: .calendar(CalendarContent(style: .classicWhite)),
+                content: .calendar(CalendarContent(style: .vintageCream)),
                 transform: ElementTransform(center: NormPoint(x: 0.28, y: 0.42), scale: 0.94, rotation: -0.04)
             ),
             CanvasElement(
-                content: .cdDisc(CDContent(style: .holographic, label: "DUO MIX")),
-                transform: ElementTransform(center: NormPoint(x: 0.72, y: 0.44), scale: 0.92, rotation: 0.05)
+                content: .cdDisc(CDContent(style: .holographic, label: "MORNING MIX")),
+                transform: ElementTransform(center: NormPoint(x: 0.72, y: 0.44), scale: 0.90, rotation: 0.05)
             ),
             CanvasElement(
                 content: .note(NoteContent(
@@ -28,46 +83,7 @@ public enum ProjectPresets {
                 content: .sticker(StickerContent(stickerID: "desk.coffee")),
                 transform: ElementTransform(center: NormPoint(x: 0.71, y: 0.81), scale: 0.86, rotation: -0.08)
             ),
-            CanvasElement(
-                content: .sticker(StickerContent(stickerID: "pets.paw")),
-                transform: ElementTransform(center: NormPoint(x: 0.51, y: 0.84), scale: 0.68, rotation: 0.14)
-            ),
         ]
-        let insideDecor: [CanvasElement] = [
-            CanvasElement(
-                content: .note(NoteContent(
-                    paper: .receipt,
-                    fastener: .tape,
-                    text: "MORNING LIST\n• Matcha latte\n• Sketchbook\n• Sunset walk"
-                )),
-                transform: ElementTransform(center: NormPoint(x: 0.25, y: 0.37), scale: 0.78, rotation: -0.04)
-            ),
-            CanvasElement(
-                content: .sticker(StickerContent(stickerID: "desk.succulent")),
-                transform: ElementTransform(center: NormPoint(x: 0.35, y: 0.70), scale: 0.76, rotation: 0.06)
-            ),
-            CanvasElement(
-                content: .sticker(StickerContent(stickerID: "couple.cherries")),
-                transform: ElementTransform(center: NormPoint(x: 0.19, y: 0.72), scale: 0.66, rotation: -0.10)
-            ),
-            CanvasElement(
-                content: .photo(PhotoContent(assetName: "sample.polaroid", frame: .polaroid, aspectRatio: 0.92)),
-                transform: ElementTransform(center: NormPoint(x: 0.74, y: 0.65), scale: 0.80, rotation: 0.05)
-            ),
-            CanvasElement(
-                content: .sticker(StickerContent(stickerID: "desk.coffee")),
-                transform: ElementTransform(center: NormPoint(x: 0.65, y: 0.33), scale: 0.74, rotation: -0.06)
-            ),
-            CanvasElement(
-                content: .sticker(StickerContent(stickerID: "pets.cat")),
-                transform: ElementTransform(center: NormPoint(x: 0.82, y: 0.36), scale: 0.76, rotation: 0.07)
-            ),
-        ]
-        return DuoProject(
-            name: name,
-            skin: skin,
-            cover: cover,
-            inside: InsideState(decorItems: insideDecor)
-        )
+        return DuoProject(name: name, skin: skin, cover: cover, inside: InsideState())
     }
 }

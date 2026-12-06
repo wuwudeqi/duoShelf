@@ -1,5 +1,8 @@
+import CoreGraphics
 import Foundation
+import ImageIO
 import Testing
+import UniformTypeIdentifiers
 @testable import ThemeCanvasCore
 
 @Suite("Canvas model")
@@ -238,5 +241,301 @@ struct FileProjectStoreTests {
 
     @Test func emptyStoreListsNothing() async throws {
         #expect(try await makeStore().listProjects().isEmpty)
+    }
+}
+
+@Suite("ThemePack & presets")
+struct ThemePackTests {
+    @Test func allThreeThemePacksDecodeFromBundle() async throws {
+        let packs = try await BundledThemePackProvider.shared.loadPacks()
+        #expect(packs.map(\.id) == ["shelf", "retro-fridge", "tokyo-desk"])
+        #expect(ProjectPresets.packs.map(\.id) == packs.map(\.id))
+
+        let shelf = try #require(packs.first { $0.id == "shelf" })
+        #expect(!shelf.isPro)
+        #expect(shelf.releaseTier == "V1.0")
+        #expect(Set(shelf.skins.map(\.baseSkinID)) == Set(SkinID.allCases))
+        #expect(shelf.presets.count == 24)
+
+        let fridge = try #require(packs.first { $0.id == "retro-fridge" })
+        #expect(fridge.isPro && fridge.releaseTier == "V1.1")
+        #expect(fridge.presets.count == 3)
+        #expect(!fridge.stickerTags.isEmpty)
+
+        let tokyo = try #require(packs.first { $0.id == "tokyo-desk" })
+        #expect(tokyo.isPro && tokyo.releaseTier == "V1.2")
+        #expect(tokyo.presets.count == 3)
+        #expect(!tokyo.stickerTags.isEmpty)
+
+        let allPresetIDs = packs.flatMap(\.presets).map(\.id)
+        #expect(Set(allPresetIDs).count == allPresetIDs.count)
+
+        let validStickerIDs = Set(StickerCatalog.all.map(\.id))
+        for pack in packs {
+            for skin in pack.skins {
+                #expect(skin.palette.doorBaseHex.hasPrefix("#"))
+                #expect(skin.palette.ledGlowHex.hasPrefix("#"))
+            }
+            for preset in pack.presets {
+                #expect(!preset.cover.isEmpty)
+                #expect(!preset.inside.decorItems.isEmpty)
+                for element in preset.cover + preset.inside.decorItems {
+                    if case let .sticker(sticker) = element.content {
+                        #expect(validStickerIDs.contains(sticker.stickerID), "Unknown sticker \(sticker.stickerID)")
+                    }
+                }
+            }
+        }
+    }
+
+    @Test func everySkinHasThreeToFivePresetsAndFreeDefaultStarter() {
+        #expect(ProjectPresets.allPresets.count == 30)
+        for skin in SkinID.allCases {
+            let list = ProjectPresets.presets(for: skin)
+            #expect((3...5).contains(list.count), "Expected 3-5 presets for \(skin), got \(list.count)")
+            #expect(list.contains { $0.isDefault })
+            #expect(list.allSatisfy { $0.baseSkin == skin })
+            if !skin.isPro {
+                for preset in list {
+                    #expect(!ProGate.requiresPro(preset.makeProject(), quality: .stillImages))
+                }
+            }
+        }
+
+        let starterA = ProjectPresets.starter()
+        let starterB = ProjectPresets.starter()
+        #expect(starterA.skin == .creamWhite)
+        #expect(!ProGate.requiresPro(starterA, quality: .stillImages))
+        #expect(starterA.id != starterB.id)
+        #expect(starterA.cover.first?.id != starterB.cover.first?.id)
+    }
+
+    @Test func packLookupErrorsAndLocalization() async throws {
+        let provider = BundledThemePackProvider.shared
+        let fridge = try await provider.pack(id: "retro-fridge")
+        #expect(fridge.localizedName(for: Locale(identifier: "zh_CN")) == "复古薄荷冰箱")
+        #expect(fridge.localizedName(for: Locale(identifier: "zh_TW")) == "復古薄荷冰箱")
+        #expect(fridge.localizedName(for: Locale(identifier: "ja_JP")) == "レトロミント冷蔵庫")
+        #expect(fridge.localizedName(for: Locale(identifier: "ko_KR")) == "레트로 민트 냉장고")
+
+        await #expect(throws: ThemePackError.packNotFound("does-not-exist")) {
+            _ = try await provider.pack(id: "does-not-exist")
+        }
+    }
+}
+
+@Suite("Feature flags & sticker generation")
+struct FeatureFlagsAndStickerGeneratorTests {
+    @Test func featureFlagDefaultsAndOverrides() async {
+        let service = LocalFeatureFlagService(overrides: [.cloudSync: true])
+        #expect(await service.isEnabled(.spatial3DExport))
+        #expect(await service.isEnabled(.cloudSync))
+        #expect(!(await service.isEnabled(.aiStickerGeneration)))
+
+        await service.setOverride(false, for: .livePhotoExport)
+        #expect(!(await service.isEnabled(.livePhotoExport)))
+        let all = await service.allFlags()
+        #expect(all.count == FeatureFlag.allCases.count)
+
+        await service.resetOverrides()
+        #expect(await service.isEnabled(.livePhotoExport))
+        #expect(!(await service.isEnabled(.cloudSync)))
+    }
+
+    @Test func localStubStickerGeneratorMatchesAndValidates() async throws {
+        let freeStub = LocalStubStickerGenerator(allowProCatalogMatches: false)
+        let generator: any StickerGenerator = freeStub
+        #expect(await generator.isAvailable)
+
+        let coffee = try await freeStub.generate(StickerGenerationRequest(prompt: "Iced coffee cup"))
+        #expect(coffee.stickerID == "desk.coffee")
+        #expect(coffee.isStub && coffee.fallbackAssetName != nil)
+
+        let vinylOnFree = try await freeStub.generate(StickerGenerationRequest(prompt: "vinyl record", preferredCollection: .retro))
+        #expect(StickerCatalog.definition(for: vinylOnFree.stickerID)?.isPro == false)
+
+        let proStub = LocalStubStickerGenerator(allowProCatalogMatches: true)
+        let vinylOnPro = try await proStub.generate(StickerGenerationRequest(prompt: "vinyl record"))
+        #expect(vinylOnPro.stickerID == "desk.vinyl")
+
+        await #expect(throws: StickerGenerationError.emptyPrompt) {
+            _ = try await freeStub.generate(StickerGenerationRequest(prompt: "   \n "))
+        }
+    }
+}
+
+@Suite("Widgets & shared todos")
+struct WidgetAndTodoTests {
+    @Test func legacyNoteContentDecodesWithoutTodosKey() throws {
+        let legacyJSON = Data(#"{"paper":"kraft","fastener":"tape","text":"Legacy note","strokes":[]}"#.utf8)
+        let decoded = try JSONDecoder().decode(NoteContent.self, from: legacyJSON)
+        #expect(decoded.paper == .kraft)
+        #expect(decoded.fastener == .tape)
+        #expect(decoded.text == "Legacy note")
+        #expect(decoded.todos.isEmpty)
+
+        let modern = NoteContent(
+            paper: .grid,
+            fastener: .magnet,
+            text: "Tasks",
+            todos: [NoteTodoItem(text: "Ship V1.1", isCompleted: false)]
+        )
+        let roundTripped = try JSONDecoder().decode(NoteContent.self, from: JSONEncoder().encode(modern))
+        #expect(roundTripped == modern)
+    }
+
+    @Test func atomicToggleTodoPersistsAndSyncsWidgetSnapshot() async throws {
+        let root = FileManager.default.temporaryDirectory.appending(path: "DuoShelfTodoTests-\(UUID().uuidString)")
+        let store = FileProjectStore(rootURL: root)
+
+        let todo = NoteTodoItem(text: "Matcha latte", isCompleted: false)
+        let noteElement = CanvasElement(content: .note(NoteContent(text: "Morning", todos: [todo])))
+        let project = DuoProject(name: "Widget Test", skin: .creamWhite, inside: InsideState(decorItems: [noteElement]))
+        try await store.save(project)
+
+        let snapshot = WidgetSharedSnapshot.make(from: project, device: .iPhone15ProMax, includeOuterHomeBase: true)
+        try await store.saveWidgetSnapshot(snapshot)
+        #expect(store.cleanInsideBaseURL(projectID: project.id).lastPathComponent == "clean_inside_base.jpg")
+        #expect(store.cleanOuterHomeBaseURL(projectID: project.id).lastPathComponent == "clean_outer_home_base.jpg")
+
+        let toggled = try await store.toggleTodo(projectID: project.id, elementID: noteElement.id, todoID: todo.id)
+        guard case let .note(updatedNote) = toggled.inside.decorItems.first?.content else {
+            Issue.record("Expected note element")
+            return
+        }
+        #expect(updatedNote.todos.first?.isCompleted == true)
+
+        let reloadedProject = try #require(try await store.loadProject(id: project.id))
+        #expect(reloadedProject.inside.decorItems == toggled.inside.decorItems)
+
+        let reloadedSnapshot = try #require(try await store.loadWidgetSnapshot())
+        #expect(reloadedSnapshot.note?.todos.first?.isCompleted == true)
+
+        let missingID = UUID()
+        await #expect(throws: ProjectStoreError.todoNotFound(missingID)) {
+            _ = try await store.toggleTodo(projectID: project.id, elementID: noteElement.id, todoID: missingID)
+        }
+    }
+
+    @Test func widgetSnapshotRoundTripAndCropRects() async throws {
+        let root = FileManager.default.temporaryDirectory.appending(path: "DuoShelfWidgetTests-\(UUID().uuidString)")
+        let store = FileProjectStore(rootURL: root)
+        #expect(try await store.loadWidgetSnapshot() == nil)
+
+        let project = ProjectPresets.starter(skin: .creamWhite)
+        let snapshot = WidgetSharedSnapshot.make(from: project, device: .iPhoneDuo, includeOuterHomeBase: true)
+        try await store.saveWidgetSnapshot(snapshot)
+        let loaded = try #require(try await store.loadWidgetSnapshot())
+        #expect(loaded.projectID == project.id)
+        #expect(loaded.deviceProfile == .iPhoneDuo)
+
+        for device in DeviceProfile.all {
+            for useOuter in [false, true] {
+                for slot in WidgetSlotPosition.allCases {
+                    let rect = slot.cropRect(for: device, useOuterScreen: useOuter)
+                    #expect(rect.minX >= 0 && rect.minY >= 0 && rect.maxX <= 1.000_001 && rect.maxY <= 1.000_001)
+                    #expect(rect.width > 0 && rect.height > 0)
+                }
+                let topL = WidgetSlotPosition.topLeft.cropRect(for: device, useOuterScreen: useOuter)
+                let topR = WidgetSlotPosition.topRight.cropRect(for: device, useOuterScreen: useOuter)
+                let topW = WidgetSlotPosition.topWide.cropRect(for: device, useOuterScreen: useOuter)
+                let midL = WidgetSlotPosition.middleLeft.cropRect(for: device, useOuterScreen: useOuter)
+                let botL = WidgetSlotPosition.bottomLeft.cropRect(for: device, useOuterScreen: useOuter)
+                #expect(topL.maxX < topR.minX)
+                #expect(topW.width > topL.width * 1.8)
+                #expect(topL.minY < midL.minY && midL.minY < botL.minY)
+            }
+        }
+    }
+}
+
+@Suite("Live Photo metadata & calibration")
+struct LivePhotoAndCalibrationTests {
+    @Test func livePhotoConstantsAndZeroJumpSweepCurve() {
+        #expect(LivePhotoMetadataSpec.makerAppleAssetIdentifierKey == "17")
+        #expect(LivePhotoMetadataSpec.quickTimeContentIdentifierKey == "com.apple.quicktime.content.identifier")
+        #expect(LivePhotoMetadataSpec.stillImageTimeKey == "com.apple.quicktime.still-image-time")
+        #expect(LivePhotoMetadataSpec.targetFPS == 60)
+        #expect(LivePhotoMetadataSpec.durationSeconds == 1.8)
+        #expect(LivePhotoMetadataSpec.frameCount == 108)
+
+        for invalid in [-1.0, -0.001, 0.0, 1.0, 1.001, 2.0, .nan, .infinity] {
+            #expect(LiveSweepCurve.intensity(at: invalid) == 0.0)
+        }
+        #expect(abs(LiveSweepCurve.intensity(at: 0.5) - 1.0) < 1e-12)
+        #expect(abs(LiveSweepCurve.intensity(at: 0.25) - LiveSweepCurve.intensity(at: 0.75)) < 1e-12)
+        #expect(LivePhotoMetadataValidator.validateZeroJumpCurve())
+
+        for profile in DeviceProfile.all {
+            let size = LivePhotoMetadataSpec.videoPixelSize(for: profile.coverScreen)
+            #expect(Int(size.width).isMultiple(of: 2) && Int(size.height).isMultiple(of: 2))
+        }
+    }
+
+    @Test func livePhotoMetadataValidatorReadsImageIOStillFile() throws {
+        let expectedID = UUID().uuidString
+        let url = FileManager.default.temporaryDirectory.appending(path: "duoshelf_meta_\(expectedID).jpg")
+        defer { try? FileManager.default.removeItem(at: url) }
+
+        let ctx = try #require(CGContext(
+            data: nil, width: 8, height: 8, bitsPerComponent: 8, bytesPerRow: 32,
+            space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        ))
+        let cgImage = try #require(ctx.makeImage())
+        let dest = try #require(CGImageDestinationCreateWithURL(url as CFURL, UTType.jpeg.identifier as CFString, 1, nil))
+        let props: [CFString: Any] = [
+            kCGImagePropertyMakerAppleDictionary: [LivePhotoMetadataSpec.makerAppleAssetIdentifierKey: expectedID],
+        ]
+        CGImageDestinationAddImage(dest, cgImage, props as CFDictionary)
+        #expect(CGImageDestinationFinalize(dest))
+
+        #expect(LivePhotoMetadataValidator.extractStillAssetIdentifier(from: url) == expectedID)
+        let ok = LivePhotoMetadataValidator.validatePair(
+            stillURL: url, movieContentIdentifier: expectedID, hasStillImageTimeTrack: true
+        )
+        #expect(ok.isValid && ok.issues.isEmpty)
+
+        let bad = LivePhotoMetadataValidator.validatePair(
+            stillURL: url, movieContentIdentifier: "OTHER-ID", hasStillImageTimeTrack: false
+        )
+        #expect(!bad.isValid)
+        #expect(bad.issues.contains(.mismatchedAssetIdentifier))
+        #expect(bad.issues.contains(.missingStillImageTimeTrack))
+    }
+
+    @Test func deviceProfileDetectMatchesAllDevicesAndOrientations() {
+        #expect(DeviceProfile.detect(screenSizeInPixels: CGSize(width: 1290, height: 2796)) == .iPhone15ProMax)
+        #expect(DeviceProfile.detect(screenSizeInPixels: CGSize(width: 2796, height: 1290)) == .iPhone15ProMax)
+        #expect(DeviceProfile.detect(screenSizeInPixels: CGSize(width: 1179, height: 2556)) == .iPhoneStandard)
+        #expect(DeviceProfile.detect(screenSizeInPixels: CGSize(width: 1320, height: 2868)) == .iPhoneMax)
+        #expect(DeviceProfile.detect(screenSizeInPixels: CGSize(width: 1398, height: 2034)) == .iPhoneDuo)
+        #expect(DeviceProfile.detect(screenSizeInPixels: CGSize(width: 2853, height: 2007)) == .iPhoneDuo)
+        #expect(DeviceProfile.detect(screenSizeInPixels: CGSize(width: 2007, height: 2853)) == .iPhoneDuo)
+        #expect(!DeviceProfile.isUnfoldedDuo(screenSizeInPixels: CGSize(width: 1398, height: 2034)))
+        #expect(DeviceProfile.isUnfoldedDuo(screenSizeInPixels: CGSize(width: 2853, height: 2007)))
+        #expect(DeviceProfile.detect(screenSizeInPixels: .zero) == .iPhone15ProMax)
+    }
+
+    @Test func calibrationGridSpecCoversAllProfilesIncludingDuo() {
+        let specs = CalibrationGridSpec.allDisplaySpecs
+        #expect(specs.count == 5)
+
+        let duoOuter = CalibrationGridSpec.make(for: .iPhoneDuo, layer: .cover)
+        #expect(duoOuter.pixelWidth == 1398 && duoOuter.pixelHeight == 2034)
+        #expect(duoOuter.centerFoldAxisX == nil)
+
+        let duoUnfolded = CalibrationGridSpec.make(for: .iPhoneDuo, layer: .inside)
+        #expect(duoUnfolded.pixelWidth == 2853 && duoUnfolded.pixelHeight == 2007)
+        #expect(duoUnfolded.centerFoldAxisX == 0.5)
+
+        for spec in specs {
+            #expect(spec.horizontalLines.count == 9)
+            #expect(spec.verticalLines.count == 9)
+            #expect(spec.horizontalLines.first?.percentage == 10 && spec.horizontalLines.last?.percentage == 90)
+            #expect(spec.dynamicIslandCutout.maxY < spec.clockSafeZone.minY)
+            #expect(spec.clockSafeZone.maxY < spec.bottomControlsSafeZone.minY)
+            #expect(spec.standardIconShelfYs.last ?? 1 < spec.dockSurfaceY)
+            #expect(spec.largeIconShelfYs.last ?? 1 < spec.dockSurfaceY)
+        }
     }
 }

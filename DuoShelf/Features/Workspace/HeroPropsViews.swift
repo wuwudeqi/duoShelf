@@ -8,19 +8,24 @@ import ThemeCanvasCore
 struct CalendarElementView: View {
     let calendar: CalendarContent
     let width: CGFloat
+    var referenceDate: Date = .now
 
     private struct DateParts {
         let month: String
         let day: String
         let weekday: String
+        /// Monday-first index (`0` = Mon ... `6` = Sun).
+        let mondayFirstIndex: Int
     }
 
     private var dateParts: DateParts {
-        let now = Date()
+        let sundayFirst = Calendar.current.component(.weekday, from: referenceDate)
+        let mondayFirst = (sundayFirst + 5) % 7
         return DateParts(
-            month: now.formatted(.dateTime.month(.wide)).uppercased(),
-            day: now.formatted(.dateTime.day()),
-            weekday: now.formatted(.dateTime.weekday(.wide)).uppercased()
+            month: referenceDate.formatted(.dateTime.month(.wide)).uppercased(),
+            day: referenceDate.formatted(.dateTime.day()),
+            weekday: referenceDate.formatted(.dateTime.weekday(.wide)).uppercased(),
+            mondayFirstIndex: mondayFirst
         )
     }
 
@@ -34,6 +39,7 @@ struct CalendarElementView: View {
         let headerTint = isDark ? Color(hex: 0x35373F) : (calendar.style == .vintageCream ? Color(hex: 0xE6D5B8) : Color(hex: 0xE84C3D))
         let inkPrimary = isDark ? Color.white : Color(hex: 0x1C1D20)
         let inkSecondary = isDark ? Color.white.opacity(0.6) : Color(hex: 0x6E7078)
+        let activeDotColor = isDark ? Color(hex: 0xF3D27A) : (calendar.style == .vintageCream ? Color(hex: 0x9C6B3B) : headerTint)
 
         ZStack(alignment: .top) {
             // Stacked paper pages depth behind main card
@@ -57,7 +63,7 @@ struct CalendarElementView: View {
                             .padding(.bottom, height * 0.03)
                     }
 
-                // Day number + weekday + subtle mini week dots
+                // Day number + weekday + live Monday-first week dots
                 VStack(spacing: width * 0.02) {
                     Text(parts.day)
                         .font(.system(size: width * 0.38, weight: .heavy, design: .rounded))
@@ -73,7 +79,7 @@ struct CalendarElementView: View {
                     HStack(spacing: width * 0.035) {
                         ForEach(0..<7, id: \.self) { idx in
                             Circle()
-                                .fill(idx == 4 ? headerTint : inkSecondary.opacity(0.28))
+                                .fill(idx == parts.mondayFirstIndex ? activeDotColor : inkSecondary.opacity(0.28))
                                 .frame(width: width * 0.042, height: width * 0.042)
                         }
                     }
@@ -126,10 +132,20 @@ struct CalendarElementView: View {
     }
 }
 
+extension CalendarStyle {
+    var displayName: LocalizedStringKey {
+        switch self {
+        case .classicWhite: "Classic White"
+        case .vintageCream: "Vintage Cream"
+        case .obsidianDark: "Obsidian Dark"
+        }
+    }
+}
+
 // MARK: - Holographic CD in Acrylic Jewel Case
 
 /// Iridescent CD disc housed inside a clear frosted acrylic jewel case with
-/// conic holographic reflections and diagonal glass glare.
+/// conic holographic reflections, diagonal glass glare, and custom printed label.
 struct CDDiscElementView: View {
     let disc: CDContent
     let width: CGFloat
@@ -153,6 +169,10 @@ struct CDDiscElementView: View {
                 Color(hex: 0x2BD2FF), Color(hex: 0xC4FFFB), Color(hex: 0x2BD2FF),
             ]
         }
+    }
+
+    private var trimmedLabel: String {
+        disc.label.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
     var body: some View {
@@ -213,6 +233,11 @@ struct CDDiscElementView: View {
             }
             .frame(width: discSize, height: discSize)
 
+            // Printed jewel-case label strip (visible whenever label is non-empty)
+            if !trimmedLabel.isEmpty {
+                cdLabelBadge
+            }
+
             // Diagonal glass cover glare across the whole acrylic case
             LinearGradient(
                 colors: [.white.opacity(0.45), .white.opacity(0.06), .clear, .white.opacity(0.2)],
@@ -224,7 +249,49 @@ struct CDDiscElementView: View {
         .frame(width: width, height: width)
         .unifiedShadow(depth: width / 85)
     }
+
+    private var cdLabelBadge: some View {
+        let fontSize = max(width * 0.072, 6)
+        let tracking = max(width * 0.006, 0.4)
+        let vPad = max(width * 0.022, 2)
+        let borderWidth = max(width * 0.006, 0.5)
+        let textColor: Color = disc.style == .cyberNeon ? Color(hex: 0xE6FBFF) : .white
+        let fillColor: Color = Color.black.opacity(disc.style == .cyberNeon ? 0.68 : 0.52)
+        let strokeColor: Color = disc.style == .cyberNeon
+            ? Color(hex: 0x2BD2FF).opacity(0.7)
+            : Color.white.opacity(0.35)
+
+        return VStack {
+            Spacer()
+            Text(verbatim: trimmedLabel.uppercased())
+                .font(.system(size: fontSize, weight: .bold, design: .monospaced))
+                .tracking(tracking)
+                .foregroundStyle(textColor)
+                .lineLimit(1)
+                .minimumScaleFactor(0.65)
+                .padding(.horizontal, width * 0.07)
+                .padding(.vertical, vPad)
+                .background(
+                    Capsule()
+                        .fill(fillColor)
+                        .overlay(Capsule().strokeBorder(strokeColor, lineWidth: borderWidth))
+                )
+                .padding(.horizontal, width * 0.08)
+                .padding(.bottom, width * 0.065)
+        }
+    }
 }
+
+extension CDStyle {
+    var displayName: LocalizedStringKey {
+        switch self {
+        case .holographic: "Holographic"
+        case .sunsetChrome: "Sunset Chrome"
+        case .cyberNeon: "Cyber Neon"
+        }
+    }
+}
+
 // MARK: - Built-in Sample Polaroid Artwork
 
 /// Sprocket holes and subtle 35mm edge markings along the top and bottom of a film frame.

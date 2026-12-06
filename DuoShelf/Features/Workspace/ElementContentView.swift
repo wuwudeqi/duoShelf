@@ -58,13 +58,16 @@ struct StickerElementView: View {
 struct NoteElementView: View {
     let note: NoteContent
     let width: CGFloat
+    var onToggleTodo: ((UUID) -> Void)?
+
+    @Environment(\.locale) private var locale
 
     var body: some View {
         let height = width * (note.paper == .receipt ? 1.32 : 1)
         let cornerRadius = note.paper == .receipt ? 0 : width * 0.024
         ZStack(alignment: .topLeading) {
             paper
-            noteTextView
+            noteBodyView
             DoodleLayer(strokes: note.strokes)
         }
         .frame(width: width, height: height)
@@ -85,30 +88,83 @@ struct NoteElementView: View {
         .unifiedShadow(depth: width / 115)
     }
 
-    @ViewBuilder
-    private var noteTextView: some View {
-        let displayText = note.text.isEmpty ? " " : note.text
-        if note.paper == .receipt {
-            Text(displayText)
-                .font(.system(size: width * 0.088, weight: .medium, design: .monospaced))
-                .foregroundStyle(Color(hex: 0x262626))
-                .lineSpacing(width * 0.024)
-                .multilineTextAlignment(.leading)
-                .padding(.horizontal, width * 0.1)
-                .padding(.top, width * 0.16)
-                .padding(.bottom, width * 0.14)
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        } else {
-            Text(displayText)
-                .font(.custom("Bradley Hand", size: width * 0.112))
-                .foregroundStyle(Color(hex: 0x262320))
-                .lineSpacing(width * 0.02)
-                .multilineTextAlignment(.leading)
-                .padding(.horizontal, width * 0.1)
-                .padding(.top, width * 0.15)
-                .padding(.bottom, width * 0.1)
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    private var noteBodyView: some View {
+        let trimmedText = note.text.trimmingCharacters(in: .whitespacesAndNewlines)
+        let hasTodos = !note.todos.isEmpty
+        let inkColor = note.paper == .receipt ? Color(hex: 0x262626) : Color(hex: 0x262320)
+
+        return VStack(alignment: .leading, spacing: width * 0.04) {
+            if !trimmedText.isEmpty || !hasTodos {
+                let displayText = note.text.isEmpty ? " " : note.text
+                Text(displayText)
+                    .font(textFont(for: displayText, scale: hasTodos ? 0.92 : 1.0))
+                    .foregroundStyle(inkColor)
+                    .lineSpacing(width * (note.paper == .receipt ? 0.022 : 0.018))
+                    .multilineTextAlignment(.leading)
+                    .lineLimit(hasTodos ? 3 : nil)
+            }
+
+            if hasTodos {
+                VStack(alignment: .leading, spacing: width * 0.032) {
+                    ForEach(note.todos) { item in
+                        todoRow(item: item, inkColor: inkColor)
+                    }
+                }
+            }
         }
+        .padding(.horizontal, width * 0.1)
+        .padding(.top, width * (note.paper == .receipt ? 0.16 : 0.15))
+        .padding(.bottom, width * (note.paper == .receipt ? 0.14 : 0.1))
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    }
+
+    @ViewBuilder
+    private func todoRow(item: NoteTodoItem, inkColor: Color) -> some View {
+        let boxSize = max(width * 0.082, 8)
+        let rowContent = HStack(alignment: .firstTextBaseline, spacing: width * 0.04) {
+            ZStack {
+                RoundedRectangle(cornerRadius: boxSize * 0.28, style: .continuous)
+                    .fill(item.isCompleted ? inkColor.opacity(0.85) : .clear)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: boxSize * 0.28, style: .continuous)
+                            .strokeBorder(inkColor.opacity(item.isCompleted ? 0.85 : 0.55), lineWidth: max(width * 0.008, 0.9))
+                    )
+                if item.isCompleted {
+                    Image(systemName: "checkmark")
+                        .font(.system(size: boxSize * 0.62, weight: .bold))
+                        .foregroundStyle(note.paper == .stickyNote ? Color(hex: 0xFFF3A1) : .white)
+                }
+            }
+            .frame(width: boxSize, height: boxSize)
+            .offset(y: width * 0.008)
+
+            Text(item.text)
+                .font(textFont(for: item.text, scale: 0.84))
+                .strikethrough(item.isCompleted, color: inkColor.opacity(0.6))
+                .foregroundStyle(inkColor.opacity(item.isCompleted ? 0.48 : 0.92))
+                .multilineTextAlignment(.leading)
+                .lineLimit(2)
+        }
+
+        if let onToggleTodo {
+            Button {
+                onToggleTodo(item.id)
+            } label: {
+                rowContent
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+        } else {
+            rowContent
+        }
+    }
+
+    private func textFont(for text: String, scale: CGFloat) -> Font {
+        if note.paper == .receipt {
+            return .system(size: width * 0.088 * scale, weight: .medium, design: .monospaced)
+        }
+        return NoteTypography.handwritingFont(for: text, size: width * 0.112 * scale, locale: locale)
     }
 
     @ViewBuilder
@@ -143,7 +199,6 @@ struct NoteElementView: View {
                     startPoint: .topLeading,
                     endPoint: .bottomTrailing
                 )
-                // Subtle adhesive-zone sheen along the top & gentle paper lift at bottom.
                 LinearGradient(
                     colors: [.white.opacity(0.22), .clear, .black.opacity(0.04)],
                     startPoint: .top,
@@ -193,125 +248,6 @@ struct NoteElementView: View {
         case .magnet:
             GlossyMagnetPin(diameter: width * 0.145)
         }
-    }
-}
-
-/// Translucent washi tape strip with serrated torn ends and subtle fiber sheen.
-private struct WashiTapeFastener: View {
-    let width: CGFloat
-    let height: CGFloat
-
-    var body: some View {
-        WashiTapeShape()
-            .fill(
-                LinearGradient(
-                    colors: [
-                        Color(hex: 0xF7ECD6).opacity(0.84),
-                        Color(hex: 0xEEDDC0).opacity(0.76),
-                        Color(hex: 0xF5E7CE).opacity(0.82),
-                    ],
-                    startPoint: .leading,
-                    endPoint: .trailing
-                )
-            )
-            .overlay {
-                WashiTapeShape()
-                    .strokeBorder(Color.white.opacity(0.45), lineWidth: 0.6)
-            }
-            .frame(width: width, height: height)
-            .shadow(color: .black.opacity(0.14), radius: height * 0.18, x: 0, y: height * 0.12)
-            .allowsHitTesting(false)
-    }
-}
-
-private struct WashiTapeShape: InsettableShape {
-    var insetAmount: CGFloat = 0
-
-    func inset(by amount: CGFloat) -> WashiTapeShape {
-        var copy = self
-        copy.insetAmount += amount
-        return copy
-    }
-
-    func path(in rect: CGRect) -> Path {
-        let r = rect.insetBy(dx: insetAmount, dy: insetAmount)
-        var path = Path()
-        let teeth = 5
-        let toothW = r.height * 0.16
-        path.move(to: CGPoint(x: r.minX + toothW, y: r.minY))
-        path.addLine(to: CGPoint(x: r.maxX - toothW, y: r.minY))
-        for i in 1...teeth {
-            let y = r.minY + r.height * CGFloat(i) / CGFloat(teeth)
-            let x = i.isMultiple(of: 2) ? r.maxX - toothW : r.maxX
-            path.addLine(to: CGPoint(x: x, y: y))
-        }
-        path.addLine(to: CGPoint(x: r.minX + toothW, y: r.maxY))
-        for i in (0..<teeth).reversed() {
-            let y = r.minY + r.height * CGFloat(i) / CGFloat(teeth)
-            let x = i.isMultiple(of: 2) ? r.minX + toothW : r.minX
-            path.addLine(to: CGPoint(x: x, y: y))
-        }
-        path.closeSubpath()
-        return path
-    }
-}
-
-/// Glossy 3D spherical magnet pin with specular highlight and contact shadow.
-private struct GlossyMagnetPin: View {
-    let diameter: CGFloat
-
-    var body: some View {
-        ZStack {
-            // Soft contact shadow directly underneath the dome.
-            Ellipse()
-                .fill(Color.black.opacity(0.32))
-                .frame(width: diameter * 0.96, height: diameter * 0.65)
-                .blur(radius: diameter * 0.14)
-                .offset(x: diameter * 0.06, y: diameter * 0.28)
-
-            // Main 3D shaded sphere.
-            Circle()
-                .fill(
-                    RadialGradient(
-                        colors: [
-                            Color(hex: 0xFF6B66),
-                            Color(hex: 0xDF2D34),
-                            Color(hex: 0x9E141B),
-                        ],
-                        center: UnitPoint(x: 0.34, y: 0.28),
-                        startRadius: diameter * 0.04,
-                        endRadius: diameter * 0.64
-                    )
-                )
-                .overlay {
-                    // Subtle warm bounce light along the bottom-right rim.
-                    Circle()
-                        .strokeBorder(
-                            LinearGradient(
-                                colors: [.white.opacity(0.35), .clear, Color(hex: 0xFF9C98).opacity(0.45)],
-                                startPoint: .topLeading,
-                                endPoint: .bottomTrailing
-                            ),
-                            lineWidth: max(diameter * 0.06, 0.75)
-                        )
-                }
-
-            // Primary glossy specular highlight.
-            Ellipse()
-                .fill(
-                    RadialGradient(
-                        colors: [.white.opacity(0.92), .white.opacity(0.15), .clear],
-                        center: .center,
-                        startRadius: 0,
-                        endRadius: diameter * 0.22
-                    )
-                )
-                .frame(width: diameter * 0.38, height: diameter * 0.25)
-                .rotationEffect(.degrees(-28))
-                .offset(x: -diameter * 0.17, y: -diameter * 0.2)
-        }
-        .frame(width: diameter, height: diameter)
-        .allowsHitTesting(false)
     }
 }
 
@@ -378,6 +314,8 @@ struct PhotoElementView: View {
     let width: CGFloat
     let url: URL
 
+    @Environment(\.locale) private var locale
+
     var body: some View {
         let inset = width * insetRatio
         let imageWidth = width - inset * 2
@@ -391,68 +329,66 @@ struct PhotoElementView: View {
                 LocalImage(url: url)
             }
         }
-            .frame(width: imageWidth, height: imageHeight)
-            .clipped()
-            .overlay {
-                // Subtle satin photo-paper sheen.
-                LinearGradient(
-                    colors: [.white.opacity(0.09), .clear, .black.opacity(0.05)],
-                    startPoint: .topLeading,
-                    endPoint: .bottomTrailing
-                )
-                .allowsHitTesting(false)
+        .frame(width: imageWidth, height: imageHeight)
+        .clipped()
+        .overlay {
+            LinearGradient(
+                colors: [.white.opacity(0.09), .clear, .black.opacity(0.05)],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+            .allowsHitTesting(false)
+        }
+        .overlay {
+            if photo.frame != .plain {
+                Rectangle()
+                    .strokeBorder(Color.black.opacity(photo.frame == .film ? 0.55 : 0.12), lineWidth: 0.75)
+                    .allowsHitTesting(false)
             }
-            .overlay {
-                if photo.frame != .plain {
-                    // Inner recessed aperture border so the photo sits physically inside the frame.
-                    Rectangle()
-                        .strokeBorder(Color.black.opacity(photo.frame == .film ? 0.55 : 0.12), lineWidth: 0.75)
-                        .allowsHitTesting(false)
-                }
+        }
+        .padding(.horizontal, inset)
+        .padding(.top, photo.frame == .film ? inset * 2.4 : inset)
+        .padding(.bottom, bottomInset(inset))
+        .background(frameBackground)
+        .overlay {
+            if photo.frame == .film {
+                FilmSprockets(width: width)
             }
-            .padding(.horizontal, inset)
-            .padding(.top, photo.frame == .film ? inset * 2.4 : inset)
-            .padding(.bottom, bottomInset(inset))
-            .background(frameBackground)
-            .overlay {
-                if photo.frame == .film {
-                    FilmSprockets(width: width)
-                }
+        }
+        .overlay {
+            if photo.frame != .tornPaper {
+                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                    .strokeBorder(
+                        LinearGradient(
+                            colors: [
+                                .white.opacity(photo.frame == .film ? 0.2 : 0.65),
+                                .black.opacity(photo.frame == .film ? 0.45 : 0.1),
+                            ],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        ),
+                        lineWidth: 0.75
+                    )
+                    .allowsHitTesting(false)
             }
-            .overlay {
-                if photo.frame != .tornPaper {
-                    RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                        .strokeBorder(
-                            LinearGradient(
-                                colors: [
-                                    .white.opacity(photo.frame == .film ? 0.2 : 0.65),
-                                    .black.opacity(photo.frame == .film ? 0.45 : 0.1),
-                                ],
-                                startPoint: .top,
-                                endPoint: .bottom
-                            ),
-                            lineWidth: 0.75
-                        )
-                        .allowsHitTesting(false)
-                }
+        }
+        .overlay(alignment: .bottom) {
+            if photo.assetName == "sample.polaroid", photo.frame == .polaroid {
+                Text("Sunday Light ♡")
+                    .font(NoteTypography.handwritingFont(for: "Sunday Light ♡", size: max(width * 0.088, 9), locale: locale))
+                    .foregroundStyle(Color(hex: 0x5C4B3B).opacity(0.82))
+                    .padding(.bottom, inset * 0.85)
+                    .allowsHitTesting(false)
             }
-            .overlay(alignment: .bottom) {
-                if photo.assetName == "sample.polaroid", photo.frame == .polaroid {
-                    Text("Sunday Light ♡")
-                        .font(.custom("Bradley Hand", size: max(width * 0.088, 9)))
-                        .foregroundStyle(Color(hex: 0x5C4B3B).opacity(0.82))
-                        .padding(.bottom, inset * 0.85)
-                        .allowsHitTesting(false)
-                }
+        }
+        .mask {
+            if photo.frame == .tornPaper {
+                TornEdgeShape()
+            } else {
+                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
             }
-            .mask {
-                if photo.frame == .tornPaper {
-                    TornEdgeShape()
-                } else {
-                    RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                }
-            }
-            .unifiedShadow(depth: width / 115)
+        }
+        .unifiedShadow(depth: width / 115)
     }
 
     private var frameCornerRadius: CGFloat {

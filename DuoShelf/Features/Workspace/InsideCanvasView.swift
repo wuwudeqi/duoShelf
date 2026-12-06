@@ -6,7 +6,10 @@ import ThemeCanvasCore
 struct InsideCanvasView: View {
     let editor: EditorModel
     var onEditNote: (UUID) -> Void = { _ in }
+    var onReplacePhoto: (UUID) -> Void = { _ in }
+    var onEditCDLabel: (UUID) -> Void = { _ in }
     var onBackgroundTap: () -> Void = {}
+    var onBackgroundLongPress: () -> Void = {}
 
     var body: some View {
         let project = editor.project
@@ -35,120 +38,107 @@ struct InsideCanvasView: View {
                                 onBackgroundTap()
                             }
                         }
+                        .onLongPressGesture(minimumDuration: 0.45) {
+                            onBackgroundLongPress()
+                        }
                     ForEach(editor.elements(in: .inside)) { element in
                         CanvasElementView(
                             element: element,
                             canvasSize: proxy.size,
                             isSelected: editor.selectedElementID == element.id,
                             editor: editor,
-                            onEditNote: onEditNote
+                            onEditNote: onEditNote,
+                            onReplacePhoto: onReplacePhoto,
+                            onEditCDLabel: onEditCDLabel
                         )
                     }
                 case .propShelf:
+                    Color.clear
+                        .contentShape(Rectangle())
+                        .onLongPressGesture(minimumDuration: 0.45) {
+                            onBackgroundLongPress()
+                        }
                     PropShelfView(
                         grid: screen.homeGrid,
                         iconMode: project.inside.iconGridMode,
                         offset: project.inside.shelfYOffset,
-                        size: proxy.size,
-                        onPick: editor.sendStickerToCover
-                    )
+                        size: proxy.size
+                    ) { stickerID, origin in
+                        withAnimation(.spring(duration: 0.62, bounce: 0.18)) {
+                            editor.sendStickerToCover(stickerID, from: origin)
+                        }
+                    }
                 }
             }
         }
     }
 }
 
-/// Layered cabinet: back panel, side frame, top light strip and one board per icon row.
-struct ShelfCabinetView: View {
-    let skin: SkinID
-    let grid: HomeGridMetrics
-    let iconMode: IconGridMode
-    let offset: Double
-
-    var body: some View {
-        let palette = skin.palette
-        GeometryReader { proxy in
-            let size = proxy.size
-            let frameWidth = size.width * 0.035
-            let boardHeight = max(size.height * 0.011, 4)
-            ZStack(alignment: .topLeading) {
-                MaterialSurface(spec: skin.interiorMaterial)
-
-                // Light strip glow under the top frame.
-                LinearGradient(
-                    colors: [palette.lightStrip.opacity(0.75), palette.lightStrip.opacity(0)],
-                    startPoint: .top, endPoint: .bottom
-                )
-                .frame(height: size.height * 0.18)
-
-                let surfaces = ShelfLayout.shelfSurfaces(for: grid, mode: iconMode, offset: offset)
-                ForEach(Array(surfaces.enumerated()), id: \.offset) { _, surface in
-                    ShelfBoard(skin: skin, height: boardHeight)
-                        .frame(width: size.width - frameWidth * 2)
-                        .offset(x: frameWidth, y: surface * size.height)
-                }
-
-                ShelfBoard(skin: skin, height: boardHeight * 1.6)
-                    .frame(width: size.width - frameWidth * 2)
-                    .offset(x: frameWidth, y: ShelfLayout.dockSurface(for: grid, offset: offset) * size.height)
-
-                HStack {
-                    MaterialSurface(spec: skin.frameMaterial).frame(width: frameWidth)
-                    Spacer()
-                    MaterialSurface(spec: skin.frameMaterial).frame(width: frameWidth)
-                }
-                MaterialSurface(spec: skin.frameMaterial).frame(height: frameWidth * 1.4)
-            }
-        }
-        .allowsHitTesting(false)
-    }
-}
-
-private struct ShelfBoard: View {
-    let skin: SkinID
-    let height: CGFloat
-
-    var body: some View {
-        VStack(spacing: 0) {
-            MaterialSurface(spec: skin.boardMaterial).frame(height: height)
-            Rectangle().fill(skin.palette.boardEdge).frame(height: max(height * 0.35, 1.5))
-        }
-        .shadow(color: .black.opacity(0.22), radius: height * 0.9, x: 0, y: height * 0.8)
-    }
-}
-
-/// Prop shelf mode: stickers sit on the boards; tapping one sends it to the cover.
+/// Prop shelf mode: stickers sit on the shelf boards distributed dynamically
+/// across all available rows with smooth horizontal scrolling per shelf so all
+/// 36 stickers remain accessible on every `DeviceProfile` (4-, 5-, and 6-row grids).
 private struct PropShelfView: View {
     let grid: HomeGridMetrics
     let iconMode: IconGridMode
     let offset: Double
     let size: CGSize
-    let onPick: (String) -> Void
+    let onPick: (String, NormPoint) -> Void
 
     var body: some View {
         let surfaces = ShelfLayout.shelfSurfaces(for: grid, mode: iconMode, offset: offset)
-        let perRow = 6
-        let itemSize = min(size.width * 0.135, size.height * grid.rowPitch * 0.8)
-        ForEach(Array(StickerCatalog.all.enumerated()), id: \.element.id) { index, sticker in
-            let row = index / perRow
-            if row < surfaces.count {
-                let column = index % perRow
-                let x = size.width * (0.115 + Double(column) * 0.154)
-                let y = surfaces[row] * size.height - itemSize / 2
-                Button {
-                    onPick(sticker.id)
-                } label: {
-                    StickerElementView(sticker: StickerContent(stickerID: sticker.id), width: itemSize)
-                        .overlay(alignment: .topTrailing) {
-                            if sticker.isPro { ProBadge().offset(x: 6, y: -6) }
+        let rowCount = max(surfaces.count, 1)
+        let stickers = StickerCatalog.all
+        let perRow = (stickers.count + rowCount - 1) / rowCount
+        let sideInset = size.width * 0.06
+        let innerWidth = max(size.width - sideInset * 2, 120)
+        let itemSize = min(
+            max(innerWidth / CGFloat(min(perRow, 6)) * 0.78, 42),
+            size.height * grid.rowPitch * 0.78
+        )
+        let rowHeight = itemSize + 14
+        let itemSpacing = max((innerWidth - CGFloat(min(perRow, 6)) * itemSize) / CGFloat(max(min(perRow, 6), 1)), 10)
+
+        ZStack(alignment: .topLeading) {
+            ForEach(0..<surfaces.count, id: \.self) { row in
+                let start = row * perRow
+                let end = min(start + perRow, stickers.count)
+                if start < end {
+                    let rowStickers = Array(stickers[start..<end])
+                    let surfaceY = surfaces[row] * size.height
+
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: itemSpacing) {
+                            ForEach(Array(rowStickers.enumerated()), id: \.element.id) { colIndex, sticker in
+                                let normX = (Double(colIndex) + 0.5) / Double(max(rowStickers.count, 1))
+                                Button {
+                                    onPick(
+                                        sticker.id,
+                                        NormPoint(x: min(max(normX, 0.1), 0.9), y: surfaces[row])
+                                    )
+                                } label: {
+                                    StickerElementView(
+                                        sticker: StickerContent(stickerID: sticker.id),
+                                        width: itemSize
+                                    )
+                                    .overlay(alignment: .topTrailing) {
+                                        if sticker.isPro { ProBadge().offset(x: 4, y: -4) }
+                                    }
+                                    .padding(.vertical, 6)
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityLabel(Text("Add sticker to door"))
+                                .accessibilityIdentifier("prop.\(sticker.id)")
+                            }
                         }
+                        .padding(.horizontal, sideInset)
+                        .frame(minWidth: size.width, alignment: .center)
+                    }
+                    .frame(width: size.width, height: rowHeight)
+                    .position(x: size.width * 0.5, y: surfaceY - itemSize * 0.52)
                 }
-                .buttonStyle(.plain)
-                .position(x: x, y: y)
-                .accessibilityLabel(Text("Add sticker to door"))
-                .accessibilityIdentifier("prop.\(sticker.id)")
             }
         }
+        .frame(width: size.width, height: size.height)
     }
 }
 

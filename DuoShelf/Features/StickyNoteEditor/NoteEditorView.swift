@@ -1,8 +1,8 @@
 import SwiftUI
 import ThemeCanvasCore
 
-/// Edits a sticky note: handwritten text, paper, fastener and a light
-/// three-color doodle.
+/// Edits a sticky note: handwritten text, interactive checklist todos, paper,
+/// fastener and a light three-color doodle.
 struct NoteEditorView: View {
     let editor: EditorModel
     let elementID: UUID
@@ -17,6 +17,7 @@ struct NoteEditorView: View {
     @State private var ink: InkColor = .charcoal
     @State private var strokeWidth: StrokeWidth = .fine
     @State private var currentStroke: [NormPoint] = []
+    @State private var newTodoText = ""
     @FocusState private var textFocused: Bool
 
     private let previewWidth: CGFloat = 216
@@ -37,6 +38,7 @@ struct NoteEditorView: View {
                     switch mode {
                     case .write:
                         writeComposer
+                        todoChecklistSection
                     case .draw:
                         drawTools
                     }
@@ -56,6 +58,7 @@ struct NoteEditorView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") {
+                        commitPendingTodoIfNeeded()
                         editor.updateContent(of: elementID, to: .note(draft))
                         dismiss()
                     }
@@ -118,17 +121,22 @@ struct NoteEditorView: View {
     }
 
     private var preview: some View {
-        NoteElementView(note: previewNote, width: previewWidth)
-            .overlay {
-                if mode == .draw {
-                    GeometryReader { proxy in
-                        Color.clear
-                            .contentShape(Rectangle())
-                            .gesture(drawGesture(in: proxy.size))
-                    }
+        let toggleHandler: ((UUID) -> Void)? = mode == .write ? { toggleTodo(id: $0) } : nil
+        return NoteElementView(
+            note: previewNote,
+            width: previewWidth,
+            onToggleTodo: toggleHandler
+        )
+        .overlay {
+            if mode == .draw {
+                GeometryReader { proxy in
+                    Color.clear
+                        .contentShape(Rectangle())
+                        .gesture(drawGesture(in: proxy.size))
                 }
             }
-            .accessibilityIdentifier("notePreview")
+        }
+        .accessibilityIdentifier("notePreview")
     }
 
     private func drawGesture(in size: CGSize) -> some Gesture {
@@ -148,7 +156,7 @@ struct NoteEditorView: View {
             }
     }
 
-    // MARK: - Write & draw tools
+    // MARK: - Write, Todos & Draw tools
 
     private var writeComposer: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -167,6 +175,116 @@ struct NoteEditorView: View {
                 )
                 .focused($textFocused)
                 .accessibilityIdentifier("noteText")
+        }
+    }
+
+    private var todoChecklistSection: some View {
+        let completedCount = draft.todos.filter(\.isCompleted).count
+        return VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Label("Checklist", systemImage: "checklist")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.white.opacity(0.65))
+                    .textCase(.uppercase)
+                Spacer()
+                if !draft.todos.isEmpty {
+                    Text(verbatim: "\(completedCount)/\(draft.todos.count)")
+                        .font(.caption2.weight(.semibold).monospacedDigit())
+                        .foregroundStyle(Color(hex: 0xF3D27A))
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 3)
+                        .background(Capsule().fill(Color(hex: 0xF3D27A).opacity(0.14)))
+                }
+            }
+
+            if !draft.todos.isEmpty {
+                VStack(spacing: 8) {
+                    ForEach($draft.todos) { $item in
+                        HStack(spacing: 10) {
+                            Button {
+                                withAnimation(.snappy(duration: 0.2)) {
+                                    item.isCompleted.toggle()
+                                }
+                            } label: {
+                                Image(systemName: item.isCompleted ? "checkmark.circle.fill" : "circle")
+                                    .font(.title3)
+                                    .foregroundStyle(item.isCompleted ? Color(hex: 0xF3D27A) : .white.opacity(0.45))
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(Text(item.isCompleted ? "Mark incomplete" : "Mark complete"))
+
+                            TextField("Task", text: $item.text)
+                                .font(.subheadline)
+                                .foregroundStyle(item.isCompleted ? .white.opacity(0.45) : .white)
+                                .strikethrough(item.isCompleted)
+
+                            Button(role: .destructive) {
+                                withAnimation(.snappy(duration: 0.2)) {
+                                    draft.todos.removeAll { $0.id == item.id }
+                                }
+                            } label: {
+                                Image(systemName: "minus.circle.fill")
+                                    .font(.subheadline)
+                                    .foregroundStyle(.white.opacity(0.35))
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(Text("Delete task"))
+                        }
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 9)
+                        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(.white.opacity(0.06)))
+                    }
+                }
+            }
+
+            HStack(spacing: 10) {
+                TextField("Add checklist item…", text: $newTodoText)
+                    .font(.subheadline)
+                    .foregroundStyle(.white)
+                    .submitLabel(.done)
+                    .onSubmit { appendTodo() }
+                    .accessibilityIdentifier("noteTodoInput")
+
+                Button(action: appendTodo) {
+                    Image(systemName: "plus.circle.fill")
+                        .font(.title3)
+                        .foregroundStyle(newTodoText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                            ? .white.opacity(0.28)
+                            : Color(hex: 0xF3D27A))
+                }
+                .buttonStyle(.plain)
+                .disabled(newTodoText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                .accessibilityLabel(Text("Add task"))
+                .accessibilityIdentifier("noteTodoAddButton")
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 10)
+            .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(.white.opacity(0.06)))
+            .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(.white.opacity(0.1), lineWidth: 0.75))
+        }
+    }
+
+    private func toggleTodo(id: UUID) {
+        guard let index = draft.todos.firstIndex(where: { $0.id == id }) else { return }
+        withAnimation(.snappy(duration: 0.2)) {
+            draft.todos[index].isCompleted.toggle()
+        }
+    }
+
+    private func appendTodo() {
+        let trimmed = newTodoText.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return }
+        withAnimation(.snappy(duration: 0.22)) {
+            draft.todos.append(NoteTodoItem(text: trimmed))
+        }
+        newTodoText = ""
+    }
+
+    private func commitPendingTodoIfNeeded() {
+        let trimmed = newTodoText.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !trimmed.isEmpty {
+            draft.todos.append(NoteTodoItem(text: trimmed))
+            newTodoText = ""
         }
     }
 

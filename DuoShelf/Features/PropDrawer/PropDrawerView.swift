@@ -2,8 +2,8 @@ import PhotosUI
 import SwiftUI
 import ThemeCanvasCore
 
-private enum DrawerTab: String, CaseIterable, Identifiable {
-    case stickers, notes, photos, skins
+enum DrawerTab: String, CaseIterable, Identifiable {
+    case stickers, notes, photos, skins, presets
     var id: Self { self }
 
     var title: LocalizedStringKey {
@@ -12,6 +12,7 @@ private enum DrawerTab: String, CaseIterable, Identifiable {
         case .notes: "Notes"
         case .photos: "Photos"
         case .skins: "Skins"
+        case .presets: "Presets"
         }
     }
 }
@@ -55,22 +56,28 @@ private enum StickerFilter: Hashable, CaseIterable, Identifiable {
 }
 
 /// Bottom drawer available on both layers, so users never have to flip back
-/// and forth just to add something.
+/// and forth just to add props, switch skins, or apply ThemePack presets.
 struct PropDrawerView: View {
     let editor: EditorModel
+    var initialTab: DrawerTab = .stickers
+
     @Environment(\.dismiss) private var dismiss
-    @State private var tab: DrawerTab = .stickers
+    @Environment(\.locale) private var locale
+    @State private var tab: DrawerTab
     @State private var stickerFilter: StickerFilter = .all
+    @State private var presetSkinFilter: SkinID?
     @State private var photoItem: PhotosPickerItem?
+
+    init(editor: EditorModel, initialTab: DrawerTab = .stickers) {
+        self.editor = editor
+        self.initialTab = initialTab
+        _tab = State(initialValue: initialTab)
+    }
 
     var body: some View {
         VStack(spacing: 14) {
             header
-
-            Picker("Category", selection: $tab) {
-                ForEach(DrawerTab.allCases) { Text($0.title).tag($0) }
-            }
-            .pickerStyle(.segmented)
+            tabBar
 
             ScrollView(showsIndicators: false) {
                 Group {
@@ -79,6 +86,12 @@ struct PropDrawerView: View {
                     case .notes: notePapers
                     case .photos: photoPicker
                     case .skins: skinGallery
+                    case .presets:
+                        ThemePackBrowserView(initialSkinFilter: presetSkinFilter) { preset in
+                            editor.applyPreset(preset, locale: locale)
+                            dismiss()
+                        }
+                        .id(presetSkinFilter?.rawValue ?? "all")
                     }
                 }
                 .padding(.bottom, 16)
@@ -90,7 +103,7 @@ struct PropDrawerView: View {
         .preferredColorScheme(.dark)
     }
 
-    // MARK: - Header
+    // MARK: - Header & Tab Bar
 
     private var header: some View {
         HStack(alignment: .center, spacing: 10) {
@@ -117,6 +130,35 @@ struct PropDrawerView: View {
                 .background(Capsule().fill(.white.opacity(0.12)))
                 .overlay(Capsule().strokeBorder(.white.opacity(0.14), lineWidth: 0.75))
                 .accessibilityIdentifier("drawer.done")
+        }
+    }
+
+    private var tabBar: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 6) {
+                ForEach(DrawerTab.allCases) { item in
+                    let isSelected = tab == item
+                    Button {
+                        withAnimation(.snappy(duration: 0.22)) {
+                            if item == .presets && tab != .skins {
+                                presetSkinFilter = nil
+                            }
+                            tab = item
+                        }
+                    } label: {
+                        Text(item.title)
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(isSelected ? Color(hex: 0x141416) : .white.opacity(0.78))
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 8)
+                            .background(Capsule().fill(isSelected ? Color.white : Color.white.opacity(0.08)))
+                            .overlay(Capsule().strokeBorder(isSelected ? Color.clear : .white.opacity(0.1), lineWidth: 0.75))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(isSelected ? .isSelected : [])
+                }
+            }
+            .padding(.vertical, 1)
         }
     }
 
@@ -152,7 +194,6 @@ struct PropDrawerView: View {
 
     private var stickersSection: some View {
         VStack(spacing: 14) {
-            // Featured 3D Hero Widgets (Calendar + Holographic CD)
             HStack(spacing: 10) {
                 heroWidgetTile(
                     title: "Flip Calendar",
@@ -378,6 +419,31 @@ struct PropDrawerView: View {
                     .accessibilityIdentifier("drawer.skin.\(skin.rawValue)")
                 }
             }
+
+            Button {
+                withAnimation(.snappy(duration: 0.22)) {
+                    presetSkinFilter = editor.project.skin
+                    tab = .presets
+                }
+            } label: {
+                HStack(spacing: 8) {
+                    Image(systemName: "sparkles.rectangle.stack")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Color(hex: 0xF3D27A))
+                    Text("Browse ThemePacks & Curated Presets")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.white)
+                    Spacer()
+                    Image(systemName: "chevron.right")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(.white.opacity(0.5))
+                }
+                .padding(.horizontal, 14)
+                .padding(.vertical, 12)
+                .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(.white.opacity(0.07)))
+                .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(.white.opacity(0.12), lineWidth: 0.75))
+            }
+            .buttonStyle(.plain)
 
             HStack(spacing: 6) {
                 Image(systemName: "sparkles")

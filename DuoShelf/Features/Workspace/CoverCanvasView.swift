@@ -40,6 +40,7 @@ struct CoverCanvasView: View {
                         element: element,
                         canvasSize: proxy.size,
                         isSelected: editor.selectedElementID == element.id,
+                        isLayerVisible: editor.activeLayer == .cover,
                         editor: editor,
                         onEditNote: onEditNote,
                         onReplacePhoto: onReplacePhoto,

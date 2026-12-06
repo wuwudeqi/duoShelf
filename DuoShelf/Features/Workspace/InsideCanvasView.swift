@@ -46,6 +46,7 @@ struct InsideCanvasView: View {
                             element: element,
                             canvasSize: proxy.size,
                             isSelected: editor.selectedElementID == element.id,
+                            isLayerVisible: editor.activeLayer == .inside,
                             editor: editor,
                             onEditNote: onEditNote,
                             onReplacePhoto: onReplacePhoto,

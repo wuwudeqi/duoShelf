@@ -51,7 +51,9 @@ final class NoteDoodleUITests: XCTestCase {
             "미완료로 표시",
         ]
         tapButton(in: app, matchingAnyOf: toggleCandidates)
-        tapButton(in: app, matchingAnyOf: ["Done", "完成", "完了", "완료"])
+        let doneButton = app.buttons["noteEditor.done"].firstMatch
+        XCTAssertTrue(doneButton.waitForExistence(timeout: 3))
+        doneButton.tap()
         XCTAssertTrue(app.descendants(matching: .any)["element.note"].firstMatch.waitForExistence(timeout: 5))
     }
 

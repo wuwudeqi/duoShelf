@@ -63,6 +63,7 @@ struct NoteEditorView: View {
                         dismiss()
                     }
                     .fontWeight(.semibold)
+                    .accessibilityIdentifier("noteEditor.done")
                 }
             }
         }

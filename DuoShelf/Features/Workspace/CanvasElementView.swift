@@ -6,6 +6,7 @@ struct CanvasElementView: View {
     let element: CanvasElement
     let canvasSize: CGSize
     let isSelected: Bool
+    var isLayerVisible: Bool = true
     let editor: EditorModel
     var onEditNote: (UUID) -> Void = { _ in }
     var onReplacePhoto: (UUID) -> Void = { _ in }
@@ -89,7 +90,8 @@ struct CanvasElementView: View {
             .contextMenu { elementContextMenu }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(element.accessibilityLabel)
-            .accessibilityIdentifier(element.accessibilityID)
+            .accessibilityIdentifier(isLayerVisible ? element.accessibilityID : "")
+            .accessibilityHidden(!isLayerVisible)
             .accessibilityAddTraits(isSelected ? .isSelected : [])
             .position(x: transform.center.x * canvasSize.width, y: transform.center.y * canvasSize.height)
     }

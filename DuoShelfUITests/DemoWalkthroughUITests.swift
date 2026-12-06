@@ -25,8 +25,10 @@ final class DemoWalkthroughUITests: XCTestCase {
         heart.rotate(0.4, withVelocity: 1)
         pause(0.8)
 
-        // 2. Add a sticker from the bottom drawer.
+        // 2. Add a sticker from the bottom drawer (using the Desk filter pill).
         tap("addButton")
+        tapButton(matchingAnyOf: ["Desk", "桌搭", "デスク", "데스크"])
+        pause(0.4)
         tap("drawer.sticker.desk.headphones")
         pause(1)
 
@@ -45,7 +47,7 @@ final class DemoWalkthroughUITests: XCTestCase {
         todoInput.tap()
         todoInput.typeText("Pick up oat latte")
         tap("noteTodoAddButton")
-        tapButton(matchingAnyOf: ["Done", "完成", "完了", "완료"])
+        tap("noteEditor.done")
         pause(1)
 
         // 4. Change the cabinet skin from Cream White to Walnut.
@@ -138,6 +140,71 @@ final class DemoWalkthroughUITests: XCTestCase {
         tapButton(matchingAnyOf: ["Close", "关闭", "關閉", "閉じる", "닫기"])
         pause(0.6)
         tapButton(matchingAnyOf: ["Close", "关闭", "關閉", "閉じる", "닫기"])
+    }
+
+    func testIPhoneDuoFullFlow() throws {
+        pause(1.0)
+
+        // 1. Switch device profile to iPhone Duo and verify Cover spec pill (1398x2034).
+        tap("deviceMenu")
+        app.buttons["iPhone Duo"].tap()
+        pause(1.0)
+        XCTAssertTrue(
+            app.staticTexts.containing(NSPredicate(format: "label CONTAINS '1398'")).firstMatch.waitForExistence(timeout: 3),
+            "Expected iPhone Duo Cover aspect-fit spec pill (1398×2034)"
+        )
+        attachScreenshot(named: "duo_cover")
+
+        // 2. Open cabinet into unfolded wide Duo Inside (2853x2007) and verify 4-row grid.
+        tap("doorToggle")
+        pause(1.2)
+        XCTAssertTrue(
+            app.staticTexts.containing(NSPredicate(format: "label CONTAINS '2853'")).firstMatch.waitForExistence(timeout: 3),
+            "Expected iPhone Duo unfolded Inside spec pill (2853×2007)"
+        )
+        attachScreenshot(named: "duo_inside_home")
+
+        // 3. Verify Calibration Grid overlay on unfolded Duo Inside.
+        tap("alignmentToggle")
+        pause(0.5)
+        tap("alignment.calibrationGridToggle")
+        pause(0.6)
+        attachScreenshot(named: "duo_inside_calibration")
+        tap("alignment.calibrationGridToggle")
+        tap("alignmentToggle")
+        pause(0.4)
+
+        // 4. Verify Prop Shelf shows all 36 stickers on 4-row Duo (incl. #36 retro.crown).
+        tapButton(matchingAnyOf: ["Prop Shelf", "道具架", "アイテム棚", "소품 선반"])
+        pause(0.8)
+        attachScreenshot(named: "duo_prop_shelf")
+        XCTAssertTrue(
+            app.descendants(matching: .any)["prop.retro.crown"].firstMatch.waitForExistence(timeout: 3),
+            "Expected sticker #36 (prop.retro.crown) to exist on 4-row iPhone Duo Prop Shelf"
+        )
+
+        // 5. Open Export sheet on Duo, toggle 3rd outer Home Screen option & verify 2 -> 3 count.
+        tap("saveButton")
+        pause(0.8)
+        let outerSwitch = app.switches.firstMatch
+        XCTAssertTrue(outerSwitch.waitForExistence(timeout: 3), "Expected Duo 3rd outer Home Screen toggle")
+        if outerSwitch.switches.firstMatch.exists {
+            outerSwitch.switches.firstMatch.tap()
+        } else {
+            outerSwitch.tap()
+        }
+        pause(0.5)
+        attachScreenshot(named: "duo_export_sheet")
+        let threeWallpapers = app.staticTexts.containing(NSPredicate(format: "label CONTAINS '3'")).firstMatch
+        XCTAssertTrue(threeWallpapers.waitForExistence(timeout: 3), "Expected Duo 3-wallpaper count when outer home is enabled")
+        tapButton(matchingAnyOf: ["Close", "关闭", "關閉", "閉じる", "닫기"])
+    }
+
+    private func attachScreenshot(named name: String) {
+        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
     }
 
     // MARK: - Sub-Flows

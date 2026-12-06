@@ -55,10 +55,14 @@ struct DoorFlipContainer<Cover: View, Inside: View>: View {
                 .scaleEffect(isOpen ? 1 : 0.94)
                 .opacity(isOpen ? 1 : 0.35)
                 .allowsHitTesting(isOpen)
+                .accessibilityElement(children: isOpen ? .contain : .ignore)
+                .accessibilityHidden(!isOpen)
             cover
                 .rotation3DEffect(.degrees(isOpen ? -105 : 0), axis: (x: 0, y: 1, z: 0), anchor: .leading, perspective: 0.45)
                 .opacity(isOpen ? 0 : 1)
                 .allowsHitTesting(!isOpen)
+                .accessibilityElement(children: !isOpen ? .contain : .ignore)
+                .accessibilityHidden(isOpen)
         }
     }
 }

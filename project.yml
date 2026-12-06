@@ -35,6 +35,8 @@ targets:
           - "Resources/DuoShelf.storekit"
     dependencies:
       - package: ThemeCanvasCore
+      - target: DuoShelfWidget
+        embed: true
     entitlements:
       path: DuoShelf/Resources/DuoShelf.entitlements
       properties:
@@ -51,6 +53,11 @@ targets:
           - ja
           - ko
         CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleURLTypes:
+          - CFBundleTypeRole: Editor
+            CFBundleURLName: app.duoshelf.deeplink
+            CFBundleURLSchemes:
+              - duoshelf
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         DuoShelfAppGroupID: $(APP_GROUP_ID)
         UILaunchScreen: {}
@@ -58,6 +65,8 @@ targets:
           UIApplicationSupportsMultipleScenes: false
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
         NSPhotoLibraryAddUsageDescription: DuoShelf saves your finished wallpapers to your photo library.
         ITSAppUsesNonExemptEncryption: false
     settings:
@@ -74,10 +83,58 @@ targets:
         script: |
           export PATH="$HOME/.local/bin:/opt/homebrew/bin:$PATH"
           if command -v swiftlint >/dev/null 2>&1; then
-            swiftlint lint --quiet --config "${SRCROOT}/.swiftlint.yml" "${SRCROOT}/DuoShelf" "${SRCROOT}/Packages/ThemeCanvasCore/Sources"
+            swiftlint lint --quiet --config "${SRCROOT}/.swiftlint.yml" "${SRCROOT}/DuoShelf" "${SRCROOT}/DuoShelfWidget" "${SRCROOT}/Packages/ThemeCanvasCore/Sources"
           else
             echo "warning: SwiftLint not installed"
           fi
+
+  DuoShelfWidget:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: DuoShelfWidget
+        excludes:
+          - "Info.plist"
+          - "DuoShelfWidget.entitlements"
+      - path: DuoShelf/Resources/Localizable.xcstrings
+        buildPhase: resources
+    dependencies:
+      - package: ThemeCanvasCore
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework
+      - sdk: AppIntents.framework
+    entitlements:
+      path: DuoShelfWidget/DuoShelfWidget.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - $(APP_GROUP_ID)
+    info:
+      path: DuoShelfWidget/Info.plist
+      properties:
+        CFBundleDisplayName: DuoShelf Widgets
+        CFBundleLocalizations:
+          - en
+          - zh-Hans
+          - zh-Hant
+          - ja
+          - ko
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        DuoShelfAppGroupID: $(APP_GROUP_ID)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).widget
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_STRICT_CONCURRENCY: complete
+        SKIP_INSTALL: YES
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/Frameworks"
+          - "@executable_path/../../Frameworks"
 
   DuoShelfUITests:
     type: bundle.ui-testing

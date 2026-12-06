@@ -303,7 +303,7 @@ struct StandByDeskView: View {
                         paper: .stickyNote,
                         fastener: .magnet,
                         text: "",
-                        todos: [NoteTodoItem(text: "Desk check-in")]
+                        todos: [NoteTodoItem(text: String(localized: "Desk check-in"))]
                     )), to: .cover)
                     onEditNote(noteID)
                 } label: {

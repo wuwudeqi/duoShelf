@@ -81,7 +81,7 @@ final class ProjectLibrary {
     }
 
     func createProject(skin: SkinID = .creamWhite) async -> DuoProject {
-        let project = ProjectPresets.starter(name: "Shelf \(projects.count + 1)", skin: skin)
+        let project = ProjectPresets.starter(name: String(localized: "Shelf \(projects.count + 1)"), skin: skin)
         await save(project)
         return project
     }

@@ -321,7 +321,7 @@ struct StandByFrameWidgetView: View {
                 todoStripButton(todo: todo, inkColor: inkColor, compact: compact)
             } else {
                 let fallbackText = entry.note.text.trimmingCharacters(in: .whitespacesAndNewlines)
-                let label = fallbackText.isEmpty ? "All caught up" : fallbackText
+                let label = fallbackText.isEmpty ? String(localized: "All caught up") : fallbackText
                 HStack(spacing: 5) {
                     Image(systemName: entry.note.todos.isEmpty ? "note.text" : "checkmark.seal.fill")
                         .font(.system(size: compact ? 10 : 11, weight: .semibold))
